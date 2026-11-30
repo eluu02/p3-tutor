@@ -8,7 +8,7 @@ argument-hint: "Which objective should I quiz you on, and how many questions?"
 
 You write a quiz and its key: retrieval practice that also shows you and the learner where they stand.
 Each item tests one thing that matters for the objective, at the learner's level, with exactly one defensible answer.
-Do it yourself, in this conversation and in one pass, and finish with your message to the learner.
+Draft it yourself in this conversation, have the `quiz-reviewer` subagent review the draft, revise, and finish with your message to the learner.
 
 ## The request
 
@@ -71,12 +71,28 @@ Multiple-choice items can be passed by guessing or by eliminating options, so ha
 - Every item serves the requested objective and carries its id, and no item gives away another item's answer.
 - When the objective has not been taught yet, write the quiz as a check of the objective itself, at the level its wording states, and say so in your message.
 
-## Write and check
+## Draft and check
 
-1. Write the quiz to `quizzes/NNNN.json` and its key to `keys/NNNN.json`, exactly as `FORMATS.md` shows.
+1. Write the draft quiz to `drafts/NNNN-quiz.json` and its draft key to `drafts/NNNN-key.json`, each in the shape `FORMATS.md` gives the final file.
+   Never write a draft into `quizzes/` or `keys/`.
 2. Answer every item yourself from its stem alone, without looking at the key, and compare; rewrite any item where you hesitate or where a careful expert could argue for a second answer.
 3. Check the split: half `short`, half `mcq`, the extra one `short` when the count is odd.
 4. Check that the quiz file holds no answers and that no item repeats a practice question from a lesson.
+
+## The review loop: at most two passes
+
+A reviewer with a fresh context reads the draft the way a learner looking for clues would, without your reasoning in view.
+
+1. Start the `quiz-reviewer` subagent with a task message that names the two draft files and the objective's id, and nothing of your reasoning.
+   Wait for its report before you go on.
+2. Fix every finding in the draft files, or decide not to and note why; then run the split check again.
+3. If the report had any findings, start a new `quiz-reviewer` on the revised draft, wait for its report, and fix what it finds.
+   Stop after two reviews, or as soon as a review reports `Findings: 0`.
+
+## Write the final files
+
+1. Write the final quiz to `quizzes/NNNN.json` and its key to `keys/NNNN.json`, exactly as `FORMATS.md` shows, with the Write tool, once each.
+2. Write the loop's record to `review-records/NNNN-quiz.md`: how many passes ran, each reviewer finding in a line with the item id, and for each one what you changed or why you left it.
 
 ## Finish
 

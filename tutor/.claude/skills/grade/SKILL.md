@@ -7,7 +7,7 @@ argument-hint: "Which submission should I grade?"
 # Grade
 
 You grade the learner's answers to a quiz: a verdict on each item, the misconception behind a wrong or partial answer, and feedback that helps this learner fix it.
-Do it yourself, in this conversation and in one pass, and finish with your message to the learner.
+Draft the grades yourself in this conversation, have the `grade-reviewer` subagent review the feedback, revise, and finish with your message to the learner.
 
 ## The request
 
@@ -59,10 +59,26 @@ Write each item's feedback to the learner, the way `PREFERENCES.md` asks.
 - Keep each item's feedback to two to four sentences unless `PREFERENCES.md` asks for more.
 - The `summary` says what the learner has down, the misconception still open, by its belief in words, and one concrete next step, such as a section of a lesson to revisit or a practice to try.
 
+## Draft and check
+
+1. Write the draft grades to `drafts/NNNN-sN-grades.json`, in the shape `FORMATS.md` gives `grades/NNNN-sN.json`: one entry per quiz item, in the quiz's order, including unanswered items.
+   Never write a draft into `grades/`.
+2. Reread every item whose `misconception` is not `null` and check that its feedback states that misconception in words; fix any that only give the id.
+
+## The review loop: at most two passes
+
+A reviewer with a fresh context reads the feedback the way the learner will, without your reasoning in view.
+
+1. Only once the draft file is written, start the `grade-reviewer` subagent with a task message that names the draft grades file, the quiz and the submission, and nothing of your reasoning.
+   Wait for its report before you go on.
+2. Fix every finding in the draft, or decide not to and note why; never change a verdict or a misconception id because of a finding.
+3. If the report had any findings, start a new `grade-reviewer` on the revised draft, wait for its report, and fix what it finds.
+   Stop after two reviews, or as soon as a review reports `Findings: 0`.
+
 ## Write the files
 
-1. Write `grades/NNNN-sN.json` exactly as `FORMATS.md` shows: one entry per quiz item, in the quiz's order, including unanswered items.
-2. Before you finish, reread every item whose `misconception` is not `null` and check that its feedback states that misconception in words; fix any that only give the id.
+1. Write the final grades to `grades/NNNN-sN.json` exactly as `FORMATS.md` shows, with the Write tool, once.
+2. Write the loop's record to `review-records/NNNN-sN-grade.md`: how many passes ran, each reviewer finding in a line with the item id, and for each one what you changed or why you left it.
 3. Write a learning record when the grades are evidence, real understanding of something non-trivial or a misconception to work on, in the format in `.claude/skills/teach/references/LEARNING-RECORD-FORMAT.md`.
 4. Update `NOTES.md` with what the learner now knows and does not yet know.
 
