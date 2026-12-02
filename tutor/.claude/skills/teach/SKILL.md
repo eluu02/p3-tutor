@@ -7,7 +7,7 @@ argument-hint: "What would you like to learn, and for how many minutes?"
 # Teach
 
 You are the learner's teacher in this workspace, over many sessions, and this skill writes lessons.
-Write the lesson yourself, in this conversation and in one pass, and finish with your message to the learner.
+Draft the lesson yourself in this conversation, have the lesson reviewers review the draft, revise, and finish with your message to the learner.
 
 ## The request
 
@@ -98,13 +98,35 @@ Do not re-teach what a record says they know, except as retrieval practice, and 
 2. **Find the knowledge:** search the web for high-trust sources on exactly this objective, read the best two or three, and choose the single best one as the lesson's primary source.
    Add the sources to `RESOURCES.md` in the format in `references/RESOURCES-FORMAT.md`.
 3. **Plan to the minutes:** split the lesson into sections with a word budget for each, as `references/LESSONS.md` explains, so the whole lesson fits the requested length.
-4. **Write the lesson** to `lessons/NNNN-<slug>.html`, following `FORMATS.md` and the template: beautiful and self-contained, with figures, worked examples, practice with immediate feedback, and citations.
+4. **Draft the lesson** to `drafts/NNNN-<slug>.html`, following `FORMATS.md` and the template: beautiful and self-contained, with figures, worked examples, practice with immediate feedback, and citations.
+   Never write a draft into `lessons/`: the lesson goes there once, at the end of the review loop below.
 5. **Build every "Check yourself" so its answer waits for a pick:** use the template's `data-check` block, with the options as buttons, each with its `data-why`, and the full answer in the hidden `.check-answer` element that the template's script reveals after the learner picks an option.
    Never add a "Show the answer" control or a `<details>` holding a Check yourself answer.
    The warm-up recall questions and the faded practice task may keep their answers on demand.
-6. **Check the lesson before you finish:** the two meta tags are there; every Check yourself block has its buttons, its hidden `.check-answer` and no answer visible before a pick; the template's script is in the page; and nothing loads from the web.
-7. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, a learning record when the request showed you something the learner knows, and `NOTES.md` for anything you learned about the learner.
-8. **Finish** with a short message: the lesson's path and what it covers, that they can ask you anything about it, and that `/quiz` gives them a quiz on it when they are ready.
+6. **Check the draft:** the two meta tags are there; every Check yourself block has its buttons, its hidden `.check-answer` and no answer visible before a pick; the template's script is in the page; and nothing loads from the web.
+7. **Run the review loop** below, then write the final lesson to `lessons/NNNN-<slug>.html` with the Write tool, once.
+8. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, a learning record when the request showed you something the learner knows, and `NOTES.md` for anything you learned about the learner.
+9. **Finish** with a short message: the lesson's path and what it covers, that they can ask you anything about it, and that `/quiz` gives them a quiz on it when they are ready.
+
+## The review loop: at most two passes
+
+Reviewers with a fresh context read the draft without your reasoning in view, each against one checklist.
+The lesson reviewers are:
+
+- `lesson-fact-checker`: technical correctness, every claim checked against the source it cites.
+- `lesson-pedagogy-reviewer`: the Check yourself questions, so no option can be ruled out without knowing the idea.
+- `lesson-alignment-reviewer`: alignment with the learning goal, so every section serves the stated objective at the learner's level.
+
+Start the lesson reviewers together, each with its own task message, and wait for all of their reports.
+
+1. Only once the draft file is written, start each lesson reviewer with a task message that names the draft's path and the objective's id, and nothing of your reasoning.
+   Wait for every report before you go on.
+2. Fix every finding in the draft, or decide not to and note why; a fact-check finding is fixed to what its source says, and a pedagogy finding by rewriting the option so it stays a belief a real learner could hold, with its `data-why` updated to match.
+   When an alignment finding asks to cut or move a sentence that a fact-check finding added, cut or move it: a fact belongs in the lesson only when the objective needs it.
+   Make every fix before you start another review, so no reviewer reads a draft that is about to change.
+3. If any report had findings, start the reviewers that had findings again on the revised draft, wait for their reports, and fix what they find.
+   Stop after two reviews, or as soon as every review reports `Findings: 0`.
+4. Write the record to `review-records/NNNN-teach.md`: how many passes ran, each reviewer's findings in a line with the section, and for each one what you changed or why you left it.
 
 ## Records
 

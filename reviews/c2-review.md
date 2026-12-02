@@ -44,6 +44,48 @@ The reviewer subagent fixed the title that stated the key idea and possible answ
 
 **My thoughts:**
 
+With the grade reviewer, feedback for each wrong or partially correct answer now includes a concrete next step for studying. The reviewer caught next steps that are a general habit or that asked to edit the answer which are not concrete or useful in determining what to study next. Additionally, it caught a missing gap in the summary. The cost increased in grading at 385.5k tokens and 1.3 minutes versus 127.0k tokens and 0.5 minutes in round two. I want the teach reviewer to check that every claim credited to a source states what the source says, with its conditions stated exactly. For example, the "Keeping context small" section lists three tools (clear old tool results, compaction, sub-agents), but the cited article names compaction, structured note-taking and multi-agent architectures, and calls tool result clearing a form of compaction.
+
+**What changed:**
+
+- Kind: new subagent
+- Files: tutor/.claude/agents/lesson-fact-checker.md, tutor/.claude/skills/teach/SKILL.md
+- Why: The lesson's "Keeping context small" section credited the context engineering article with three tools it does not list, so a lesson-fact-checker, the first of four teach reviewers, now checks every claim in a draft in drafts/ against the source it cites, with conditions stated exactly, and the teach skill revises at most twice before writing lessons/ and review-records/NNNN-teach.md once.
+
+### Round 4
+
+**Run:** bench/runs/_live/20261130-200505-agent-architecture-m30-r1, teach
+
+**My thoughts:**
+
+The only change was the tutor's config and the lesson it wrote. For the config, the teach skill now drafts a lesson and runs the fact-checker on the draft, then writes the lesson once with a review record. The lesson's differences are run-to-run variations rather than the fact checker's doing. The fact checker found no problems and removed nothing, so no major changes were made. The "three tools" statement was removed but I can't credit the reviewer since this is a new lesson. The cost in the fact checker increased to 607.4k tokens in 2.9 minutes from 471.3k tokens in 2.3 minutes for the run in round three. I want a pedagogy reviewer to check that no "Check yourself" question option can be ruled out from the stem alone, or by its form or by contradicting the stem. For example, the second "Check yourself" question in the lesson rules out at least one answer since the question states "A tool result of 1,000 tokens is added at step 2" and a possible answer states "because it is present from the first call".
+
+**What changed:**
+
+- Kind: new subagent
+- Files: tutor/.claude/agents/lesson-pedagogy-reviewer.md, tutor/.claude/skills/teach/SKILL.md
+- Why: The second Check yourself had an option that contradicts its stem ("present from the first call" against "added at step 2"), so a lesson-pedagogy-reviewer, the second of four teach reviewers, now checks every Check yourself in the draft for options a learner can rule out by contradicting the stem, by their form, or from the stem alone, and the teach skill runs it beside the fact-checker in the same capped loop.
+
+### Round 5
+
+**Run:** bench/runs/_live/20261130-203233-agent-architecture-m30-r1, teach
+
+**My thoughts:**
+
+The pedagogy reviewer findings led the skill to rewrite every option set with parallel shapes and make the wrong options real beliefs. In the lesson, question two's "help" versus "hurt" options are good parallel options. This came at a cost of 1.73M tokens and 6.4 minutes from 607.4k tokens and 2.9 minutes for round four. I want the alignment reviewer to ensure that every section serves the stated objective and is taught at the learner's level. The Mythos line, "in beta for Claude 4.6 and later models (and Claude Mythos Preview)", is content that is beyond the scope of the lesson.
+
+**What changed:**
+
+- Kind: new subagent
+- Files: tutor/.claude/agents/lesson-alignment-reviewer.md, tutor/.claude/skills/teach/SKILL.md
+- Why: The lesson carried detail beyond its scope (the model and beta-status line in the compaction aside), so a lesson-alignment-reviewer, the third of four teach reviewers, now checks that every section serves the stated objective at the learner's level and that the opening and summary match the sections, and the teach skill runs it beside the other two and lets its cuts win over details a fact-check added.
+
+### Round 6
+
+**Run:** TODO
+
+**My thoughts:**
+
 TODO
 
 **What changed:**
