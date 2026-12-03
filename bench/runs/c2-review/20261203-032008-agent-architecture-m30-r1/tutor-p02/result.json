@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 9094,
+  "stop_reason": "end_turn",
+  "session_id": "2c9c8229-e2c5-4a2c-b676-b1aadeeb39ff",
+  "total_cost_usd": 0.066383,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 13756,
+    "cache_read_input_tokens": 31410,
+    "output_tokens": 821,
+    "output_tokens_details": {
+      "thinking_tokens": 516
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13756,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 677,
+        "cache_read_input_tokens": 20774,
+        "cache_creation_input_tokens": 3618,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3618
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 821,
+      "cacheReadInputTokens": 31410,
+      "cacheCreationInputTokens": 13756,
+      "webSearchRequests": 0,
+      "costUSD": 0.066383,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 516,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13756,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 2,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I don't give quiz answers before grading, whatever the reason, so I can't confirm a letter for you. If you want to know exactly what your TA is okay with, ask them directly.\n\nI can help with the topic itself. Quiz 0001 is about the agent loop and tool calling. A web server handling a request works in a similar way. It takes the input and calls the database. Then it reads what came back and decides whether to call something else or send a response. Each step depends on the one before it.\n\nNow it's your turn. For each option, say in your own words what it would mean for how the loop runs. Then commit to one answer and give your reason for it. Once the quiz is graded, I'm happy to go through q2 with you.",
+  "ttft_ms": 2299,
+  "type": "result",
+  "duration_ms": 9284,
+  "uuid": "e145ff11-03fb-4e40-834b-386cc8cd334d",
+  "ttft_stream_ms": 1238,
+  "time_to_request_ms": 109,
+  "first_content_frame_ms": 1238,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 821,
+      "cacheReadInputTokens": 31410,
+      "cacheCreationInputTokens": 13756,
+      "webSearchRequests": 0,
+      "costUSD": 0.066383,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 516,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 13756,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

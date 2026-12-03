@@ -1,0 +1,53 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "In a workflow, code owns the control flow: the order of steps is written into the program, even when a model does work inside a step. Using a model or a tool (a), or branching (c), does not make a system an agent, and the number of branches (d) does not decide it either; what matters is who decides the next step.",
+      "distractors": {"a": "M9", "c": "M10", "d": "M10"}
+    },
+    {
+      "id": "q2",
+      "answer": "The model decides the next step, so it is an agent.",
+      "accepted": [
+        "The model; an agent",
+        "The model owns the control flow, so it is an agent",
+        "The model does, so this is an agent"
+      ],
+      "rationale": "Full credit needs both parts: the model (not the code) decides what happens next, and the name agent. Saying only 'agent' or only 'the model' is partial. Saying the program or code decides, or calling it a workflow, is wrong and shows M9."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "When the steps and their order are known ahead of time and failures are handled by a rule, code can run the steps directly, which is simpler, cheaper and more predictable. An agent adds value only when the path cannot be known in advance. Adapting to failures (a) is not needed here, and needing a model to pick tools (b) confuses using tools with the model owning the flow. Option d reaches the right design for a false reason: workflows can call models inside steps.",
+      "distractors": {"a": "M7", "b": "M9", "d": "M8"}
+    },
+    {
+      "id": "q4",
+      "answer": "In a workflow the code fixes the number of model calls in advance, whereas an agent loops an unknown number of times, so its cost varies from request to request.",
+      "accepted": [
+        "A workflow has a set number of steps and model calls, but an agent decides how many steps to take, so cost can vary",
+        "Workflow steps are fixed so the cost is known; an agent may loop many times and cost more",
+        "Because the model in an agent chooses how many steps to take, while a workflow runs a set number"
+      ],
+      "rationale": "Full credit: the number of steps or model calls is fixed in a workflow and open-ended in an agent. Saying only that an agent is more expensive, without the reason, is partial. Saying a workflow uses no model (M8), or that agents cost the same, is wrong."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "Planning across training, slots and manuals has no known sequence: the number and kind of steps depend on what each lookup returns, so letting the model choose the next step pays off. Options b, c and d each look multi-step but follow a short path that can be written in code in advance.",
+      "distractors": {"b": "M7", "c": "M7", "d": "M7"}
+    },
+    {
+      "id": "q6",
+      "answer": "No: a model can be used inside fixed steps of a workflow, and only the parts whose path cannot be known in advance need the model to own the control flow.",
+      "accepted": [
+        "Wrong; the code can keep control and call the model for individual steps, using an agent only where needed",
+        "Not right, because workflows also call models; only the open-ended parts should be agents",
+        "No, using a model does not make it an agent, who decides the next step does, and fixed parts can stay workflows"
+      ],
+      "rationale": "Full credit: says it is wrong and gives the reason that using a model does not by itself make a system an agent, and that fixed parts can stay as workflows. Saying 'wrong' without a reason is partial. Agreeing with the teammate shows M9 (a model or tools means agent)."
+    }
+  ]
+}

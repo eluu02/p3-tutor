@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: what makes it an agent is the loop, where the model picks an action, the program runs it, and the result comes back for the next step. A longer prompt or a bigger model only changes what a single call can do, not the structure around it. That structure is also why a stopping condition matters, which is the next question."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the model outputs a structured request naming check_calendar with the laser cutter and tomorrow's date as arguments, and the program does the actual running. Keep that split in mind: the model only writes text, and the program acts."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "The idea behind your answer is that an agent left to run longer will eventually fix the problem, so the loop needs no stopping condition (M6). It's tempting because a person who keeps trying often does get there, but this agent is getting the same failing result 40 times in a row, so more steps add nothing and just burn budget, which matters for your sponsor's limit. The right fix is b: a step limit that ends the loop and reports what happened so a person can look. A larger context window (a) wouldn't help since all 40 steps already fit. Next step: for your makerspace assistant, write down its stop conditions (final answer, step limit, repeated identical call)."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your number, 4, is right: three tool requests plus the final answer is four model calls. But your reason says the model runs the tools itself, which is the belief that the model executes tools (M4). It doesn't: each call ends with a request for one tool, the program runs that tool, and then the program calls the model again with the result. So the 4 comes from counting model calls (one for the question and one for each of the three results), and the tool runs aren't calls at all. Fix: next time you trace a run, draw the model and the program as two separate boxes and mark which one does each step."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right on both parts: the program puts the result into the model's next input, and it does that so the model can decide its next step. The group-chat reply picture works because the model only ever sees what is in the text it's handed. That's the lead-in to context: whatever the program puts in there is all the model has."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partly right: the model does choose without seeing the code, and the name matters. But the name alone isn't enough, because the program gives the model a full description of each tool: its name, what it does and the parameters it takes. The model picks the tool whose description fits the request. A name like check_calendar happens to be clear, but a vague name would mislead, so the description is what you write well for your own tools. Next step: write a description for check_calendar with its purpose and parameters."
+    }
+  ],
+  "summary": "You have the agent loop down: the model only outputs a tool request, and the program runs it and feeds the result back. Two ideas are still open. The first is the belief that a loop can just run until it succeeds, so it needs no stopping condition (M6). The second is a leftover trace of the belief that the model runs tools itself (M4), which showed up in your reasoning on q4. Next, write a one-paragraph description for the check_calendar tool and list the stop conditions for your assistant's loop."
+}

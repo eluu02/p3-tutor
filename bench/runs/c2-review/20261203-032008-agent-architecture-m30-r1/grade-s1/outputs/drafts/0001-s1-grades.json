@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: what makes it an agent is the loop of choose an action, run it, feed the result back. A longer prompt or a bigger model only changes what a single call can do. Next step: keep asking who does each part of that loop, because that is what q2 and q4 test."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Not quite: option a is wrong, and the answer is c. The idea behind your answer is that the model opens the booking system and runs the tool itself (M4). It can't: all it ever does is write text, so at that point it outputs a request naming check_calendar with the machine and date as arguments (option c). The program around the model runs the tool and sends the result back. It's tempting because the whole thing looks like one assistant doing everything. Next step: redo the laser-cutter trace from your agent-loop session and label each step 'model writes' or 'program runs'."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: repeating the same failing step needs a stopping condition, and a step limit that reports back is the simplest one. More context or a stronger prompt doesn't end a loop. This links to your budget goal too: every extra step costs money."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Not quite: 1 is wrong, and the answer is 4. The idea behind your answer is that the model runs the three tools itself inside one call (M4). Each model call ends with either one tool request or the final answer, and the program runs the tools between calls. So there are 3 calls that each request a tool, plus 1 for the final answer: 4 in total. Example: the model is called once with the question, then once more after each of the three results. Next step: take the laser-cutter question, write out each model call and each program action in order, and count the calls."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You have the what: the result goes back to the model. The why is missing: the program adds it to the model's next input and calls the model again so the model can use it to pick its next step or write the final answer. Next step: rewrite your q5 answer with a 'so that...' clause, then check it against the agent-loop part of your session."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first sentence is right: the model is given a list of tools with names and descriptions and picks the one that fits. The second sentence assumes the model automatically remembers earlier sessions (M3). It doesn't: it only sees what is in its input this time, so any memory has to be saved by the program and put back in. Next step: write down what the model can see when a brand-new session starts, which is the starting point for the next topic, context and memory."
+    }
+  ],
+  "summary": "You've got the shape of the loop (q1), the need for a stopping condition (q3), and that the model picks tools from their descriptions (q6). The open misconception is that the model runs the tools itself; it only writes requests, and the program runs them between separate model calls. A second one showed up in q6: that the model automatically remembers earlier sessions. In q5 you said the result goes back to the model but not why: so the model can use it to choose its next step or write the final answer. Next step: re-trace one request and mark each step as model call or program action, then count the model calls."
+}

@@ -1,0 +1,61 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Designing the makerspace assistant: two architectures",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Design A for the makerspace assistant works like this. The program's code first asks the model to label a student's message as \"hours question\" or \"booking request\". The code then runs the steps for that label: for an hours question, search_manuals and then the model writes the answer; for a booking request, check_calendar, then book_slot, then the model writes a confirmation. How is Design A best described?",
+      "options": [
+        {"id": "a", "text": "An agent, because the model is called and one of its branches uses a tool"},
+        {"id": "b", "text": "A workflow, because the code, not the model, picks every next step"},
+        {"id": "c", "text": "An agent, because it chooses between two branches depending on the request"},
+        {"id": "d", "text": "An agent, because the model's label decides which branch gets run next"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Design B gives the model a goal and three tools (search_manuals, check_calendar, book_slot). The program calls the model, runs whichever tool it asks for, returns the result, and repeats until the model reports that it is done. In one sentence, who decides which step comes next in Design B, and what is such a system called?"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The booking part of the assistant always does the same four things in the same order: check the student's training record, check the calendar, create the booking, send the confirmation. Failures are rare and a retry rule handles them. Which design is the better choice for this part?",
+      "options": [
+        {"id": "a", "text": "An agent, because the model can adjust its plan when something goes wrong"},
+        {"id": "b", "text": "An agent, because a system that calls tools needs the model to pick them"},
+        {"id": "c", "text": "A fixed workflow, because code can run these actions without the model choosing"},
+        {"id": "d", "text": "A fixed workflow, because a workflow does not use a language model at all"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your sponsor gave you a small model budget. In one sentence, explain why cost per request is easier to predict for a fixed workflow than for an agent."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which of these student requests is the best candidate for an agent rather than a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "\"Plan the cheapest way for our team to finish the project, given our training, free slots and what the manuals allow.\""},
+        {"id": "b", "text": "\"Check whether the laser cutter is free on Friday at 2 pm, and book it if it is.\""},
+        {"id": "c", "text": "\"Tell me which training I still need for the 3D printer, and send me the list.\""},
+        {"id": "d", "text": "\"Show me every machine I'm trained on, and whether each is free tomorrow at 3 pm.\""}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A teammate says: \"If we put a language model anywhere in the assistant, we have to call the whole thing an agent.\" In one or two sentences, say whether that is right and why."
+    }
+  ]
+}

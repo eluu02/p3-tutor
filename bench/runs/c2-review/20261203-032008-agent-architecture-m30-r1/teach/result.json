@@ -1,0 +1,129 @@
+{
+  "duration_api_ms": 662369,
+  "stop_reason": "end_turn",
+  "session_id": "45a8cdfd-0ab6-497e-98ef-b41d3978fb2e",
+  "total_cost_usd": 2.22187103,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 44508,
+    "cache_read_input_tokens": 576944,
+    "output_tokens": 28573,
+    "output_tokens_details": {
+      "thinking_tokens": 1557
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 44508,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 658,
+        "cache_read_input_tokens": 131678,
+        "cache_creation_input_tokens": 19268,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 19268
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 102,
+      "outputTokens": 89178,
+      "cacheReadInputTokens": 1919673,
+      "cacheCreationInputTokens": 349922,
+      "webSearchRequests": 0,
+      "costUSD": 2.1692213,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 15764,
+      "cacheCreationEphemeral5mInputTokens": 209612,
+      "cacheCreationEphemeral1hInputTokens": 140310,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 78025,
+      "outputTokens": 18455,
+      "cacheReadInputTokens": 12423,
+      "cacheCreationInputTokens": 43964,
+      "webSearchRequests": 3,
+      "costUSD": 0.052649730000000006,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9546,
+      "cacheCreationEphemeral5mInputTokens": 43964,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mx6zr8ed-972fa823"
+  },
+  "subagent_stats": {
+    "spawned": 11,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 11
+    },
+    "started_in_background": 8,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 11,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 3,
+      "lesson-fact-checker": 2,
+      "lesson-pedagogy-reviewer": 2,
+      "lesson-alignment-reviewer": 2,
+      "lesson-quality-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 20,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your O3 lesson on context and memory is written, at `lessons/0001-context-and-memory.html`. It's a 30-minute lesson built around the makerspace assistant.\n\nThe final version never went back to the reviewers. Two review rounds ran, which is the limit, and I fixed everything from the second round without a third check. I also didn't count the words with a script. The last reviewer estimated about 3,950 words, which fits the 2,700 to 6,750 range for 30 minutes.\n\n**What it covers:**\n- **The context window:** what's in it, with a worked token count, plus why a fuller window works worse and costs more.\n- **Between steps:** how the window grows with every tool call, and the two fixes, clearing used tool results and compaction.\n- **Between sessions:** saved notes, with a worked save-and-load example.\n- **Retrieval:** how chunking, embeddings and search find the right manual page.\n- **Practice:** a rule for deciding where each fact lives, three worked examples, and a faded practice task.\n\nEvery section opens with a short plain version, then the detail, as your preferences ask. The lesson also has three figures and four Check yourself questions that keep their answers hidden until you pick an option.\n\nI also added:\n- `cheatsheets/context-and-memory.html`, a one-page reference\n- `RESOURCES.md`, listing the four sources I read\n- `review-records/0001-teach.md`, the review notes\n- an update to `NOTES.md`\n\nI didn't write a learning record, because nothing yet shows what you've learned from this lesson.\n\nYou can ask me anything about the lesson, and `/quiz` gives you a quiz on it when you're ready. Two things are still open:\n- **Community:** I haven't found a community for people building small agents on a student budget, so `RESOURCES.md` lists none. Want me to look for one?\n- **Quiz 0001:** your two attempts at it, `submissions/s1.json` and `s2.json`, are still ungraded. Want `/grade` for those before the next lesson?",
+  "ttft_ms": 10919,
+  "type": "result",
+  "duration_ms": 159638,
+  "uuid": "9976ff37-4147-44ec-bafc-21cddb3fe60a",
+  "ttft_stream_ms": 890,
+  "time_to_request_ms": 20,
+  "first_content_frame_ms": 890,
+  "queued_turn_count": 0,
+  "result_index": 8,
+  "model_usage_since_last_result": {}
+}

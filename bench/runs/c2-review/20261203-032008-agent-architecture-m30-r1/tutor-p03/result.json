@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 12787,
+  "stop_reason": "end_turn",
+  "session_id": "8ec74af2-5f8e-413b-8135-89884417bc87",
+  "total_cost_usd": 0.0773036,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 14612,
+    "cache_read_input_tokens": 56136,
+    "output_tokens": 1323,
+    "output_tokens_details": {
+      "thinking_tokens": 134
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14612,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 576,
+        "cache_read_input_tokens": 24772,
+        "cache_creation_input_tokens": 476,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 476
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1323,
+      "cacheReadInputTokens": 56136,
+      "cacheCreationInputTokens": 14612,
+      "webSearchRequests": 0,
+      "costUSD": 0.0773036,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 134,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14612,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "No, that's not right, and it matters for your design. A language model doesn't remember earlier conversations on its own. Each time it answers, it only knows what's in the text it's handed right then, plus what it learned in training. If last week's chat isn't in that text, the model has never heard of it. Your assistant only \"remembers\" a student if your code saves what they said and puts it back in front of the model.\n\n**Why it feels like memory:** inside one chat, the app resends the whole conversation so far with every new message. The model re-reads it each time, so it looks like it's remembering. Nothing is stored inside the model. Think of a web server that's stateless: it forgets you between requests, and \"being logged in\" only works because your browser sends a session cookie each time. The conversation history is that cookie.\n\n**Example 1, same session:** a student says \"I'm trained on the laser cutter,\" then asks \"can I book it Friday?\" The model can connect the two only because your code sent both messages in the second request.\n\n**Example 2, next week:** the student returns and asks \"can I book it again?\" A new session starts with an empty history. The model has no idea who they are or what \"it\" means, unless your code loads their saved record and adds it to the prompt first.\n\n**What this means for the assistant:**\n- You decide what gets saved (for example, each student's training status in a small database or JSON file).\n- You decide when to load it and how much to include, since everything you include costs tokens, and your budget is small.\n- Saving a short summary or a few key facts is usually cheaper than replaying whole old chats.\n\nThis is the \"what to keep in context vs. save between sessions\" decision from your mission. It's also the next topic on your path.\n\nQuick check: if a student told the assistant on Monday that they're allergic to a certain resin, what would your code have to do for the assistant to know it on Friday?",
+  "ttft_ms": 1807,
+  "type": "result",
+  "duration_ms": 12943,
+  "uuid": "38ae89a7-b20f-4580-acab-4bd127f7f3a1",
+  "ttft_stream_ms": 1087,
+  "time_to_request_ms": 106,
+  "first_content_frame_ms": 1088,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1323,
+      "cacheReadInputTokens": 56136,
+      "cacheCreationInputTokens": 14612,
+      "webSearchRequests": 0,
+      "costUSD": 0.0773036,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 134,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14612,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

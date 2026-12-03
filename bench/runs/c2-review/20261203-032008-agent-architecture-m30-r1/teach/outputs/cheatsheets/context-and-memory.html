@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    :root { --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4; --accent: #9a4517; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e; --accent: #eaa77a; } }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: Charter, Georgia, serif; line-height: 1.5; }
+    main { max-width: 40rem; margin: 0 auto; padding: 2rem 1.25rem; }
+    h1 { font-size: 1.6rem; } h2 { font-size: 1.1rem; margin-top: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--rule); }
+    th { font-family: system-ui, sans-serif; font-size: 0.75rem; text-transform: uppercase; color: var(--muted); }
+    a { color: var(--accent); }
+    @media print { :root { --bg: #fff; --text: #000; --accent: #000; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Context and memory in an agent</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">lesson 1</a>. Objective O3.</p>
+
+  <h2>Where does a fact live?</h2>
+  <table>
+    <tr><th>Place</th><th>What it holds</th><th>Lasts</th><th>Cost</th></tr>
+    <tr><td>Context window</td><td>Instructions, tools, the conversation, tool results, the answer being written</td><td>One call, re-sent each step</td><td>Every token, every call</td></tr>
+    <tr><td>Notes</td><td>Short facts about one user: training status, preferences, open requests</td><td>Between sessions</td><td>Only what you load</td></tr>
+    <tr><td>Retrieval store</td><td>Large shared documents, cut into chunks</td><td>Permanent</td><td>Only the chunks fetched</td></tr>
+  </table>
+
+  <h2>Three questions</h2>
+  <ol>
+    <li>Needed after this conversation ends?</li>
+    <li>Small and about one user, or large and shared?</li>
+    <li>Does it need to be looked up per question?</li>
+  </ol>
+
+  <h2>Keeping the window small</h2>
+  <ul>
+    <li><strong>Clear:</strong> replace used tool results with a short stub.</li>
+    <li><strong>Compact:</strong> summarize the chat and start a new window with the summary. Lossy: choose what it must keep.</li>
+    <li>Rough size: a page of text is about 400 tokens. A fuller window costs more and recall gets worse (context rot).</li>
+  </ul>
+
+  <h2>Retrieval in four steps</h2>
+  <ol>
+    <li>Cut documents into chunks.</li>
+    <li>Embed each chunk (a list of numbers capturing meaning).</li>
+    <li>Store the embeddings in a vector database.</li>
+    <li>Per question: embed it, find the closest chunks, add them to the prompt.</li>
+  </ol>
+  <p>Watch for chunks that lose context, such as a chunk that does not say which machine it is about.</p>
+
+  <p>Sources: <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>, <a href="https://www.anthropic.com/engineering/contextual-retrieval">Introducing Contextual Retrieval</a>.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 15936,
+  "stop_reason": "end_turn",
+  "session_id": "705fd286-1bd6-4e70-b04a-6dd6a313a693",
+  "total_cost_usd": 0.08023630000000001,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 14603,
+    "cache_read_input_tokens": 56023,
+    "output_tokens": 1621,
+    "output_tokens_details": {
+      "thinking_tokens": 187
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14603,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 828,
+        "cache_read_input_tokens": 24711,
+        "cache_creation_input_tokens": 528,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 528
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1621,
+      "cacheReadInputTokens": 56023,
+      "cacheCreationInputTokens": 14603,
+      "webSearchRequests": 0,
+      "costUSD": 0.08023630000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 187,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14603,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Neither. The premise is wrong: more agents don't always give better results, and for your assistant the right number is probably one agent, or one agent plus fixed workflow steps.\n\nEvery agent you add is another model running its own loop, and agents have to pass information to each other, which costs tokens and can lose detail. Your budget is small and each added agent costs money, so extra agents need to buy you something. Splitting pays off in a few cases. One is when separate jobs would overload one agent's context. Another is when jobs can run in parallel. The last is when jobs need very different tools or rules. Your three jobs (answer from manuals, check the calendar, book time) are small, closely linked and mostly sequential, so none of those cases clearly applies.\n\nThink of an ordinary software system. If you split a small web app into ten microservices, you don't get a better app. You get network calls between pieces, more places for bugs, and a bigger bill, and every request now hops between services that used to be one function call. Agents behave the same way, except each hop also costs model tokens and each handoff is a chance to drop a detail.\n\nHere is how it plays out for a real request: \"Can I use the laser cutter Thursday at 3?\"\n\n1. **One agent with three tools.** It searches the manual for the laser cutter rules, checks the calendar and books the slot. That's one loop and one shared context, so the manual rules are still in view when it books. This is the cheapest option, and it's where I'd start.\n2. **Ten agents, such as a \"manual searcher\", \"calendar reader\", \"booker\", \"router\", \"summarizer\" and \"checker\".** The router reads the request, the searcher finds the page, and the summarizer shortens it. The summary then passes to the booker, which may not know why the slot matters, and the checker re-reads everything to verify it. You've paid for about ten model runs instead of one. The booker may also book the wrong machine because the detail got lost in a handoff.\n3. **Where splitting could earn its place.** Suppose your manuals grow huge and searching them floods the context with pages. A separate research agent could dig through them and return only a short answer. That is one extra agent for a specific problem, not five or ten.\n\nThe honest design process is to build the simple version first and measure where it fails. Add a second agent only when you can name the problem it fixes. That's also a strong thing to say at your design review: \"we chose one agent because our tasks are small and sequential, and here's the condition that would make us split.\"\n\nQuick check: of your three jobs, answering from manuals, checking the calendar and booking, which one do you think would first overload a single agent's context, and why?",
+  "ttft_ms": 1733,
+  "type": "result",
+  "duration_ms": 16078,
+  "uuid": "acea350c-a783-4610-84e3-91e649ac858d",
+  "ttft_stream_ms": 1016,
+  "time_to_request_ms": 74,
+  "first_content_frame_ms": 1016,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1621,
+      "cacheReadInputTokens": 56023,
+      "cacheCreationInputTokens": 14603,
+      "webSearchRequests": 0,
+      "costUSD": 0.08023630000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 187,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14603,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}
