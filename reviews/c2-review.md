@@ -82,17 +82,17 @@ The pedagogy reviewer findings led the skill to rewrite every option set with pa
 
 ### Round 6
 
-**Run:** TODO
+**Run:** bench/runs/_live/20261202-150146-agent-architecture-m30-r1, teach
 
 **My thoughts:**
 
-TODO
+The alignment reviewer made the biggest changes by cutting out several pieces of less relevant or out of scope content. It cut a table, list of commands, a Claude Code and NOTES.md example, etc. It also fixed section times so they add up to 30, but the lesson still is estimated to read in 23 minutes, and every run in this step has come in between 0.68 and 0.76 on length. The cost increased to 2.91M tokens and 8.1 minutes with three reviewers from 1.73M and 6.4 minutes with two reviewers in the last round. This is the biggest jump so far. Cutting commands was good as it strays from the idea to describe ways to operate the vendor's tool and the reviewer did remove the model-specific detail it was built to catch. The Claude Code and NOTES.md examples being cut are over-cutting as they are concrete examples of the topic. Overall, the alignment reviewer harmed more than it helped since it cut concrete examples that may be useful to the learner, even if more irrelevant content is cut. Another harm was swapping OS and database analogies for Python ones which my preferences don't ask for. I want an overall-quality reviewer to check that the length of the lesson fits the requested minutes and the lesson follows PREFERENCES.md as a whole.
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: new subagent
+- Files: tutor/.claude/agents/lesson-quality-reviewer.md, tutor/.claude/skills/teach/SKILL.md
+- Why: Every lesson in this step read short of its 30 minutes (0.68 to 0.76) and the alignment cuts swapped analogies PREFERENCES.md did not ask for, so a lesson-quality-reviewer, the last of four teach reviewers, now checks the draft's estimated length against the requested minutes, section by section, and its fit to every stated preference, and the teach skill adds length only from each section's own topic and lets the learner's preferences win over alignment cuts on examples and analogies.
 
 ## Major review
 

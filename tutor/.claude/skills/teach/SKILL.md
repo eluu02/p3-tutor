@@ -116,13 +116,15 @@ The lesson reviewers are:
 - `lesson-fact-checker`: technical correctness, every claim checked against the source it cites.
 - `lesson-pedagogy-reviewer`: the Check yourself questions, so no option can be ruled out without knowing the idea.
 - `lesson-alignment-reviewer`: alignment with the learning goal, so every section serves the stated objective at the learner's level.
+- `lesson-quality-reviewer`: overall quality, so the lesson fits the requested minutes and follows `PREFERENCES.md` as a whole.
 
 Start the lesson reviewers together, each with its own task message, and wait for all of their reports.
 
-1. Only once the draft file is written, start each lesson reviewer with a task message that names the draft's path and the objective's id, and nothing of your reasoning.
+1. Only once the draft file is written, start each lesson reviewer with a task message that names the draft's path, the objective's id and the requested minutes, and nothing of your reasoning.
    Wait for every report before you go on.
 2. Fix every finding in the draft, or decide not to and note why; a fact-check finding is fixed to what its source says, and a pedagogy finding by rewriting the option so it stays a belief a real learner could hold, with its `data-why` updated to match.
    When an alignment finding asks to cut or move a sentence that a fact-check finding added, cut or move it: a fact belongs in the lesson only when the objective needs it.
+   When a quality finding asks for more length, add it from the section's own topic, never by putting back what an alignment finding cut; when it asks for an example or analogy that `PREFERENCES.md` names, keep or add it even where an alignment finding would cut it, since the learner's stated preferences decide how the lesson teaches.
    Make every fix before you start another review, so no reviewer reads a draft that is about to change.
 3. If any report had findings, start the reviewers that had findings again on the revised draft, wait for their reports, and fix what they find.
    Stop after two reviews, or as soon as every review reports `Findings: 0`.
