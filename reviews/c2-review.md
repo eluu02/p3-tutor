@@ -96,7 +96,7 @@ The alignment reviewer made the biggest changes by cutting out several pieces of
 
 ## Major review
 
-**Run:** bench/runs/c2-review/TODO
+**Run:** bench/runs/c2-review/20261203-032008-agent-architecture-m30-r1
 
 **Live tries:**
 
@@ -106,79 +106,79 @@ TODO
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 5
 
-TODO
+The problem of conditions stated loosely from c1's live lesson is now fixed. Here, the answer to the six-tool-calls question says "Everything so far is still there unless your program clears or compacts it.", which is stated exactly right. The judge found every fact correct but misses F3.4 with the note, the lesson "never says that a larger window does not remove the need to manage context, and it does not mention caching.", which is counted against alignment rather than in here.
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 5
 
-TODO
+The Check yourself questions now contain distractors that are beliefs that a learner would hold. For example, the question "A booking request takes six tool calls. Which statement about the context at call six is correct?" contains similar answer options which vary slightly, so no answer is given away and each answer is a real misconception that a learner might have.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 4
 
-TODO
+The alignment reviewer made the most cuts to the lesson content. Overall the alignment stays on O3 besides the missing F3.4 fact mentioned in the technical correctness and facts review.
 
 #### Overall quality
 
-Rating: TODO
+Rating: 3
 
-TODO
+The lesson did not improve from c1 with a final cost of $2.22 and 2.5M tokens. The reviewers fixed sourcing issues and self check quizzes with obvious answers, but content was cut such that the facts present is 5 of 6, rather than 6 of 6 in c1, bringing the rating down. Additionally, the cost of $2.22 and 2.5M tokens is about five times the cost of c1's $0.53 cost and 0.48M tokens, further bringing the rating down.
 
 ### Quiz
 
 #### Difficulty
 
-Rating: TODO
+Rating: 4
 
-TODO
+Quiz distractors are now less obvious and are tagged with a misconception. In the quiz, q5 was the only one with a slightly obvious answer with one open-ended request answer and the rest as concrete one-path requests, which the reviewer flagged, but the quiz skill left it, saying "they are meant to be known short paths", so the issue from c1 still remains, bringing the rating down.
 
 #### Coverage of the lesson's core
 
-Rating: TODO
+Rating: 5
 
-TODO
+The quiz questions use the same split as in c1 with half of the questions covering who owns the control flow and the other half covers when a workflow is a better choice. No issues here.
 
 #### Wording and possible misreadings
 
-Rating: TODO
+Rating: 4
 
-TODO
+Correct options no longer give themselves away. The c1 giveaway for q3 was rephrased as "always does the same four things in the same order" in c2. This still hints at a fixed workflow bringing the rating down, but the answer options between the two fixed workflows are similar and contain a real misconception, so no issues on that part.
 
 #### Writing quality
 
-Rating: TODO
+Rating: 5
 
-TODO
+The key's rationales explain every distractor, for example q3's rationale says "Option d reaches the right design for a false reason: workflows can call models inside steps". Each short answer has three accepted alternatives and a rule for partial credit, for example q4's "Saying only that an agent is more expensive, without the reason, is partial." No issues here.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5
 
-TODO
+All six quiz questions are tagged O4 and set in the makerspace. q4's "Your sponsor gave you a small model budget" ties directly to the learner's mission. No issues here.
 
 ### Feedback
 
 #### Useful
 
-Rating: TODO
+Rating: 4
 
-TODO
+The fix from c1 is in place, so now every wrong or partial answer ends with a concrete next step. The issue bringing the rating down is a missing s2 grades file since feedback that doesn't arrive isn't useful. This was caused by the grade loop ending its turn while waiting for the reviewer's second pass. I chose to weigh feedback quality on s1 more than one failed delivery, so the rating is a four rather than three.
 
 #### Explains enough
 
-Rating: TODO
+Rating: 5
 
-TODO
+The summary now names each gap in plain words, for example "In q5 you said the result goes back to the model but not why: so the model can use it to choose its next step or write the final answer". Wrong answers still name the misconception in words before giving its id, and the grade reviewer's second pass also added a plain verdict at the start of wrong answers.
 
 #### Personalized to how I like things explained
 
-Rating: TODO
+Rating: 4
 
-TODO
+The feedback plainly states what is right and wrong with a short and simple explanation before going into detail. There's no flattery and phrases like "It's tempting because" are close to casual but I won't dock rating for this. The rating drops since none of the s1 feedback uses an analogy from my courses or other fields of computer science. Every example is from the makerspace which is fine.
 
 ### Compared with the previous step
 
@@ -186,4 +186,4 @@ TODO
 
 ### What the next step should fix
 
-TODO
+For the lesson, no content relating to objectives or facts should be cut. For example, F3.4 is missing with the judge note saying "never says that a larger window does not remove the need to manage context, and it does not mention caching". A planner subagent may be created to list every point an objective needs before anything is written and no reviewer can cut one. Additionally, the cost doesn't pay off, as teach went from $0.53 and 0.48M tokens to $2.22 and 2.5M tokens with an overall quality drop, so the split should cost no more than c2. Finally, for final, the grade loop must write its grades file before it ends its turn, since grade-s2 ended with "I'm waiting for its second report before I write the final files" and the learner got no feedback.
