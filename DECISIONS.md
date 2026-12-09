@@ -36,7 +36,9 @@ In `c2-review` you put reviewers on teach, quiz and grade.
 Which loop earned its cost and which did not?
 For each of the two, give what it cost in tokens against `c1-skills` and one thing its reviewer caught, or say that it caught nothing.
 
-TODO: your answer to prompt 2.
+The loop that earned its cost is quiz as it is the smallest costing loop with its cost increased about four times in c2 at 0.67M tokens compared to c1's 0.17M tokens. Although key agreement was 1.00 in both, quiz earns its cost by addressing the title and quiz q2 stem whose wording hinted at the correct answer as well as new misconception tags which increased the quiz's difficulty and wording ratings from three to four.
+
+The loop that didn't earn its cost is teach as it is the highest costing loop with its cost increased about five times in c2 at 2.51M tokens compared to c1's 0.48M tokens. This loop caught the fact checker's "billing claim not stated by the source", but there was no net change in ratings with lesson ratings adding up to 17 in both steps, and the bench facts score dropped from 1.00 to 0.83.
 
 ---
 
