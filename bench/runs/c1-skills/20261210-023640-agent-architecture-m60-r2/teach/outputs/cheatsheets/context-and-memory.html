@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    body { max-width: 40rem; margin: 0 auto; padding: 2rem 1.25rem; font-family: Charter, Georgia, serif; line-height: 1.55; color: #1f1d1a; background: #fffdf8; }
+    h1 { font-size: 1.6rem; } h2 { font-size: 1.1rem; margin-top: 1.8rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid #e4dfd4; }
+    code { font-family: ui-monospace, Menlo, monospace; font-size: 0.85em; background: #f3efe6; padding: 0.1em 0.3em; border-radius: 4px; }
+    @media (prefers-color-scheme: dark) { body { background: #171614; color: #e9e5dc; } th, td { border-color: #36332e; } code { background: #23211e; } }
+  </style>
+</head>
+<body>
+  <h1>Context and memory in an agent</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">lesson 0001</a>.</p>
+
+  <h2>Terms</h2>
+  <table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>Token</td><td>Small chunk of text; the unit of window size and of the bill.</td></tr>
+    <tr><td>Context window</td><td>The fixed amount of text the model can use on one call, including its reply.</td></tr>
+    <tr><td>Context</td><td>What is actually in the window on this call.</td></tr>
+    <tr><td>Message history</td><td>The transcript the program re-sends on every step.</td></tr>
+    <tr><td>Compaction</td><td>Summarize a long conversation and continue with the summary.</td></tr>
+    <tr><td>Notes</td><td>Facts saved outside the model by the program, loaded back in later.</td></tr>
+    <tr><td>Chunk, embedding, keyword search</td><td>Piece of a document; a meaning fingerprint for it; exact-word matching.</td></tr>
+    <tr><td>Retrieval</td><td>Search a store, load only the top few chunks into the context.</td></tr>
+  </table>
+
+  <h2>Where does it go?</h2>
+  <table>
+    <tr><th>Information</th><th>Place</th></tr>
+    <tr><td>Small and needed almost every call</td><td>In the context</td></tr>
+    <tr><td>Small, per student or task, must outlive the session</td><td>Saved notes, found by id, written by the program</td></tr>
+    <tr><td>Big, few pieces needed per question</td><td>Searchable store (keyword plus embeddings)</td></tr>
+    <tr><td>Live and changing</td><td>A tool that returns a short answer</td></tr>
+  </table>
+
+  <h2>Rules to remember</h2>
+  <ul>
+    <li>The model keeps nothing between calls; the program re-sends the transcript, so each result is paid for on every later call.</li>
+    <li>Make tool results short. Clear used results first, compact second.</li>
+    <li>A bigger window helps within a session, never across sessions.</li>
+    <li>Test search on its own: real questions, the page that should come back, how often it is in the top three.</li>
+  </ul>
+</body>
+</html>

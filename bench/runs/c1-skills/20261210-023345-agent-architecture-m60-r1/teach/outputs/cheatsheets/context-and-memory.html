@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    body { max-width: 40rem; margin: 0 auto; padding: 2rem 1rem; font-family: Georgia, serif; line-height: 1.5; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem; border-bottom: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Context and memory in an agent</h1>
+  <p>From <a href="../lessons/0001-context-and-memory-in-an-agent.html">lesson 1</a>.</p>
+  <table>
+    <tr><th>If the information is...</th><th>Put it in...</th></tr>
+    <tr><td>Needed every call, small</td><td>Context (instructions, short profile)</td></tr>
+    <tr><td>Needed for this task only</td><td>Transcript; clear or compact it later</td></tr>
+    <tr><td>Needed next session</td><td>Database (hard facts) or notes (soft preferences), loaded at start</td></tr>
+    <tr><td>Large, few parts needed per question</td><td>Retrieval library: chunk once, search per question, top few chunks</td></tr>
+  </table>
+  <h2>Rules of thumb</h2>
+  <ul>
+    <li>The model sees only this call's context; the program resends the history, so cost grows each step.</li>
+    <li>Trim in order: smaller tool results, clear used results, compact.</li>
+    <li>Hard facts (training, bookings) come from the systems that own them, never from model-written notes.</li>
+    <li>Wrong answer from the manuals? Look at what retrieval returned first.</li>
+  </ul>
+</main>
+</body>
+</html>
