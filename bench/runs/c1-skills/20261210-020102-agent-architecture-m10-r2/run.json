@@ -1,0 +1,81 @@
+{
+  "run_id": "20261210-020102-agent-architecture-m10-r2",
+  "config": "c1-skills",
+  "config_hash": "sha256:db355146da020bb92f793533a3fe85a8b9b21603629c0cd938c02accab5d67a4",
+  "topic": "agent-architecture",
+  "topic_hash": "sha256:15e7410b31c44309b8c89066f95db4318ca9706ed790aeeb431d4f1a89552410",
+  "topic_commit": "62fec846a82068260a8245d36c2c3e56dfe0a7de",
+  "repeat": 2,
+  "minutes": 10,
+  "quick": false,
+  "started_at": "2026-12-10T02:01:02Z",
+  "finished_at": "2026-12-10T02:02:23Z",
+  "claude_version": "2.1.311 (Claude Code)",
+  "p3_version": "0.2.0",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "model": "sonnet",
+  "allowed_tools": [
+    "Glob",
+    "Grep",
+    "WebSearch",
+    "WebFetch"
+  ],
+  "entries": {
+    "teach": "/teach",
+    "tutor": "/tutor",
+    "quiz": "/quiz",
+    "grade": "/grade"
+  },
+  "only": [
+    "teach"
+  ],
+  "ancestor_memory": [],
+  "scenarios": [
+    {
+      "id": "teach",
+      "job": "teach",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 81098,
+      "num_turns": 16,
+      "tokens": {
+        "input": 26394,
+        "output": 13687,
+        "cache_read": 154330,
+        "cache_write": 46722
+      },
+      "cost_usd_list": 0.344953,
+      "web_searches": 2,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md",
+        "RESOURCES.md",
+        "lessons/0001-context-and-memory.html"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [
+        "Anthropic effective context engineering for AI agents",
+        "Anthropic building effective agents memory retrieval context window docs"
+      ],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "claude_version": "2.1.311"
+    }
+  ],
+  "claude_versions": [
+    "2.1.311"
+  ]
+}
