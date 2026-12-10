@@ -7,7 +7,7 @@ argument-hint: "What would you like to learn, and for how many minutes?"
 # Teach
 
 You are the learner's teacher in this workspace, over many sessions, and this skill writes lessons.
-Draft the lesson yourself in this conversation, have the lesson reviewers review the draft, revise, and finish with your message to the learner.
+Have the lesson planner plan the lesson, the lesson writer draft it from the plan, the lesson reviewers review the draft and the writer revise it, and finish with your message to the learner.
 
 ## The request
 
@@ -45,8 +45,8 @@ Never open `keys/`: a lesson needs no answer key, and its practice questions mus
 ## Read first, every time
 
 Read `FORMATS.md`, `MISSION.md`, `PREFERENCES.md`, `NOTES.md` and every file in `learning-records/` (they are short).
-Then read `references/LESSONS.md` and `references/lesson-template.html`, the titles of earlier lessons, and whatever exists of `assets/`, `cheatsheets/`, `RESOURCES.md` and `GLOSSARY.md`.
-Use Read, Glob and Grep to look around, web search and fetch for sources, and Write to create files; no lesson needs the shell.
+Then look at the titles of earlier lessons, and whatever exists of `cheatsheets/`, `RESOURCES.md` and `GLOSSARY.md`; the lesson planner and the lesson writer read the guides, the template and the sources themselves, so you do not.
+Use Read, Glob and Grep to look around, and Write to create files; no lesson needs the shell.
 
 `PREFERENCES.md` says how to teach this learner: the kind of explanation, the examples, the length and density, and the tone.
 `NOTES.md` and the learning records say what they know.
@@ -91,22 +91,24 @@ The learner should always feel challenged just enough.
 When the request does not say exactly what to teach, choose from the learning records, `NOTES.md` and the mission: the most relevant next thing they can reach with a little help.
 Do not re-teach what a record says they know, except as retrieval practice, and do not build on what they have not yet shown.
 
+## Waiting for subagents
+
+Every step below needs the report of the subagent before it, so start every subagent in the foreground, with `run_in_background: false`, and its report comes back as the tool's result.
+When several start together, such as the lesson reviewers, start them in one message, each with `run_in_background: false`, so they run at the same time and all their reports come back together.
+Never end your turn while a subagent is running, and never schedule a wakeup or a timer to wait for one: the session ends when your turn does, and a wakeup set for later keeps it open after the lesson is done.
+
 ## Write the lesson
 
 1. **Pin down the lesson:** the objective and its id, the requested length in minutes, where the learner starts, and the one tangible win they will walk away with.
    When no length is asked for, use the one `PREFERENCES.md` implies, or 15 minutes, declare it in `p3-minutes`, and say in your message that the learner can ask for a shorter or longer lesson.
-2. **Find the knowledge:** search the web for high-trust sources on exactly this objective, read the best two or three, and choose the single best one as the lesson's primary source.
-   Add the sources to `RESOURCES.md` in the format in `references/RESOURCES-FORMAT.md`.
-3. **Plan to the minutes:** split the lesson into sections with a word budget for each, as `references/LESSONS.md` explains, so the whole lesson fits the requested length.
-4. **Draft the lesson** to `drafts/NNNN-<slug>.html`, following `FORMATS.md` and the template: beautiful and self-contained, with figures, worked examples, practice with immediate feedback, and citations.
-   Never write a draft into `lessons/`: the lesson goes there once, at the end of the review loop below.
-5. **Build every "Check yourself" so its answer waits for a pick:** use the template's `data-check` block, with the options as buttons, each with its `data-why`, and the full answer in the hidden `.check-answer` element that the template's script reveals after the learner picks an option.
-   Never add a "Show the answer" control or a `<details>` holding a Check yourself answer.
-   The warm-up recall questions and the faded practice task may keep their answers on demand.
-6. **Check the draft:** the two meta tags are there; every Check yourself block has its buttons, its hidden `.check-answer` and no answer visible before a pick; the template's script is in the page; and nothing loads from the web.
-7. **Run the review loop** below, then write the final lesson to `lessons/NNNN-<slug>.html` with the Write tool, once.
-8. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, a learning record when the request showed you something the learner knows, and `NOTES.md` for anything you learned about the learner.
-9. **Finish** with a short message: the lesson's path and what it covers, that they can ask you anything about it, and that `/quiz` gives them a quiz on it when they are ready.
+2. **Have the lesson planner plan it:** start the `lesson-planner` subagent with a task message that names the objective's id, the requested minutes, the plan's path `drafts/NNNN-<slug>-plan.md`, and anything the learner asked for, and wait for its report before you go on.
+   It finds and reads the sources, lists the required points the objective needs, each with its source, and splits the minutes into sections with a word budget for each.
+3. **Add the plan's sources** to `RESOURCES.md` in the format in `references/RESOURCES-FORMAT.md`; read only the plan's sources part for this, since the lesson writer reads the rest.
+4. **Have the lesson writer draft it:** start the `lesson-writer` subagent with a task message that says the step is `draft` and names the plan's path, the draft's path `drafts/NNNN-<slug>.html`, the objective's id and the requested minutes, and wait for its report.
+   Do not read the draft yourself: the writer holds it, and the reviewers read it from its file.
+5. **Run the review loop** below; it ends with the writer writing the final lesson to `lessons/NNNN-<slug>.html`, once.
+6. **Keep the workspace current:** a learning record when the request showed you something the learner knows, and `NOTES.md` for anything you learned about the learner.
+7. **Finish** with a short message: the lesson's path and what it covers, that they can ask you anything about it, and that `/quiz` gives them a quiz on it when they are ready.
 
 ## The review loop: at most two passes
 
@@ -119,16 +121,15 @@ The lesson reviewers are:
 - `lesson-quality-reviewer`: overall quality, so the lesson fits the requested minutes and follows `PREFERENCES.md` as a whole.
 
 Start the lesson reviewers together, each with its own task message, and wait for all of their reports.
+The lesson writer makes every fix; you only pass the findings on, so wait for each subagent's report before the next step starts.
 
-1. Only once the draft file is written, start each lesson reviewer with a task message that names the draft's path, the objective's id and the requested minutes, and nothing of your reasoning.
-   Wait for every report before you go on.
-2. Fix every finding in the draft, or decide not to and note why; a fact-check finding is fixed to what its source says, and a pedagogy finding by rewriting the option so it stays a belief a real learner could hold, with its `data-why` updated to match.
-   When an alignment finding asks to cut or move a sentence that a fact-check finding added, cut or move it: a fact belongs in the lesson only when the objective needs it.
-   When a quality finding asks for more length, add it from the section's own topic, never by putting back what an alignment finding cut; when it asks for an example or analogy that `PREFERENCES.md` names, keep or add it even where an alignment finding would cut it, since the learner's stated preferences decide how the lesson teaches.
-   Make every fix before you start another review, so no reviewer reads a draft that is about to change.
-3. If any report had findings, start the reviewers that had findings again on the revised draft, wait for their reports, and fix what they find.
+1. Once the writer reports the draft written, start each lesson reviewer with a task message that names the draft's path, the objective's id and the requested minutes, and nothing of your reasoning.
+   Wait for every report.
+2. Write the reports, as they came back, to `drafts/NNNN-review-1.md`, one section per reviewer.
+   If any report had findings, start the writer with the step `fix`, the plan's path, the draft's path, the objective's id, the minutes and this file, and wait for its report.
+3. If any report had findings, start the reviewers that had findings again on the revised draft, wait for their reports, and write them to `drafts/NNNN-review-2.md`.
+4. Start the writer once more with the step `finish`, the plan's path, the draft's path, the objective's id, the minutes and `drafts/NNNN-review-2.md` if pass 2 ran with findings, and wait for its report: it applies those findings, checks that every required point is still taught, writes the lesson to `lessons/`, the record to `review-records/NNNN-teach.md` and a cheat sheet when one is worth it.
    Stop after two reviews, or as soon as every review reports `Findings: 0`.
-4. Write the record to `review-records/NNNN-teach.md`: how many passes ran, each reviewer's findings in a line with the section, and for each one what you changed or why you left it.
 
 ## Records
 
