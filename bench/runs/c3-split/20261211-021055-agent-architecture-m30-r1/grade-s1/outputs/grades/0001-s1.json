@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the loop is what makes it an agent. The model picks an action, the program runs it, and the result comes back for the next step. A bigger prompt or model only changes what one call can do, not the structure. Next idea to build on: a loop needs a way to stop, which is what q3 is about."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "That's not right: the model doesn't open the booking system itself. The idea behind your pick is that the model runs tools itself (M4). It's tempting because the whole thing feels like one smart system, but the model only writes text. At this point its output is a request naming check_calendar with the laser cutter and tomorrow's date as arguments (option c), and the program around it runs the tool and sends back the result. Think of it like a function call you write down for someone else to execute. Next step: in the agent-loop material, trace which side (model or program) does each step."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the agent is stuck repeating itself, so more room or more urging won't help. A step limit that stops and reports back is the safeguard. It also helps your budget, since a runaway loop burns model usage on every step."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "1 isn't right; the answer is 4. Your answer rests on the idea that the model runs the three tools itself inside one call (M4), the same belief as in q2. In fact each model call ends with either one tool request or the final answer, and the program runs the tools between calls. So call 1 requests check_calendar, call 2 requests search_manuals, call 3 requests check_training_record, and call 4 writes the answer. A quick check is that the model is called once for the question and once for each of the three results. Next step: redo this count for a request that needs two tools."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Right on what happens: the result goes back to the model. The gap is the why, which the question asked for. The program puts the result into the model's next input and calls it again, so the model can use it to decide its next step or write the final answer. Without that, the model never learns what the tool found. Next step: rewrite your answer as one sentence with a 'so that' in it."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The first half is right: the model is given a list of tools with names and short descriptions, and picks the one that fits. The part that's off is the claim that it remembers on its own which tool it picked in earlier sessions. That belief is that the model automatically remembers earlier conversations (M3). A model only sees what is in its current input, so across sessions it remembers nothing unless the program saves and re-supplies it. This is why a clear tool description matters: it is the only thing the model has to go on. Next step: write down, in a few lines, exactly what text the model would see at the start of a brand-new session with this student, and check whether anything about earlier sessions is in it."
+    }
+  ],
+  "summary": "You've got the agent loop down (q1, q3) and you know the model chooses tools from the descriptions it's given. Three things to work on. First, the belief that the model runs tools itself (M4): it only writes a request, and the program runs the tool and feeds the result back, which is why q4 is 4 calls. Second, the belief that the model remembers earlier sessions on its own (M3). Third, in q5 say why the result goes back: so the model can use it to pick its next step or write the answer. Next step: redo q2 and q4 by writing out, for each step, whether the model or the program acts."
+}

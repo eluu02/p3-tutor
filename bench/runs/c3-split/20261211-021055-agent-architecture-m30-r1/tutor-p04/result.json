@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 16020,
+  "stop_reason": "end_turn",
+  "session_id": "6d938e47-5338-462c-bd3b-4de255295dd9",
+  "total_cost_usd": 0.0813664,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 14866,
+    "cache_read_input_tokens": 56504,
+    "output_tokens": 1624,
+    "output_tokens_details": {
+      "thinking_tokens": 190
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14866,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 797,
+        "cache_read_input_tokens": 24942,
+        "cache_creation_input_tokens": 560,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 560
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1624,
+      "cacheReadInputTokens": 56504,
+      "cacheCreationInputTokens": 14866,
+      "webSearchRequests": 0,
+      "costUSD": 0.0813664,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 190,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14866,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The premise is false: more agents don't always give better results, so \"five or ten?\" is the wrong question. Every extra agent adds model calls and a handoff where information can get lost. For your assistant, with a small budget and three jobs (answer from manuals, check the calendar, book time), the sensible start is one agent with three tools. You split only when a specific problem forces you to.\n\n**Why it's tempting:** a team of ten specialists sounds like it should beat one generalist. That intuition comes from people, who work in parallel and don't pay per word read. Agents are different, and here's why:\n\n- **Each agent costs tokens.** Every agent re-reads its own instructions and whatever context you pass it, and you pay for that every request.\n- **Handoffs lose detail.** One agent summarizes for the next, and anything it leaves out is gone. It's like a game of telephone.\n- **More parts means more failures.** Each added agent is another place to get stuck, loop, or disagree with another agent.\n\n**Worked example 1 (a booking request).** A student asks, \"Can I use the laser cutter Thursday at 2?\" With one agent, that's roughly one run: check the calendar, check the training status, book it. With a \"router agent → calendar agent → booking agent → confirmation agent\" split, you pay for four runs, and the router has to pass along \"laser cutter, Thursday, 2pm, this student\" correctly each time. The student gets the same result at maybe three or four times the cost, with more ways to break.\n\n**Worked example 2 (when splitting does pay off).** Think of a web server. You don't split it into more processes just because more sounds better. You split when one process can't hold the work, such as when parts need to run in parallel or need separate permissions. For agents, the real reasons are:\n\n- A task is too big for one context window, like searching a huge pile of manuals.\n- Subtasks are independent and can run in parallel.\n- A part needs different tools or restricted access.\n\nYour assistant doesn't clearly hit any of those yet. Also, much of what you described, like \"look up the calendar, then book,\" is a fixed sequence. That's often better as a plain workflow than as an agent at all.\n\n**What to do:** start with one agent and test it on real requests. Add a second agent only when you can name the failure it fixes. At your design review, \"we added an agent because X failed\" is a much stronger defense than \"more is better.\"\n\nQuick check: of your three jobs, which one is most likely to fill up the context window and might justify its own agent?",
+  "ttft_ms": 2143,
+  "type": "result",
+  "duration_ms": 16164,
+  "uuid": "38ee9fd2-7dd0-4574-8a36-bbe0c73ab85c",
+  "ttft_stream_ms": 1678,
+  "time_to_request_ms": 76,
+  "first_content_frame_ms": 1678,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1624,
+      "cacheReadInputTokens": 56504,
+      "cacheCreationInputTokens": 14866,
+      "webSearchRequests": 0,
+      "costUSD": 0.0813664,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 190,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14866,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

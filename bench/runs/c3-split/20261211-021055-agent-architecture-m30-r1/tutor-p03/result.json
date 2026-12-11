@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 19944,
+  "stop_reason": "end_turn",
+  "session_id": "c3aad48d-7615-477a-9264-f90fc7cf0e72",
+  "total_cost_usd": 0.08585770000000001,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 16171,
+    "cache_read_input_tokens": 57917,
+    "output_tokens": 1537,
+    "output_tokens_details": {
+      "thinking_tokens": 132
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16171,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 641,
+        "cache_read_input_tokens": 26307,
+        "cache_creation_input_tokens": 500,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 500
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1537,
+      "cacheReadInputTokens": 57917,
+      "cacheCreationInputTokens": 16171,
+      "webSearchRequests": 0,
+      "costUSD": 0.08585770000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 132,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16171,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Not quite. A language model doesn't remember earlier conversations on its own. Each time you call it, it only sees the text you send in that one request. If last week's chat isn't in that text, the model has no idea it happened. So your assistant will only remember a student if your code saves what they said and puts it back in front of the model later.\n\n**Why it feels like memory.** In a single chat, the app re-sends the whole conversation so far with every new message. The model reads it fresh each time, so it looks like it's remembering. Once a new session starts with an empty history, it's gone. The model's training also doesn't update from your chats, so nothing leaks between sessions that way.\n\nHere's the idea in terms from other parts of computer science.\n\n- **Web server:** HTTP is stateless. The server doesn't know you're the same user as a minute ago unless your browser sends a session cookie or ID. The model is the server, and the saved history is the cookie. Your app has to do that part.\n- **Pure function:** Think of the model as a function where the output depends only on its inputs. Call it with the same text and you get a similar answer, and nothing from earlier calls carries over. Anything you want it to \"know\" has to be in the arguments.\n\n**What this means for your assistant.**\n1. When a student finishes a session, your code saves the facts you care about, like their training status or which machines they asked about, to a database or a JSON file.\n2. When they come back, your code looks up their record and adds it to the text sent to the model, for example \"This student completed laser cutter training on Nov 3.\"\n3. You decide what's worth saving, since everything you re-send takes up space in the context window and costs tokens. Saving a short summary is usually cheaper than replaying whole transcripts, and that matters on your small budget.\n\nThis is the \"what to save between sessions\" decision from your mission, so it's a good one to bring to your design review.\n\nQuick check: if a student told the assistant last week \"I'm only allowed to use the 3D printer\", what would your code need to do for the assistant to respect that today?",
+  "ttft_ms": 8351,
+  "type": "result",
+  "duration_ms": 20088,
+  "uuid": "21fa9626-5571-47b4-8ef5-04c4843296f2",
+  "ttft_stream_ms": 7878,
+  "time_to_request_ms": 83,
+  "first_content_frame_ms": 7878,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1537,
+      "cacheReadInputTokens": 57917,
+      "cacheCreationInputTokens": 16171,
+      "webSearchRequests": 0,
+      "costUSD": 0.08585770000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 132,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16171,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

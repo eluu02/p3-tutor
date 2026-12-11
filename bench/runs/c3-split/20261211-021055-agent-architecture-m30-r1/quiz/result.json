@@ -1,0 +1,136 @@
+{
+  "duration_api_ms": 204933,
+  "stop_reason": "end_turn",
+  "session_id": "0873eae1-4727-426d-afa9-e5fc88574511",
+  "total_cost_usd": 0.6135890000000002,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 48152,
+    "cache_read_input_tokens": 334097,
+    "output_tokens": 19536,
+    "output_tokens_details": {
+      "thinking_tokens": 4580
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 48152,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 466,
+        "cache_read_input_tokens": 54819,
+        "cache_creation_input_tokens": 3969,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3969
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 42,
+      "outputTokens": 29064,
+      "cacheReadInputTokens": 448645,
+      "cacheCreationInputTokens": 82309,
+      "webSearchRequests": 0,
+      "costUSD": 0.6135890000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7897,
+      "cacheCreationEphemeral5mInputTokens": 34157,
+      "cacheCreationEphemeral1hInputTokens": 48152,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01MdovyyyoYj1NySLhWVHa1L",
+      "tool_input": {
+        "command": "cd /private/var/folders/sy/ttgm1zm16m93nr6qrf40yqvh0000gn/T/p3-qs6izqdk; mkdir -p drafts review-records\ncat > drafts/0002-quiz.json <<'EOF'\n{\n  \"id\": \"0002\",\n  \"objective\": \"O4\",\n  \"title\": \"Workflows, agents and who owns the control flow\",\n  \"items\": [\n    {\n      \"id\": \"q1\",\n      \"type\": \"mcq\",\n      \"objective\": \"O4\",\n      \"stem\": \"Which statement best separates a workflow from an agent?\",\n      \"options\": [\n        {\"id\": \"a\", \"text\": \"A workflow never calls a language model, but an agent always does\"},\n        {\"id\": \"b\", \"text\": \"In a workflow, code written in advance sets the order of steps; in an agent, the model picks them\"},\n        {\"id\": \"c\", \"text\": \"A workflow makes one model call per request, but an agent makes several\"},\n        {\"id\": \"d\", \"text\": \"In a workflow, the model's output is ignored; in an agent, it is acted on\"}\n      ]\n    },\n    {\n      \"id\": \"q2\",\n      \"type\": \"short\",\n      \"objective\": \"O4\",\n      \"stem\": \"A teammate's makerspace design handles every booking request the same way: look up the calendar, check the student's training record, then ask the model to write the reply. Is this a workflow or an agent, and what decides the order of the steps? Answer in one sentence.\"\n    },\n    {\n      \"id\": \"q3\",\n      \"type\": \"mcq\",\n      \"objective\": \"O4\",\n      \"stem\": \"Every machine booking in the makerspace needs the same four steps in the same order: check training, check the calendar, create the booking, send a confirmation. Which design is the better choice for this part of the assistant?\",\n      \"options\": [\n        {\"id\": \"a\", \"text\": \"An agent, because the model can then handle any booking request without being told the steps\"},\n        {\"id\": \"b\", \"text\": \"An agent, because steps the model chooses are easier to check than steps written in code\"},\n        {\"id\": \"c\", \"text\": \"An agent, because a fixed order cannot use a model to write the confirmation message\"},\n        {\"id\": \"d\", \"text\": \"A workflow, because the steps and their order are known in advance, so code can run them the same way each time\"}\n      ]\n    },\n    {\n      \"id\": \"q4\",\n      \"type\": \"short\",\n      \"objective\": \"O4\",\n      \"stem\": \"A student asks, \\\"My 3D print keeps warping, what should I check?\\\" Which lookups help depends on what each earlier lookup returns. Should the assistant handle this as a fixed workflow or as an agent, and why? Answer in one sentence.\"\n    },\n    {\n      \"id\": \"q5\",\n      \"type\": \"mcq\",\n      \"objective\": \"O4\",\n      \"stem\": \"A design has one model call that reads a student's question and outputs a single word, \\\"booking\\\" or \\\"manual\\\". Code you wrote then runs either the booking handler or the manual handler, both fixed in advance. Who owns the control flow, and what is this design?\",\n      \"options\": [\n        {\"id\": \"a\", \"text\": \"Your code owns it, so this is a workflow; the model's word is only data the code branches on\"},\n        {\"id\": \"b\", \"text\": \"The model owns it, so this is an agent; its word decides which handler runs\"},\n        {\"id\": \"c\", \"text\": \"The model owns it, so this is an agent; the design can take more than one path\"},\n        {\"id\": \"d\", \"text\": \"Your code owns it, so this is a workflow; a model call may not appear inside a workflow\"}\n      ]\n    },\n    {\n      \"id\": \"q6\",\n      \"type\": \"short\",\n      \"objective\": \"O4\",\n      \"stem\": \"At the design review, a reviewer asks why the booking part is a fixed workflow instead of an agent. Your team's model budget is small. In one or two sentences, give a reason that is about cost.\"\n    }\n  ]\n}\nEOF\ncat > drafts/0002-key.json <<'EOF'\n{\n  \"id\": \"0002\",\n  \"items\": [\n    {\n      \"id\": \"q1\",\n      \"answer\": \"b\",\n      \"rationale\": \"The difference is who owns the control flow: in a workflow the developer's code fixes the steps and their order, in an agent the model decides the next step in a loop. Whether a model is called (a), how many times (c), or whether its output is used (d) does not decide it; a workflow can chain many model calls.\",\n      \"distractors\": {\"a\": \"M9\", \"c\": \"M10\", \"d\": \"M9\"}\n    },\n    {\n      \"id\": \"q2\",\n      \"answer\": \"A workflow; code written in advance decides the order.\",\n      \"accepted\": [\"workflow, the developer's code fixes the order\", \"It is a workflow because the steps and order are fixed in code, not chosen by the model\", \"A workflow: the program, not the model, controls the sequence\"],\n      \"rationale\": \"Full credit needs both the label (workflow) and the owner (the code or developer fixes the order). Saying 'workflow' without the reason is partial. Calling it an agent because it contains a model call shows M7 (any use of a model makes it an agent).\"\n    },\n    {\n      \"id\": \"q3\",\n      \"answer\": \"d\",\n      \"rationale\": \"When the steps and their order are known in advance, a fixed workflow is the better choice: it runs the same way each time and needs no model decisions about what to do next. A workflow can still call the model for the confirmation text (c). Flexibility the task does not need (a) is not a benefit, and model-chosen steps are harder, not easier, to check (b).\",\n      \"distractors\": {\"a\": \"M8\", \"b\": \"M8\", \"c\": \"M9\"}\n    },\n    {\n      \"id\": \"q4\",\n      \"answer\": \"An agent, because the next lookup depends on earlier results, so the steps cannot be fixed in advance.\",\n      \"accepted\": [\"agent; the path is not known ahead of time so the model must choose each step\", \"Agent, since which step comes next depends on what the previous results show\", \"Agent, because the model needs to decide the steps as it goes\"],\n      \"rationale\": \"Full credit needs the choice (agent) and the reason (the needed steps depend on earlier results, so they cannot be written in advance). 'Agent' with no reason, or a reason like 'it is harder' or 'agents are smarter', is partial or wrong. Choosing a workflow shows the opposite error: forcing a fixed order on an open-ended task.\"\n    },\n    {\n      \"id\": \"q5\",\n      \"answer\": \"a\",\n      \"rationale\": \"The code you wrote decides what runs next: it has a fixed set of handlers and branches on the model's word. The model supplies a label, which is data, but does not choose steps freely or loop. This kind of design (a model call that routes to fixed paths) is a workflow. Workflows may contain model calls (d is wrong), and having more than one path does not make a design an agent (c).\",\n      \"distractors\": {\"b\": \"M7\", \"c\": \"M10\", \"d\": \"M9\"}\n    },\n    {\n      \"id\": \"q6\",\n      \"answer\": \"A workflow uses a known, small number of model calls per request, while an agent loops an unpredictable number of times, and each step costs more as the context grows.\",\n      \"accepted\": [\"The workflow's cost per request is fixed and predictable; an agent may take many extra model calls\", \"Fixed steps mean fewer model calls and no deciding steps, so it is cheaper than an agent loop\", \"An agent makes extra model calls to decide what to do next, which a fixed workflow avoids\"],\n      \"rationale\": \"Full credit: names that a workflow needs fewer or a known number of model calls (no calls spent on deciding the next step), or that its cost is predictable, versus an agent's variable number of calls. A reason not about cost (for example 'it is more reliable') is partial. Saying that an agent is cheaper because it is smarter shows M8.\"\n    }\n  ]\n}\nEOF"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01Jjzc6t71vHvfKGUotV3Loj",
+      "tool_input": {
+        "command": "python3 -I - <<'PY'\nimport json\nq=json.load(open('drafts/0002-quiz.json')); k=json.load(open('drafts/0002-key.json'))\nI={i['id']:i for i in q['items']}\ndef opts(i,l):\n    I[i]['options']=[{\"id\":x,\"text\":t} for x,t in zip(\"abcd\",l)]\nopts('q1',[\"Code has the model summarize a manual page, then has it translate the summary\",\"The model chooses its next tool on each turn, and the program runs it until the model stops\",\"Code looks up a training record, then has the model write a reply from what it found\",\"Code sends one question to the model three times and returns the longest answer\"])\nI['q3']['options'][2]['text']=\"A workflow, because a fixed order would leave the model with no role anywhere in the booking\"\nI['q5']['stem']=\"A design has one model call that reads a student's question and outputs one word, \\\"booking\\\" or \\\"manual\\\". Code you wrote lists both handlers, the booking handler and the manual handler, and runs the one that matches the word. Who owns the control flow, and what is this design?\"\nI['q5']['options'][3]['text']=\"Your code owns it, so this is a workflow; a workflow should be code only, so the model call is a flaw\"\nI['q6']['stem']=\"At the design review, you propose a fixed order of steps for the booking part instead of an agent. Your team's model budget is small. In one or two sentences, give a reason for this choice that is about cost.\"\nK={i['id']:i for i in k['items']}\nK['q5']['distractors']['b']=\"M11\"\njson.dump(q,open('quizzes/0002.json','w'),indent=2)\njson.dump(k,open('keys/0002.json','w'),indent=2)\nfrom collections import Counter\nprint(Counter(i['type'] for i in q['items']))\nPY\ncat > review-records/0002-quiz.md <<'EOF'\n# Review record: quiz 0002 (O4)\n\nPasses: 2 (the first run reviewed nothing because the draft files were not yet written, so it is not counted).\n\n## Pass 1 (17 findings)\n- q3: option d the only workflow option and longest. Changed to two agent and two workflow options of similar length.\n- q1, q3, q5: absolutes only in wrong options. Rewrote q1 as scenarios; softened q3 c; reworded q5 d.\n- Title gave away \"control flow\". Retitled neutrally.\n- q4 stem gave the reason. Removed the dependency wording.\n- q6 stem named the label. Reworded to ask for a cost reason.\n- q1 b matched q2's answer word for word. Rewrote q1 as \"which design is an agent\" scenarios.\n- q1 d and q3 b were implausible or shared ids. Replaced q1 d; reworded q3 b to \"smarter and more reliable\".\n- M7 to M10 not defined in the workspace. They are new ids for this objective (M7 any model use makes it an agent, M8 agents are better by default, M9 workflows have no model calls, M10 more calls or paths make an agent); no existing id was reused.\n- q5 ambiguity about routing. Added to the stem that code lists both handlers.\n\n## Pass 2 (15 findings)\n- q1 b stood out by subject and length. Rewrote all four options to the same shape and length.\n- q3 c and q5 d absolute wording. Softened both.\n- q5 stem gave away the reason. Removed \"the model chooses nothing beyond that word\".\n- q1 c resembled the q2 scenario. Changed to a training-record lookup.\n- q6 stem named q3's conclusion. Reworded as a fixed order of steps; the label stays implied, kept because the cost question needs a design to defend.\n- q5 b mapped to M7 but showed another belief. Remapped to new id M11 (the model's output picking a branch means the model owns the flow).\n- Left unchanged: overlap between q2, q3 and q5 (the idea is the objective's core, so some echo is unavoidable); q3 d echoing the stem's fixed steps; q5 b still arguable by a reader who calls routing an agent, which the stem now blocks by saying the code lists the handlers.\nEOF"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 1
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "quiz-reviewer": 3
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 19,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz 0002 is written to `quizzes/0002.json`, with its key in `keys/0002.json`. It's titled \"Choosing a design for the makerspace assistant\" and serves O4.\n\n- **Items:** six in all, alternating multiple choice and short answer: q1, q3 and q5 are multiple choice, and q2, q4 and q6 are short answer.\n- **What it covers:** who owns the control flow, a fixed booking flow, an open-ended troubleshooting question, a routing design, and a cost argument for the design review.\n- **Lesson status:** there's no lesson on O4 yet, so the quiz checks the objective itself at the level its wording states.\n- **Review:** the `quiz-reviewer` subagent ran two passes. The record is in `review-records/0002-quiz.md`.\n- **New misconception ids:** the workspace had none for this objective, so the key uses M7 to M11. I made them up for this quiz, and they're defined in the review record.\n- **Problems:** the first reviewer run started before the draft files existed and reviewed nothing. Passes 1 and 2 came after the drafts were written. The second pass still reported findings. I fixed most of them, but q5 option b can still be argued by someone who calls routing an agent. I added to the q5 stem that the code lists both handlers, which should settle it. The final quiz and key didn't get a third review.\n\nYou can take it whenever you're ready.",
+  "ttft_ms": 2191,
+  "type": "result",
+  "duration_ms": 196792,
+  "uuid": "c8396e4d-2f12-4a5d-9a98-eafe9de3dc6d",
+  "ttft_stream_ms": 1701,
+  "time_to_request_ms": 116,
+  "first_content_frame_ms": 1702,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 42,
+      "outputTokens": 29064,
+      "cacheReadInputTokens": 448645,
+      "cacheCreationInputTokens": 82309,
+      "webSearchRequests": 0,
+      "costUSD": 0.6135890000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7897,
+      "cacheCreationEphemeral5mInputTokens": 34157,
+      "cacheCreationEphemeral1hInputTokens": 48152,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

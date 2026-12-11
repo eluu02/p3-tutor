@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 14341,
+  "stop_reason": "end_turn",
+  "session_id": "eb178e64-e54c-4111-9590-765f6bd66b0f",
+  "total_cost_usd": 0.08224390000000001,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 14940,
+    "cache_read_input_tokens": 56519,
+    "output_tokens": 1682,
+    "output_tokens_details": {
+      "thinking_tokens": 271
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14940,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 788,
+        "cache_read_input_tokens": 24951,
+        "cache_creation_input_tokens": 625,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 625
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1682,
+      "cacheReadInputTokens": 56519,
+      "cacheCreationInputTokens": 14940,
+      "webSearchRequests": 0,
+      "costUSD": 0.08224390000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 271,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14940,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Short version:** Think of the model as a customer at a restaurant and your program as the waiter. The customer can't walk into the kitchen. They can only say what they want, and the waiter goes and gets it. Tool calling works the same way. The model writes a request like \"check the booking calendar for Thursday\", and your program does the lookup and hands the result back. The model never touches the calendar itself.\n\n**The detailed version:**\n\nPicture a customer who has a menu but can't leave the table. The menu lists what the kitchen can make: dish names, what each one is, and what you need to tell them (steak, and how done). The customer reads it, decides, and tells the waiter their order. The waiter goes to the kitchen, and a plate comes back. The customer reads the result and decides what's next, whether that's another order or \"that's all, thanks.\"\n\nHere is how that maps to your assistant:\n- **The menu** is the list of tool descriptions. The model only knows a tool exists, and when to use it, because the description says so.\n- **The order** is the model's output. It's just text in a structured shape, something like \"tool: check calendar, day: Thursday\". Nothing has happened yet.\n- **The waiter and kitchen** are your program. It reads the order, does the real work, and gets a real result.\n- **The plate coming back** is the tool result, which gets added to the conversation. The model reads it and continues.\n\nWorked example 1: a student asks, \"Is the laser cutter free Thursday?\" The model can't know that from training. So it orders \"check calendar, laser cutter, Thursday\". Your program runs the lookup and returns \"booked 2–4pm\". The model then answers in plain language: \"It's free except 2–4pm.\"\n\nWorked example 2: a student says, \"Book me the 3D printer at 5.\" The model first orders a calendar check. The plate comes back \"free\", so it orders \"book 3D printer, 5pm\". That result comes back \"confirmed\", and only then does it say \"You're booked.\" This is your loop from earlier: order, plate, decide, repeat.\n\nWhere the analogy breaks: a real customer eats the food, but the model reads the result as text and uses it to write its next message. Also, a waiter would catch a nonsense order, but your program has to do that checking itself. And if a tool's description on the menu is vague, the model will order the wrong thing.\n\nQuick check to see if it clicked: in the booking example, who actually changes the calendar, the model or your program? Say why in a sentence.",
+  "ttft_ms": 1353,
+  "type": "result",
+  "duration_ms": 14488,
+  "uuid": "0fd76000-9f4c-4c4a-83f8-b79e63ef7b29",
+  "ttft_stream_ms": 851,
+  "time_to_request_ms": 90,
+  "first_content_frame_ms": 852,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1682,
+      "cacheReadInputTokens": 56519,
+      "cacheCreationInputTokens": 14940,
+      "webSearchRequests": 0,
+      "costUSD": 0.08224390000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 271,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14940,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

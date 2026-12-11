@@ -1,0 +1,109 @@
+{
+  "duration_api_ms": 97361,
+  "stop_reason": "end_turn",
+  "session_id": "79f9df39-a2fb-4b89-8c12-ba9e01347c79",
+  "total_cost_usd": 0.3455542,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 6238,
+    "cache_read_input_tokens": 122100,
+    "output_tokens": 4825,
+    "output_tokens_details": {
+      "thinking_tokens": 59
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 6238,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 543,
+        "cache_read_input_tokens": 42472,
+        "cache_creation_input_tokens": 3054,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3054
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 26,
+      "outputTokens": 11972,
+      "cacheReadInputTokens": 280772,
+      "cacheCreationInputTokens": 58148,
+      "webSearchRequests": 0,
+      "costUSD": 0.3455542,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1947,
+      "cacheCreationEphemeral5mInputTokens": 23258,
+      "cacheCreationEphemeral1hInputTokens": 34890,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxicnxp1-af2a5c37"
+  },
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 1
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded quiz 0001, submission s1: 2 correct, 2 partial and 2 wrong.\n\n- **q1 (correct):** the loop is what makes a system an agent.\n- **q2 (wrong):** the model doesn't open the booking system itself. Its output is a request naming `check_calendar` with the arguments, and the program runs the tool.\n- **q3 (correct):** a step limit is the right safeguard against the stuck loop.\n- **q4 (wrong):** the answer is 4, not 1. Each model call ends in one tool request or the final answer, and the program runs the tools between calls.\n- **q5 (partial):** you got what happens, since the result goes back to the model. You left out why: so the model can use it to pick its next step or write the answer.\n- **q6 (partial):** the model does choose from the tool names and descriptions it's given. It doesn't remember on its own which tool it picked in earlier sessions.\n\n**Still open:**\n- **The model runs tools itself (M4):** this cost you q2 and q4. The model only writes text, and the program does the running.\n- **The model remembers earlier sessions on its own (M3):** the model only sees what's in its current input. Anything from earlier sessions has to be saved and re-supplied by the program.\n\n**Next step:** redo q2 and q4 by writing out, for each step, whether the model or the program acts. The M3 point leads straight into the context and memory topic, so we'll start there.\n\nI haven't graded s2, the spaced-practice attempt, yet.\n\nThe grades are in `grades/0001-s1.json`. I also wrote the review record, a learning record (`0003`) and the `NOTES.md` update.",
+  "ttft_ms": 1344,
+  "type": "result",
+  "duration_ms": 44980,
+  "uuid": "55332dd5-f632-475e-b94e-f68b9fe25df6",
+  "ttft_stream_ms": 795,
+  "time_to_request_ms": 19,
+  "first_content_frame_ms": 795,
+  "queued_turn_count": 0,
+  "result_index": 1,
+  "model_usage_since_last_result": {}
+}

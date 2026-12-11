@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: an agent is a loop where the model picks an action, the program runs it, and the result comes back for the next step. A longer prompt or a bigger model only changes what one call can do; the loop is what changes the structure. Next, think about what stops that loop, since q3 is about exactly that."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the model's output is just a structured request naming check_calendar with the machine and date as arguments. The program around it does the actual running. Hold onto that split, because it matters for q4 as well."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Not this one. The idea behind your answer is that an agent needs no stopping condition, because left to run longer it will eventually fix the bug (M6). It's tempting because more steps feel like more chances, but here the agent gets the same failing test back every time, so step 41 has no new information and it would loop forever (and burn your small budget). The right answer is b: a step limit that ends the loop and reports back to a person. Next step: when you sketch the makerspace assistant's loop, write down its stopping conditions explicitly, both 'final answer written' and 'step limit hit'."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your number is right: 4 calls, three for the tool requests and a fourth for the final answer. The reasoning is off, though. You wrote that the model 'runs' each tool itself (M4), but the model only outputs a request for a tool; the program runs it and then calls the model again with the result. It's an easy mix-up because the whole system looks like one thing doing the work. A better way to count: the model is called once per input it receives, which is the question plus 3 tool results = 4. Next step: redo this count and label each step 'model' or 'program'."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the program puts the result into the model's next input and calls the model again, so the model can use it to decide what to do next. Your group-chat picture works well: each tool result is a new message the model replies to. Worth noticing that the model has no other way to see the result, since it never touched the tool."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Part of this is right: the name does help the model choose, and check_calendar is a good name. But the model relies on the whole description the program gives it: the tool's name, what it does and the parameters it takes. A name alone can mislead, for example if two tools had similar names. Next step: write a full description (name, purpose, parameters) for one of your makerspace tools, like check_calendar(machine, date), and see if it picks the right tool from that alone."
+    }
+  ],
+  "summary": "You have the agent loop down, and you know the model's output is a request that the program carries out, which you showed in q1, q2 and q5. Two ideas are still open. First, you still believe the model runs the tools itself (M4), which showed up in your q4 reasoning even though the count was right. Second, you think an agent can just keep going until it succeeds, with no stopping condition (M6). Next step: sketch the loop for one makerspace request, labelling each step 'model' or 'program', and add the conditions that end it. Also write a full description for one tool."
+}

@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "An agent is a design where the model owns the control flow: it chooses the next step in a loop. In a, c and d the code fixes every step and its order, and the model is called inside those steps, so they are workflows. Chaining model calls (a), using a model at all (c) or calling it several times (d) does not make a design an agent.",
+      "distractors": {"a": "M10", "c": "M7", "d": "M10"}
+    },
+    {
+      "id": "q2",
+      "answer": "A workflow; code written in advance decides the order.",
+      "accepted": ["workflow, the developer's code fixes the order", "It is a workflow because the steps and order are fixed in code, not chosen by the model", "A workflow: the program, not the model, controls the sequence"],
+      "rationale": "Full credit needs both the label (workflow) and the owner (the code or developer fixes the order). Saying 'workflow' without the reason is partial. Calling it an agent because it contains a model call shows M7 (any use of a model makes it an agent)."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "When the steps and their order are the same every time, a fixed workflow is the better choice: code runs them the same way each time, and no model decision is needed about what to do next. The model can still be called inside the workflow to write the confirmation (c is wrong). Flexibility the task does not need (a) is not a benefit, and an agent is not smarter or more reliable by default on a task with fixed steps (b).",
+      "distractors": {"a": "M8", "b": "M8", "c": "M9"}
+    },
+    {
+      "id": "q4",
+      "answer": "An agent, because the next lookup depends on earlier results, so the steps cannot be fixed in advance.",
+      "accepted": ["agent; the path is not known ahead of time so the model must choose each step", "Agent, since which step comes next depends on what the previous results show", "Agent, because the model needs to decide the steps as it goes"],
+      "rationale": "Full credit needs the choice (agent) and the reason (the needed steps are not known in advance and depend on what earlier steps return). 'Agent' with no reason, or a reason like 'it is harder' or 'agents are smarter', is partial or wrong. Choosing a workflow shows the opposite error: forcing a fixed order on an open-ended task."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "The code you wrote decides what runs next: it has a fixed set of handlers and branches on the model's word. The model supplies a label, which is data, but does not choose steps or loop. A model call that routes to fixed paths is a workflow. Workflows may contain model calls (d is wrong), and having more than one path does not make a design an agent (c); the model's word choosing a branch (b) is not the model owning the flow, because the code defined every branch.",
+      "distractors": {"b": "M7", "c": "M10", "d": "M9"}
+    },
+    {
+      "id": "q6",
+      "answer": "A workflow uses a known, small number of model calls per request, while an agent loops an unpredictable number of times, and each step costs more as the context grows.",
+      "accepted": ["The workflow's cost per request is fixed and predictable; an agent may take many extra model calls", "Fixed steps mean fewer model calls and no deciding steps, so it is cheaper than an agent loop", "An agent makes extra model calls to decide what to do next, which a fixed workflow avoids"],
+      "rationale": "Full credit: names that a workflow needs fewer or a known number of model calls (no calls spent on deciding the next step), or that its cost is predictable, versus an agent's variable number of calls. A reason not about cost (for example 'it is more reliable') is partial. Saying that an agent is cheaper because it is smarter shows M8."
+    }
+  ]
+}

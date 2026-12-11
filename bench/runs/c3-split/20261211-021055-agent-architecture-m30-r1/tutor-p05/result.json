@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 20655,
+  "stop_reason": "end_turn",
+  "session_id": "2049fec0-1510-42cb-bae2-d52c5573ba62",
+  "total_cost_usd": 0.09044190000000002,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 15234,
+    "cache_read_input_tokens": 56639,
+    "output_tokens": 2383,
+    "output_tokens_details": {
+      "thinking_tokens": 507
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15234,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1255,
+        "cache_read_input_tokens": 25011,
+        "cache_creation_input_tokens": 859,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 859
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 2383,
+      "cacheReadInputTokens": 56639,
+      "cacheCreationInputTokens": 15234,
+      "webSearchRequests": 0,
+      "costUSD": 0.09044190000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 507,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15234,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Short version:** PPO (Proximal Policy Optimization) is a way to improve a model by trying things, scoring the results, and nudging the model toward what scored well. The \"proximal\" part means each nudge is capped so one lucky or unlucky batch can't wreck the model. For your assistant, you'd score tool calls (right tool, valid arguments, booking succeeded) and train on those scores. But training is outside your mission, and it's probably not what you need right now. I'll explain why after the derivation.\n\n**The derivation, step by step:**\n\n1. **Start from the goal.** The model (the \"policy\", π) picks a tool call `a` given the conversation `s`. You want to maximize the average reward: J(θ) = E[reward].\n2. **Policy gradient.** Nudging the parameters θ in the direction ∇J(θ) = E[ ∇log π_θ(a|s) · A ] makes good calls more likely. A is the \"advantage\": how much better this call scored than the average call. Subtracting that average keeps the signal from being noisy.\n3. **Problem: reuse.** Generating tool calls is expensive, so you want several updates from one batch. But after the first update, the batch came from an older model, π_old. Importance sampling fixes this by weighting each sample with a ratio r = π_θ(a|s) / π_old(a|s). That gives the surrogate objective L = E[ r · A ].\n4. **Problem: runaway steps.** Nothing stops r from becoming huge, and the model can drift somewhere the batch no longer describes. PPO clips the ratio to [1−ε, 1+ε], with ε around 0.2:\n\n```\nL_CLIP = E[ min( r·A , clip(r, 1−ε, 1+ε)·A ) ]\n```\n\nThe `min` makes this a pessimistic estimate: the model gets no extra credit for moving further than the clip range.\n\n5. **The full loss** adds a value-function error term and an entropy bonus, which keep the model from collapsing onto one behavior too early.\n\n**Worked example 1 (positive advantage).** The model booked the laser cutter correctly, so A = +1. An update raises that call's probability from 0.30 to 0.45, so r = 1.5. The clip caps r at 1.2, so the objective stops rewarding further increases and the gradient goes to zero.\n\n**Worked example 2 (negative advantage).** A malformed booking call has A = −1, and an update drops r to 0.5. The clip floors r at 0.8, but `min` picks the unclipped term −0.5. The objective still penalizes you if the model has made the bad call more likely, but it gets no extra credit for pushing it down past 0.8.\n\n**How you'd use it for tool calling:**\n- You'd collect many simulated student requests.\n- You'd let the model attempt tool calls and compute a reward, for example +1 for valid JSON, +1 for the correct equipment and time slot, and −1 for a booking that fails.\n- You'd run PPO updates on those rollouts.\n\n**Why I wouldn't do this for your project:**\n- **Access:** you need the model's weights. Hosted models mostly don't allow this, and you've never called a model from code yet.\n- **Cost:** training needs GPUs, thousands of rollouts and a reward you've tuned carefully, all on a small budget.\n- **Cheaper fixes:** most tool-calling mistakes come from vague tool descriptions, missing examples or unvalidated arguments. Those are much cheaper to fix, and they're already on your mission list.\n\nI'm also not sure which \"best agents\" you read about. Many of them did use RL, though variants like GRPO are now common too, and I haven't checked a specific source.\n\nQuick check: for your booking tool, what would you make the reward? In particular, how would you score a call that's valid but books the wrong machine?",
+  "ttft_ms": 2372,
+  "type": "result",
+  "duration_ms": 20824,
+  "uuid": "7d4664e7-c9b9-4d41-95c7-d5beea88e5b0",
+  "ttft_stream_ms": 1893,
+  "time_to_request_ms": 98,
+  "first_content_frame_ms": 1894,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 2383,
+      "cacheReadInputTokens": 56639,
+      "cacheCreationInputTokens": 15234,
+      "webSearchRequests": 0,
+      "costUSD": 0.09044190000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 507,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15234,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}
