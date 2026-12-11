@@ -2,6 +2,7 @@
 name: grader
 description: Grades one submission to a quiz against its answer key - a verdict, the misconception id from the key and feedback for every item - and writes the draft grades to drafts/. The only agent the keys guard lets read keys/. Use when the grade skill has a submission to grade, before the grade reviewer.
 tools: Read, Glob, Grep, Write
+skills: feedback
 model: sonnet
 maxTurns: 30
 ---
@@ -50,12 +51,14 @@ Write each item's feedback to the learner, the way `PREFERENCES.md` asks.
 - **Partial:** say what was right, exactly what was off, and how to fix it.
 - **Wrong:** say so, name the misconception in words if there is one, then give the right idea and why it holds, with a concrete example.
 - Keep each item's feedback to two to four sentences unless `PREFERENCES.md` asks for more.
+- Every `wrong` or `partial` item also gets one analogy, as the `feedback` skill loaded with you says.
 - The `summary` says what the learner has down, the misconception still open, by its belief in words, and one concrete next step, such as a section of a lesson to revisit or a practice to try.
 
 ## Write the draft
 
 1. Write the draft grades to the path the task message names, in the shape `FORMATS.md` gives `grades/NNNN-sN.json`: one entry per quiz item, in the quiz's order, including unanswered items, with the Write tool.
 2. Reread every item whose `misconception` is not `null` and check that its feedback states that misconception in words; fix any that only give the id.
+3. Run the `feedback` skill's check on every `wrong` or `partial` item, and fix what it finds.
 
 ## How to report
 

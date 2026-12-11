@@ -26,6 +26,20 @@ The guard runs in the bench and in grade-s1, the main conversation's Bash call t
 - Files: tutor/.claude/agents/grader.md, tutor/.claude/skills/grade/SKILL.md
 - Why: With the guard on, the main conversation could not read the key and the misconception hit rate fell from 1.00 to 0.00, so a grader subagent, the one agent the guard allows into keys/, now reads the key, quiz, submission, PREFERENCES.md and learning records and drafts the grades, and the grade skill starts it in the foreground, waits, runs the grade-reviewer and writes grades/ once.
 
+### Round 2
+
+**Run:** bench/runs/_live/20261211-213701-agent-architecture-m30-r1, grade-s1 only
+
+**My thoughts:**
+
+The grader was allowed to read the key as expected and the misconception hit rate rose to 1.00 from 0.00, with the three questions now tagged. Verdict agreement held at 1.00. The tokens, minutes, and list price increased to 0.42M tokens, 1.4 minutes, and $0.41 from 0.39M tokens, 1.1 minutes, and $0.32. This is a small increase in cost for a large change in misconception hit rate. I want a feedback skill that makes sure every wrong or partial item in grades uses an analogy from a field of computer science, loaded by the grader, and used by the grade skill when it fixes the reviewer's findings.
+
+**What changed:**
+
+- Kind: new skill
+- Files: tutor/.claude/skills/feedback/SKILL.md, tutor/.claude/agents/grader.md, tutor/.claude/skills/grade/SKILL.md
+- Why: These thoughts ask for one analogy from a field of computer science in every wrong or partial item, so a feedback skill now holds that rule, the grader loads it through its skills field and checks every such item against it, and the grade skill follows it when it fixes the grade reviewer's findings, without changing a verdict or a misconception id.
+
 ## Major review
 
 **Run:** bench/runs/final/TODO

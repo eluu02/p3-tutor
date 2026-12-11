@@ -47,7 +47,7 @@ A reviewer with a fresh context reads the feedback the way the learner will, wit
 
 1. Only once the draft file is written, start the `grade-reviewer` subagent with a task message that names the draft grades file, the quiz and the submission, and nothing of your reasoning.
    Wait for its report before you go on.
-2. Fix every finding in the draft's feedback, or decide not to and note why, following the feedback rules in `.claude/agents/grader.md`; never change a verdict or a misconception id because of a finding.
+2. Fix every finding in the draft's feedback, or decide not to and note why, following the feedback rules in `.claude/agents/grader.md` and the `feedback` skill in `.claude/skills/feedback/SKILL.md`, which every `wrong` or `partial` item keeps its analogy under; never change a verdict or a misconception id because of a finding.
 3. If the report had any findings, start a new `grade-reviewer` on the revised draft, wait for its report, and fix what it finds.
    Stop after two reviews, or as soon as a review reports `Findings: 0`.
 
