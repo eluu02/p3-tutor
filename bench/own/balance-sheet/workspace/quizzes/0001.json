@@ -1,0 +1,73 @@
+{
+  "id": "0001",
+  "objective": "O1",
+  "title": "Classifying Balance Sheet Items",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "A company's balance sheet shows Retained Earnings of $40,000. Which statement best describes this item?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is an asset: the $40,000 of cash the company is holding in its bank account."
+        },
+        {
+          "id": "b",
+          "text": "It is part of equity: the total profits the company has kept in the business rather than paid out as dividends."
+        },
+        {
+          "id": "c",
+          "text": "It is a balancing figure the accountant enters at the end so that total assets equal total liabilities plus equity."
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "A company reports the following balances: Cash $12,000; Accounts Receivable $8,000; Inventory $15,000; Equipment $40,000; Accounts Payable $9,000; Long-term Bank Loan $30,000. What is the company's total for current assets?",
+      "unit": "USD"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O1",
+      "stem": "A company takes out a bank loan that must be repaid in full in five years. How should this loan be classified on the balance sheet (asset, liability or equity, and current or non-current)? Briefly explain why."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "An owner invests $20,000 of personal savings in their new company, and the company records Owner's Capital of $20,000. How is Owner's Capital classified on the company's balance sheet?",
+      "options": [
+        {
+          "id": "a",
+          "text": "As an asset, because Owner's Capital is the $20,000 of cash the owner put into the company's bank account."
+        },
+        {
+          "id": "b",
+          "text": "As equity, because it records the owner's claim on the company's assets arising from their investment."
+        },
+        {
+          "id": "c",
+          "text": "As neither; it is an adjusting amount the accountant enters so that the two sides of the balance sheet match."
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "A company reports the following balances: Cash $5,000; Inventory $10,000; Prepaid Insurance $1,200; Accounts Payable $7,500; Wages Payable $2,500; Unearned Revenue $3,000; Mortgage Payable $60,000; Common Stock $25,000. What is the company's total for liabilities?",
+      "unit": "USD"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O1",
+      "stem": "A company pays $1,200 today for an insurance policy that covers the next 12 months. How should this Prepaid Insurance be classified on today's balance sheet (asset, liability or equity, and current or non-current)? Briefly explain why."
+    }
+  ]
+}

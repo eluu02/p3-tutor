@@ -1,0 +1,53 @@
+{
+  "id": "0001",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Retained earnings are part of equity: the profits the company has kept over its life instead of paying them out as dividends. They are the owners' claim on the assets, not a specific pile of cash, since those profits may already have been spent on inventory, equipment or other assets. They are also a real account built up from recorded transactions, not a figure added at the end to make the two sides match.",
+      "distractors": {
+        "a": "M1",
+        "c": "M2"
+      }
+    },
+    {
+      "id": "q2",
+      "answer": 35000,
+      "tolerance": 0.5,
+      "rationale": "Current assets are the assets expected to become cash or be used up within 12 months: Cash $12,000 + Accounts Receivable $8,000 + Inventory $15,000 = $35,000. Equipment ($40,000) is a non-current asset. Accounts Payable ($9,000) and the Long-term Bank Loan ($30,000) are liabilities, so none of the three are included."
+    },
+    {
+      "id": "q3",
+      "answer": "Non-current liability, because the company owes the money to the bank and does not have to repay it within the next 12 months.",
+      "accepted": [
+        "Long-term liability: it is a debt the company owes, due in more than one year.",
+        "A non-current (long-term) liability, since it is an obligation to the bank that falls due in five years, beyond the next 12 months."
+      ],
+      "rationale": "A right answer must say two things. First, the loan is a liability, because it is an obligation the company owes to an outside party. Second, it is non-current (long-term), because repayment is due more than 12 months from the balance sheet date. An answer that gets only one of these right earns partial credit. An answer that calls the loan an asset because the cash came in is wrong."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "Owner's Capital is equity: it records the owner's claim on the company's assets that comes from their investment. The $20,000 of cash they put in is recorded separately as an asset (Cash). Owner's Capital is the matching claim on that asset, not the cash itself. Both entries come from recording the transaction, so Owner's Capital is not a figure added to force the sides to match.",
+      "distractors": {
+        "a": "M1",
+        "c": "M2"
+      }
+    },
+    {
+      "id": "q5",
+      "answer": 73000,
+      "tolerance": 0.5,
+      "rationale": "Liabilities are amounts the company owes to others: Accounts Payable $7,500 + Wages Payable $2,500 + Unearned Revenue $3,000 + Mortgage Payable $60,000 = $73,000. Unearned Revenue is a liability because the company owes customers goods or services they have already paid for. Cash, Inventory and Prepaid Insurance are assets, and Common Stock is equity, so none of them are included. A common wrong answer is $70,000, which leaves out Unearned Revenue."
+    },
+    {
+      "id": "q6",
+      "answer": "Current asset, because the company has paid for insurance coverage it will use up over the next 12 months.",
+      "accepted": [
+        "A current asset: it is a benefit the company has already paid for and will use within one year.",
+        "Short-term asset, since the prepaid coverage will be consumed within the next 12 months."
+      ],
+      "rationale": "A right answer must say two things. First, Prepaid Insurance is an asset, because the company has paid in advance for a future benefit (coverage it is owed). Second, it is current, because that benefit will be used up within 12 months of the balance sheet date. An answer that gets only one of these right earns partial credit. Calling it an expense or a liability is wrong: no money is owed, and the cost has not been used up yet."
+    }
+  ]
+}

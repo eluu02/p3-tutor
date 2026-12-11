@@ -1,0 +1,5 @@
+# Mission
+
+I'm a business major and this intro accounting class is required, but I also want to actually understand it instead of just memorizing. I can sort things into assets and liabilities now, but I'm not sure what makes something current, and I honestly thought equity was just the company's cash. Right now the balance sheet feels like a list of numbers that somehow adds up, and I don't really see why it does. I want to get it before the class moves on, because I know everything later builds on it.
+
+When I'm done, I want to be able to take any transaction, like buying inventory on credit or paying off a loan, and say exactly which accounts change and why the sheet still balances. I also want to look at a real company's balance sheet and tell whether it can pay its bills and how much it relies on debt, without having to guess.

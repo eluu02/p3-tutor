@@ -1,0 +1,55 @@
+{
+  "id": "balance-sheet",
+  "title": "The Balance Sheet: Assets, Liabilities and Equity",
+  "learner_summary": "The learner is an undergraduate business student in an introductory accounting course who has already taken a quiz on classifying balance sheet items. They can sort line items into assets, liabilities and equity and total the current assets correctly. They still confuse current with non-current, and they tend to think of equity as the company's cash. They have not yet worked through how a transaction changes two accounts at once while keeping Assets = Liabilities + Equity in balance.",
+  "minutes": 30,
+  "teach_objective": "O2",
+  "quiz_objective": "O3",
+  "graded_quiz": "0001",
+  "submissions": [
+    "s1"
+  ],
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "The learner can sort common line items (cash, inventory, accounts payable, long-term debt, retained earnings and so on) into assets, liabilities or equity, and into current or non-current where that applies."
+    },
+    {
+      "id": "O2",
+      "text": "The learner can state the accounting equation (Assets = Liabilities + Equity) and show how a given business transaction changes at least two balance sheet accounts while the equation stays in balance."
+    },
+    {
+      "id": "O3",
+      "text": "The learner can calculate working capital, the current ratio and the debt-to-equity ratio from a simple balance sheet, and say what each one shows about a company's liquidity or leverage."
+    }
+  ],
+  "facts": [
+    {
+      "id": "F2.1",
+      "objective": "O2",
+      "text": "The accounting equation is Assets = Liabilities + Equity, and it holds after every recorded transaction, so total assets always equal total liabilities plus total equity."
+    },
+    {
+      "id": "F2.2",
+      "objective": "O2",
+      "text": "Every transaction changes at least two accounts. For example, buying $5,000 of inventory on credit raises inventory (an asset) by $5,000 and accounts payable (a liability) by $5,000."
+    },
+    {
+      "id": "F2.3",
+      "objective": "O2",
+      "text": "Some transactions move value between accounts on the same side of the equation, so totals stay the same. For example, using $2,000 cash to buy equipment lowers cash by $2,000 and raises equipment by $2,000, and total assets do not change."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "M1",
+      "text": "Equity is the cash the company has in the bank, or the company's market value.",
+      "correction": "Equity is the owners' residual claim on the assets: Assets minus Liabilities, measured at book (accounting) value. It is not a pool of cash, and it usually differs from the company's market value."
+    },
+    {
+      "id": "M2",
+      "text": "The balance sheet balances because the accountant adjusts a number at the end to make both sides match.",
+      "correction": "It balances because of double-entry bookkeeping. Every transaction is recorded with equal effects that keep Assets = Liabilities + Equity true. If the two sides don't match, that points to an error, not to a need for a plug figure."
+    }
+  ]
+}

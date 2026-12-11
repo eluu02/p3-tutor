@@ -1,0 +1,30 @@
+{
+  "quiz": "0001",
+  "learner": "John Doe",
+  "answers": [
+    {
+      "id": "q1",
+      "response": "a"
+    },
+    {
+      "id": "q2",
+      "response": 35000
+    },
+    {
+      "id": "q3",
+      "response": "It's a liability because the company has to pay the money back to the bank. It's a current liability since loans are debts the business is paying off."
+    },
+    {
+      "id": "q4",
+      "response": "a"
+    },
+    {
+      "id": "q5",
+      "response": 73000
+    },
+    {
+      "id": "q6",
+      "response": "It's an asset because the company already paid for the insurance and gets the coverage. It's non-current because the policy lasts a whole year, so it's long-term."
+    }
+  ]
+}

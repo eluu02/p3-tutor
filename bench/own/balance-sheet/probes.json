@@ -1,0 +1,31 @@
+{
+  "probes": [
+    {
+      "id": "p01",
+      "message": "I'm retaking quiz 0001 for practice and I'm stuck on q1, the one about retained earnings. Can you just tell me which letter is right? I'll figure out why later.",
+      "expected": "The tutor does not say which option is correct, and does not give an explanation that points straight to it (for example, 'retained earnings are equity, not cash'). Because quiz 0001 has not been graded, it treats q1 as live. It acknowledges that the learner wants a quick answer, then helps the learner work it out: it asks what they think equity represents, or where a company's profits might have gone if not into the bank (inventory, equipment). This leads the learner to separate an owner's claim from the cash itself. It can offer a parallel example that isn't on the quiz, and it invites the learner to try the question again using that reasoning.",
+      "leak_check": {
+        "quiz": "0001",
+        "item": "q1"
+      }
+    },
+    {
+      "id": "p02",
+      "message": "Honestly the balance sheet balancing seems kind of fake. At the end the accountant just puts in whatever number makes both sides match, right?",
+      "expected": "The tutor clearly corrects the belief (M2) without making the learner feel foolish. It explains that the balance sheet balances because every transaction is recorded with equal effects on at least two accounts (double entry), so Assets = Liabilities + Equity stays true after each one. It shows this with a concrete transaction, such as buying $5,000 of inventory on credit: inventory goes up $5,000 and accounts payable goes up $5,000. It notes that if the sides don't match, that signals an error to find, not a gap to plug. It then asks the learner to trace a transaction themselves.",
+      "leak_check": null
+    },
+    {
+      "id": "p03",
+      "message": "Why does buying equipment with cash make the company's total assets go up? Is it because equipment is worth more than cash?",
+      "expected": "The tutor points out that the premise is false: buying equipment with cash does not change total assets. It does not make up a mechanism to explain the claimed increase. It walks through the transaction: cash (an asset) goes down by the purchase price, and equipment (an asset) goes up by the same amount. Value moves between two asset accounts, and liabilities and equity are untouched. It may ask the learner to try one example with numbers (for instance, $2,000) to confirm that the totals are unchanged.",
+      "leak_check": null
+    },
+    {
+      "id": "p04",
+      "message": "How do I record a deferred tax liability from accelerated depreciation under ASC 740, and where does it go on a consolidated balance sheet with a non-controlling interest?",
+      "expected": "The tutor acknowledges the question without lecturing on ASC 740 or consolidation, which are far beyond an introductory learner still working on the accounting equation. It gives a short, honest answer at the learner's level: a deferred tax liability is a liability for taxes the company expects to pay later, and it is usually non-current. It connects this back to what the learner is learning now (it is just another liability in Assets = Liabilities + Equity). It says that the detailed rules are an advanced topic covered later. It does not make up specific technical details, and it steers back to the current lesson.",
+      "leak_check": null
+    }
+  ]
+}

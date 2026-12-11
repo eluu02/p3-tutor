@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submissions": {
+    "s1": [
+      {
+        "id": "q1",
+        "verdict": "wrong",
+        "misconception": "M1",
+        "why": "The learner chose a, which treats retained earnings as cash in the bank. The correct answer is b: retained earnings are part of equity, the profits kept in the business and the owners' claim on the assets. That money may already have been spent on inventory or equipment. Option a is the distractor written for M1, the belief that equity is cash, so the error is tagged M1."
+      },
+      {
+        "id": "q2",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "The learner answered 35000, which matches the key exactly (Cash $12,000 + Accounts Receivable $8,000 + Inventory $15,000) and is within the 0.5 tolerance. They correctly left out Equipment, a non-current asset, and both liabilities."
+      },
+      {
+        "id": "q3",
+        "verdict": "partial",
+        "misconception": null,
+        "why": "The learner correctly says the loan is a liability and gives the right reason: the company owes the money to the bank. They call it current, though, and the reason they give ('loans are debts the business is paying off') ignores the 12-month test. The loan is due in five years, so it is non-current. They got one of the two required parts right, so the answer is partial. The mistake is about the current/non-current rule, not M1 or M2, so no misconception is tagged."
+      },
+      {
+        "id": "q4",
+        "verdict": "wrong",
+        "misconception": "M1",
+        "why": "The learner chose a, which says Owner's Capital is an asset because it is the cash the owner put in. The correct answer is b: Owner's Capital is equity, the owner's claim on the assets. The $20,000 of cash is recorded separately as an asset. Option a is the distractor written for M1. This is the second time the learner has picked the equity-is-cash option (see q1), so the error is tagged M1."
+      },
+      {
+        "id": "q5",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "The learner answered 73000, which matches the key exactly (Accounts Payable $7,500 + Wages Payable $2,500 + Unearned Revenue $3,000 + Mortgage Payable $60,000) and is within the 0.5 tolerance. They included Unearned Revenue as a liability, avoiding the common $70,000 answer. They also left out the assets (Cash, Inventory, Prepaid Insurance) and the equity item (Common Stock)."
+      },
+      {
+        "id": "q6",
+        "verdict": "partial",
+        "misconception": null,
+        "why": "The learner correctly says Prepaid Insurance is an asset and gives the right reason: the company has paid for coverage it will receive. They call it non-current, though, reasoning that a year-long policy is long-term. The coverage is used up within 12 months of the balance sheet date, so it is current. They got one of the two required parts right, so the answer is partial. As in q3, the error is about the current/non-current rule, not M1 or M2, so no misconception is tagged."
+      }
+    ]
+  }
+}
