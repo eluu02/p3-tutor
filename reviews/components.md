@@ -140,6 +140,6 @@ An example of a finished entry:
 - Kind: skill
 - Step added: final
 - Purpose: TODO
-- With and without: reviews/final.md, Round 2 (without) and Round 3 (with)
+- With and without: reviews/final.md, Round 2 (without) and the final full run (with)
 - Review: TODO
 - Kept in final: TODO
