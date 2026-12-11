@@ -14,17 +14,17 @@ Keep every heading as it is, because `p3 check` reads them, and add a round by c
 
 ### Round 1 (optional)
 
-**Run:** TODO
+**Run:** bench/runs/_live/20261211-102258-agent-architecture-m30-r1, grade-s1 only
 
 **My thoughts:**
 
-TODO
+The guard runs in the bench and in grade-s1, the main conversation's Bash call to read the quiz and keys came back with "Blocked by the keys guard: the answer keys in keys/ are for the grader subagent only...". As a cost, the misconception hit rate fell from 1.00 to 0.00, since three questions were tagged none. I want a subagent whose name is "grader" to pass the guard, and this subagent should read the key, quiz, PREFERENCES.md, the learning records for feedback, and submissions/. The grader subagent should draft grades with the misconception id for each wrong or partial answer taken from the key. The grade skill should start the grader in the foreground and wait for its report, then the grade-reviewer reviews the grader's draft, and the grade skill writes grades/ once.
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: new subagent
+- Files: tutor/.claude/agents/grader.md, tutor/.claude/skills/grade/SKILL.md
+- Why: With the guard on, the main conversation could not read the key and the misconception hit rate fell from 1.00 to 0.00, so a grader subagent, the one agent the guard allows into keys/, now reads the key, quiz, submission, PREFERENCES.md and learning records and drafts the grades, and the grade skill starts it in the foreground, waits, runs the grade-reviewer and writes grades/ once.
 
 ## Major review
 
