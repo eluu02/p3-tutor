@@ -53,7 +53,7 @@ The writer subagent did reduce cache reads and token usage from round two. Now, 
 
 ## Major review
 
-**Run:** bench/runs/c3-split/TODO
+**Run:** bench/runs/c3-split/20261211-021055-agent-architecture-m30-r1
 
 **Live tries:**
 
@@ -63,27 +63,27 @@ TODO
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 5
 
-TODO
+The judge found 6 of 6 facts present and correct, and no misconceptions, though it also found that F3.4's caching nuance is not mentioned, which will count against alignment. One example I checked is the token table whose sums are correct: 1,100 + 1,780 + 1,980 = "4,860", marked "illustrative".
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 5
 
-TODO
+This lesson has the same strengths as c2-review. The checks still use real beliefs as distractors. The structure is the same with a warm-up, short then detailed explanations, two examples per section, Check yourself questions, and a worked practice.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 4
 
-TODO
+The lesson now includes F3.4, which is the issue from c2-review, but the caching nuance that's missing brings the rating down since the mission states "cost per request matters", and caching is what makes repeated context cheaper. Otherwise, the lesson still ties to the mission and is at the learner's level.
 
 #### Overall quality
 
-Rating: TODO
+Rating: 4
 
-TODO
+The length ratio is now 1.035 from 0.773 in c2, which is nearly exactly the requested length. Teach facts is now 1.00 from 0.83 in c2. The tokens used are now 2.56M tokens, only slightly above my ceiling of 2.51M tokens from c2. The issue preventing a rating of five are the list price increasing to $2.76 from $2.22 and teach is still about five times c1-skills' 0.48M tokens, similar to c2.
 
 ### Compared with the previous step
 
@@ -91,4 +91,4 @@ TODO
 
 ### What the next step should fix
 
-TODO
+Teach used 2.56M tokens against my 2.51M token ceiling, and $2.76 against c2-review's $2.22. Teach must use fewer tokens than the 2.51M token ceiling. Teach must finish well inside the limit when a 60 minute lesson is requested by using fewer passes since the teach limit is 45 minutes and a timeout that occurs counts as 0 facts in my pre-registration. The lesson never mentions caching, so the plan should list, with each cost, the way to reduce it.
