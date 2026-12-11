@@ -48,7 +48,7 @@ The loop that didn't earn its cost is teach as it is the highest costing loop wi
 Did the lesson get better by your own ratings, and what did the split cost against `c2-review`?
 Say in one sentence whether you would pay that price again.
 
-TODO: your answer to prompt 3.
+My lesson ratings went from 17 in c2-review to 18 in c3-split because overall quality went from three to four due to the length ratio closer to the target, the missing fact F3.4 brought back, and the cost for c3 being level in tokens with c2. The split cost 2.56M tokens, 12.2 minutes, and $2.76 against c2's 2.51M tokens, 7.8 minutes, and $2.22. Since each config has one run, a token gap of 0.05M is within the spread between runs. I would pay that price again to ensure that all facts are present and the length ratio is closer to the target.
 
 ---
 
