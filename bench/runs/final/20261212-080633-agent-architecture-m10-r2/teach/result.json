@@ -1,0 +1,158 @@
+{
+  "duration_api_ms": 547646,
+  "stop_reason": "end_turn",
+  "session_id": "cdeb8562-aeca-4412-bbf2-2737c53e0e19",
+  "total_cost_usd": 1.7093927000000002,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 49191,
+    "cache_read_input_tokens": 393409,
+    "output_tokens": 7951,
+    "output_tokens_details": {
+      "thinking_tokens": 70
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 49191,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 564,
+        "cache_read_input_tokens": 59435,
+        "cache_creation_input_tokens": 392,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 392
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 94,
+      "outputTokens": 74352,
+      "cacheReadInputTokens": 810787,
+      "cacheCreationInputTokens": 308613,
+      "webSearchRequests": 0,
+      "costUSD": 1.6701057000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 12764,
+      "cacheCreationEphemeral5mInputTokens": 259422,
+      "cacheCreationEphemeral1hInputTokens": 49191,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 105295,
+      "outputTokens": 17515,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 2,
+      "costUSD": 0.039287,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 12213,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 12,
+    "requested": {
+      "background": 0,
+      "foreground": 12,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 12,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "lesson-planner": 1,
+      "lesson-writer": 3,
+      "lesson-fact-checker": 2,
+      "lesson-pedagogy-reviewer": 2,
+      "lesson-alignment-reviewer": 2,
+      "lesson-quality-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 25,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote the O3 lesson: `lessons/0001-context-and-memory.html`. It's set to 10 minutes. The writer estimated about 1,550 words and didn't count them, so say if it feels too long or short. I also wrote a one-page cheat sheet, `cheatsheets/context-and-memory.md`.\n\nIt covers:\n- **Context window:** what's in it, and why a bigger one doesn't fix a long manual.\n- **Between steps:** what the loop piles into context, and trimming old tool results or compaction.\n- **Between sessions:** the model forgets, so the student's training status has to be stored outside it and read back in.\n- **Retrieval and notes:** loading one manual page instead of the whole manual, and notes written by the assistant.\n- **Practice:** four \"Check yourself\" questions, all built on the makerspace assistant, plus a prompt to explain the design to a teammate in your own words.\n\nTwo reviewer suggestions were left out on purpose:\n- I kept the \"stateless web server\" analogy, because your preferences ask for computer-science examples.\n- I didn't add one extra answer option to the \"Between steps\" check.\n\nCost per token has no source yet, so the lesson doesn't give prices. I noted this as a gap in `RESOURCES.md`.\n\nI made no learning record, since you haven't shown understanding of this material yet. Ask me anything about the lesson. `/quiz` gives you a quiz on it when you're ready. Quiz 0001, on the agent loop, still hasn't been graded, so you could also run `/grade` on it.\n\nQuestion for you: should the next lesson go deeper on how retrieval finds the right page (searching by meaning), or on writing tool descriptions for the assistant?",
+  "ttft_ms": 1501,
+  "type": "result",
+  "duration_ms": 392474,
+  "uuid": "31319387-7d7f-48d5-b862-fc97386c4ef4",
+  "ttft_stream_ms": 994,
+  "time_to_request_ms": 214,
+  "first_content_frame_ms": 994,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 94,
+      "outputTokens": 74352,
+      "cacheReadInputTokens": 810787,
+      "cacheCreationInputTokens": 308613,
+      "webSearchRequests": 0,
+      "costUSD": 1.6701057000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 12764,
+      "cacheCreationEphemeral5mInputTokens": 259422,
+      "cacheCreationEphemeral1hInputTokens": 49191,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 105295,
+      "outputTokens": 17515,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 2,
+      "costUSD": 0.039287,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 12213,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}
