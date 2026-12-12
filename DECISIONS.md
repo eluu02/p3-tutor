@@ -68,6 +68,8 @@ Then the result, with the numbers of the ablation's run beside `final`'s, and wh
 
 TODO: your answer to prompt 5.
 
+I removed the lesson-quality-reviewer subagent as it finds the least in each pass. Its main job is also done elsewhere since the planner's word budget gives length ratios near the target and the writer follows PREFERENCES.md. The quality will likely not change with teach facts staying at 1.00, length ratio between 0.9 and 1.1, and token savings of around 0.3M tokens.
+
 ---
 
 ## 6. Your blind picks against your open reviews
