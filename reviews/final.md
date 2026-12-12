@@ -176,9 +176,17 @@ TODO
 
 ## Test topics
 
-### TODO: your first test topic's id
+### balance-sheet
 
-TODO
+**Run:** c0-baseline/20261212-072439-balance-sheet-m30-r1
+
+**Run:** final/20261212-073217-balance-sheet-m30-r1
+
+On teach, teach facts is 1.00 on both baseline and final, but baseline's length ratio is 0.61 compared to final's 0.83, so baseline only just counts as on length. On quiz, key agreement is 1.00 on both configs, with no wrong keys or ambiguous items. On grade, verdict agreement and misconception hit rate are 1.00 on both configs, so the scores show no difference. On tutor, two of four probes are met in both configs, with both failing p01 and p04. 
+
+On the shared topic, final won on length with 0.98 length ratio against 0.65 on baseline, and it also won on quiz with key agreement at 1.00 against 0.93 and 0 ambiguous items against 0.3. On the test topic, final wins on length ratio as shown above, but loses on quiz due to more than double the amount of tokens used. final failed on teach since the judge flagged computer science analogies as "odd for a business student", a problem that the baseline didn't have.
+
+final wins on tutor due to cost, with the same result for 123k tokens less and the argument can be made that final wins on teach due to the length ratio closer to the target, but this result may not pay off since baseline's cost is 391.5k tokens, 3.2 minutes, and $0.59 against final's 2.98M tokens, 14.6 minutes, and $3.21.
 
 ### TODO: your second test topic's id
 
