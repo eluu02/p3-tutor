@@ -57,7 +57,7 @@ My lesson ratings went from 17 in c2-review to 18 in c3-split because overall qu
 Which components did `final` keep and which did it drop, and what rule did you use to decide?
 Then name one change anywhere on the ladder that did not pay off: what you expected, what you measured, and what you did about it.
 
-TODO: your answer to prompt 4.
+final dropped no components built so far and added a grader subagent and a feedback skill. Each component added answered a measured problem such as the planner bringing facts from 0.83 to 1.00. I kept a component if it answered a measured problem and teach stayed within 10% of my 2.51M token ceiling. For other jobs, I kept them since their cost was small, for example, the grader took the misconception hit rate from 0.00 to 1.00 for 0.03M more tokens. One change that didn't pay off was the planner subagent in round one in c3-split which was expected to add F3.4 back to the lesson at no more than 2.51M tokens. Facts went up to 1.00, but tokens rose to 4.62M from 2.51M which is nearly double. To fix this, I added the writer, resulting in token usage falling to 2.26M.
 
 ---
 
