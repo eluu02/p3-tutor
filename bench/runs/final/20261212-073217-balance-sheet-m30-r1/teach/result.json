@@ -1,0 +1,158 @@
+{
+  "duration_api_ms": 1181493,
+  "stop_reason": "end_turn",
+  "session_id": "f6aa2b86-cb9f-43c9-9f86-35d6546db7c8",
+  "total_cost_usd": 3.2108313,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 50660,
+    "cache_read_input_tokens": 425131,
+    "output_tokens": 9779,
+    "output_tokens_details": {
+      "thinking_tokens": 241
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 50660,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 737,
+        "cache_read_input_tokens": 60889,
+        "cache_creation_input_tokens": 407,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 407
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 126,
+      "outputTokens": 157032,
+      "cacheReadInputTokens": 1769352,
+      "cacheCreationInputTokens": 519384,
+      "webSearchRequests": 0,
+      "costUSD": 3.1219572,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 47172,
+      "cacheCreationEphemeral5mInputTokens": 468724,
+      "cacheCreationEphemeral1hInputTokens": 50660,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 500396,
+      "outputTokens": 37669,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 2,
+      "costUSD": 0.0888741,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 29059,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 12,
+    "requested": {
+      "background": 0,
+      "foreground": 12,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 12,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "lesson-planner": 1,
+      "lesson-writer": 3,
+      "lesson-fact-checker": 2,
+      "lesson-pedagogy-reviewer": 2,
+      "lesson-alignment-reviewer": 2,
+      "lesson-quality-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 26,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The O2 lesson is written: `lessons/0001-accounting-equation-transactions.html`, set to 30 minutes. I couldn't count its words. The writer estimates 4,800–5,000, which is inside the range the bench counts as fitting a 30-minute lesson (2,700–6,750). The reviewers ran two passes and the writer applied their findings, but nobody re-reviewed the final version after the last fixes.\n\n- **What it teaches:** why Assets = Liabilities + Equity has to balance. Equity is shown as the owners' claim on the assets, not cash. It then works through an owner investing money, borrowing from a bank, buying inventory on credit, paying off a loan, and swapping one asset for another. Each example shows which accounts change and checks that the sheet still balances.\n- **Practice:** Check yourself questions with hidden answers, plus a worked example and a faded \"your turn\" task.\n- **Your preferences:** each section opens with a short version before the detail. The analogies come from computer science and stay at the big-picture level.\n- **Sources:** the lesson cites AccountingCoach, OpenStax and Lumen/LibreTexts, which I added to `RESOURCES.md`. No source I could read walks through a full loan repayment. That example rests on the AccountingCoach principal-payment page for the cash and loan entries, plus a Lumen payment row for the balances.\n- **Cut for fit:** I moved the limits of the equation (balancing doesn't prove the numbers are right) and the rule that only an actual exchange is recorded out of the main text.\n- **Other files:** a one-page cheat sheet at `cheatsheets/0001-accounting-equation-transactions.md`, and a note in `NOTES.md`. I wrote no learning record, because nothing yet shows you've done this. I kept owner withdrawals and part-cash, part-loan purchases out of the lesson so a quiz can use them.\n\nYou can ask me anything about the lesson. `/quiz` gives you a quiz on it when you're ready. Quiz 0001 is still ungraded, and `/grade` will do that.\n\nOne question for you: do you want to be pointed to a study group or class forum for this course? `RESOURCES.md` has no community listed yet.",
+  "ttft_ms": 1243,
+  "type": "result",
+  "duration_ms": 873285,
+  "uuid": "115db7ff-ee0a-4174-a204-205f2d781c87",
+  "ttft_stream_ms": 798,
+  "time_to_request_ms": 80,
+  "first_content_frame_ms": 799,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 126,
+      "outputTokens": 157032,
+      "cacheReadInputTokens": 1769352,
+      "cacheCreationInputTokens": 519384,
+      "webSearchRequests": 0,
+      "costUSD": 3.1219572,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 47172,
+      "cacheCreationEphemeral5mInputTokens": 468724,
+      "cacheCreationEphemeral1hInputTokens": 50660,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 500396,
+      "outputTokens": 37669,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 2,
+      "costUSD": 0.0888741,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 29059,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

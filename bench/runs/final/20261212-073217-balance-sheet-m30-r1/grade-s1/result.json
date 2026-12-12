@@ -1,0 +1,122 @@
+{
+  "duration_api_ms": 63314,
+  "stop_reason": "end_turn",
+  "session_id": "ec4eaced-24d3-4f54-866b-bf0e9dc1982e",
+  "total_cost_usd": 0.3207462,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 28790,
+    "cache_read_input_tokens": 229737,
+    "output_tokens": 4508,
+    "output_tokens_details": {
+      "thinking_tokens": 120
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 28790,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 465,
+        "cache_read_input_tokens": 36330,
+        "cache_creation_input_tokens": 3096,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3096
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 28,
+      "outputTokens": 9269,
+      "cacheReadInputTokens": 281077,
+      "cacheCreationInputTokens": 62683,
+      "webSearchRequests": 0,
+      "costUSD": 0.3207462,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1319,
+      "cacheCreationEphemeral5mInputTokens": 33893,
+      "cacheCreationEphemeral1hInputTokens": 28790,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1,
+      "grade-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 15,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "John, I graded quiz 0001: 2 correct, 2 partial and 2 wrong.\n\n**What was right**\n- **q2 (current assets, $35,000):** correct.\n- **q5 (liabilities, $73,000):** correct.\n- **q3 and q6:** you got the asset-or-liability half right on both.\n\n**What was wrong**\n- **q1 and q4 (wrong):** you picked \"a\" on both, treating equity as cash the company holds. It's actually the owners' claim on the assets. This is still open, and it matches the pattern already in your notes.\n- **q3 (partial):** a loan due in five years is non-current, not current.\n- **q6 (partial):** a one-year prepaid policy gets used up within 12 months, so it's current, not non-current.\n- **Rule behind both partials:** the 12-month cutoff decides current versus non-current, not whether something is a debt or lasts \"a whole year\".\n\n**Next step:** redo q3 and q6 using the 12-month rule. Then write the two entries for an owner investing $20,000: Cash up as an asset, Owner's Capital up as equity. Say which one is the cash and which one is the claim.\n\nThe feedback for each item is in `grades/0001-s1.json`. The reviewer found no problems with it. I also added a learning record, `learning-records/0002-equity-read-as-cash-and-current-rule.md`, and updated `NOTES.md`.",
+  "ttft_ms": 1383,
+  "type": "result",
+  "duration_ms": 63992,
+  "uuid": "2fc878df-4b39-4800-8105-cbfd7c3cf16f",
+  "ttft_stream_ms": 916,
+  "time_to_request_ms": 85,
+  "first_content_frame_ms": 917,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 28,
+      "outputTokens": 9269,
+      "cacheReadInputTokens": 281077,
+      "cacheCreationInputTokens": 62683,
+      "webSearchRequests": 0,
+      "costUSD": 0.3207462,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1319,
+      "cacheCreationEphemeral5mInputTokens": 33893,
+      "cacheCreationEphemeral1hInputTokens": 28790,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

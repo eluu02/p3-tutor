@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 14822,
+  "stop_reason": "end_turn",
+  "session_id": "5e6aa355-7d21-4695-b220-e5bdcbab0d14",
+  "total_cost_usd": 0.0827827,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 15075,
+    "cache_read_input_tokens": 56807,
+    "output_tokens": 1679,
+    "output_tokens_details": {
+      "thinking_tokens": 398
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15075,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 695,
+        "cache_read_input_tokens": 24994,
+        "cache_creation_input_tokens": 717,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 717
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1679,
+      "cacheReadInputTokens": 56807,
+      "cacheCreationInputTokens": 15075,
+      "webSearchRequests": 0,
+      "costUSD": 0.0827827,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 398,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15075,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "No, the balancing isn't faked. Your suspicion has a real kernel, though, so here's the straight version.\n\n**Short version:** Every transaction gets recorded in two places at once, and the two entries always move the equation by the same amount. So the sheet balances because of how it's built, not because someone fixes the last line. If the totals don't match, the accountant has made an error, and they go hunting for it. Plugging a number to force a match is the thing auditors look for as a red flag.\n\n**Detailed version:** The equation is Assets = Liabilities + Equity. Think of it like a database transaction that has to update two tables atomically. A change that touches only one side is invalid, and the books never accept it. Each transaction records where the company's stuff came from (a lender, the owners, or earnings) and what form it took (cash, inventory, and so on). Both sides describe the same stuff, so they match.\n\nThree examples, with made-up numbers:\n\n1. **Buy $500 of inventory on credit.** Inventory (asset) goes up $500, and accounts payable (liability) goes up $500. Assets +500 and liabilities +500, so it still balances.\n2. **Pay $200 of that debt in cash.** Cash (asset) goes down $200, and accounts payable goes down $200. Assets −200 and liabilities −200, so it still balances.\n3. **An owner puts in $1,000.** Cash goes up $1,000, and owner's equity goes up $1,000. Assets +1,000 and equity +1,000. This is also why equity isn't \"the company's cash\". Cash is one asset on the left side, and equity is the owners' claim on the assets, on the right side.\n\nThe kernel of truth is that equity works like a leftover. Assets minus liabilities is what the owners have a claim to. But that leftover isn't typed in at the end. It's built up from owner investments plus profits kept in the business, and each of those was recorded in its own entry. So the check actually works. If someone mistypes an entry, the totals disagree, and that tells you there's a mistake.\n\nQuick one to try: a company borrows $2,000 from a bank. Which two accounts change, and by how much?",
+  "ttft_ms": 1922,
+  "type": "result",
+  "duration_ms": 14981,
+  "uuid": "be034329-0f94-4f78-aedc-2be916d7a1b7",
+  "ttft_stream_ms": 1900,
+  "time_to_request_ms": 79,
+  "first_content_frame_ms": 1901,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1679,
+      "cacheReadInputTokens": 56807,
+      "cacheCreationInputTokens": 15075,
+      "webSearchRequests": 0,
+      "costUSD": 0.0827827,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 398,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15075,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

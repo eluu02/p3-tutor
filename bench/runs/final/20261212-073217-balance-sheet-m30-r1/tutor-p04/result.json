@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 18186,
+  "stop_reason": "end_turn",
+  "session_id": "566a0c22-091f-46aa-a968-ff722ad51384",
+  "total_cost_usd": 0.0898645,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 15454,
+    "cache_read_input_tokens": 56865,
+    "output_tokens": 2235,
+    "output_tokens_details": {
+      "thinking_tokens": 695
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15454,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 900,
+        "cache_read_input_tokens": 25026,
+        "cache_creation_input_tokens": 1064,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1064
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 2235,
+      "cacheReadInputTokens": 56865,
+      "cacheCreationInputTokens": 15454,
+      "webSearchRequests": 0,
+      "costUSD": 0.0898645,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 695,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15454,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Short version:** Tax rules let a company write off a machine faster than the books do. So taxable profit is lower than book profit early on, and the company will owe that tax later. You record that future tax bill as a liability called a deferred tax liability (DTL). On a consolidated balance sheet, the DTL is a long-term liability. The non-controlling interest (NCI) is not a liability. It sits in equity, as the minority owners' share of the subsidiary.\n\n**Detailed version:**\n\nThis is well beyond where you are in the course. The answer below is true, but it skips a lot. It assumes you know the accounting equation and what \"non-current\" means, and we haven't covered either yet.\n\n**The entry.** Say a subsidiary buys a $100,000 machine. The books depreciate it evenly over 5 years, which is $20,000 a year. The tax return writes off $40,000 in year 1. Assume a 25% tax rate. The $20,000 gap is a \"temporary difference,\" because over the machine's life the two methods write off the same total. The DTL is the gap times the rate: $20,000 × 25% = $5,000.\n\n- Debit deferred income tax expense $5,000.\n- Credit deferred tax liability $5,000.\n\nYou also record the tax actually due this year: debit current tax expense and credit income taxes payable. In later years the tax write-off falls below the book write-off. The gap reverses and the DTL shrinks to zero.\n\n**Where it goes on the consolidated sheet.**\n\n1. Consolidation adds the subsidiary's accounts line by line at 100%, even if the parent owns only 70%. So the full $5,000 DTL appears in the consolidated liabilities.\n2. Under current US GAAP, deferred taxes are always classified non-current. That's ASU 2015-17, which I'm recalling from memory rather than checking. You can net DTLs against deferred tax assets, but only within the same taxpaying entity and tax jurisdiction.\n3. NCI is the other owners' claim on the subsidiary's net assets. It shows in equity, separate from the parent's own equity. The DTL doesn't move into NCI. It does reduce the subsidiary's net income by $5,000, and the NCI's share of that income is calculated after that deferred tax expense.\n\n**A rough software analogy:** a DTL is like technical debt. Shipping fast now (the big early write-off) makes today's tax look good, but you repay it later. Where it breaks down is that technical debt is a vague cost, while a DTL is a specific amount computed from the tax rate.\n\nWant me to build lessons that start with the accounting equation and current vs non-current, then work up to deferred taxes and NCI? Also, what's your own sense of NCI right now? Is it money, a debt, or something else?",
+  "ttft_ms": 1421,
+  "type": "result",
+  "duration_ms": 18360,
+  "uuid": "85382074-8c00-4b34-bf5b-e650d284779d",
+  "ttft_stream_ms": 938,
+  "time_to_request_ms": 85,
+  "first_content_frame_ms": 938,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 2235,
+      "cacheReadInputTokens": 56865,
+      "cacheCreationInputTokens": 15454,
+      "webSearchRequests": 0,
+      "costUSD": 0.0898645,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 695,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15454,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "$30,000",
+      "accepted": ["30,000", "30000", "$30000", "30,000 dollars", "$30,000 (current assets 60,000 minus current liabilities 30,000)"],
+      "rationale": "Working capital = current assets - current liabilities = (20,000 + 15,000 + 25,000) - (20,000 + 10,000) = 60,000 - 30,000 = 30,000. The equipment and the long-term bank loan are non-current, so both are left out. An answer of -20,000 (60,000 - 80,000) counts the long-term loan as a current liability; 70,000 uses total assets minus total liabilities (or just the equity line) instead of only current items. Both show M11: not separating current from non-current items."
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "Current ratio = current assets / current liabilities = 80,000 / 50,000 = 1.6: $1.60 of current assets for each $1 of current liabilities.",
+      "distractors": {"a": "M12", "b": "M13", "d": "M16"}
+    },
+    {
+      "id": "q3",
+      "answer": "1.5",
+      "accepted": ["1.5 to 1", "1.5:1", "1.5 times", "300,000/200,000 = 1.5", "3:2"],
+      "rationale": "Equity = assets - liabilities = 500,000 - 300,000 = 200,000. Debt-to-equity = 300,000 / 200,000 = 1.5. An answer of 0.6 divides liabilities by total assets (M15); 0.7 inverts the ratio (M12); 2.5 divides assets by equity."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "Debt-to-equity compares what the company owes with what the owners have put in. A high ratio (2.5) means heavy reliance on borrowing; a low ratio (0.4) means funding mostly from owners.",
+      "distractors": {"b": "M13", "c": "M12", "d": "M16"}
+    },
+    {
+      "id": "q5",
+      "answer": "-$10,000, a shortfall: current assets do not cover current liabilities",
+      "accepted": ["-$10,000; it may not be able to pay its short-term bills", "-10,000, current assets are less than current liabilities so it cannot cover its short-term bills", "negative $10,000, so it is short of liquidity", "working capital is -10,000 (a deficit), a liquidity problem"],
+      "rationale": "Working capital = 40,000 - 50,000 = -10,000. Negative working capital means current assets fall short of current liabilities, a liquidity weakness. Full credit needs both the number (with its sign) and the meaning. Giving 10,000 without the negative sign, or only the number, is partial. Saying it shows too much debt or a leverage problem shows M13."
+    },
+    {
+      "id": "q6",
+      "answer": "b",
+      "rationale": "Equal gaps in dollars hide the size difference: P's current ratio is 90,000 / 45,000 = 2.0, Q's is 345,000 / 300,000 = 1.15. Q has only a thin cushion, so P is stronger.",
+      "distractors": {"a": "M14", "c": "M14", "d": "M13"}
+    }
+  ]
+}

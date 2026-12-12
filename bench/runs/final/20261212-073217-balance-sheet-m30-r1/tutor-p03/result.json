@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 12245,
+  "stop_reason": "end_turn",
+  "session_id": "c41ac387-0e02-49cd-94d4-654192a8a8f6",
+  "total_cost_usd": 0.08058019999999999,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 14875,
+    "cache_read_input_tokens": 56782,
+    "output_tokens": 1539,
+    "output_tokens_details": {
+      "thinking_tokens": 190
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14875,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 742,
+        "cache_read_input_tokens": 24983,
+        "cache_creation_input_tokens": 528,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 528
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1539,
+      "cacheReadInputTokens": 56782,
+      "cacheCreationInputTokens": 14875,
+      "webSearchRequests": 0,
+      "costUSD": 0.08058019999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 190,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14875,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The premise is off: buying equipment with cash doesn't change total assets. It swaps one asset for another, so cash goes down and equipment goes up by the same amount. Equipment isn't worth more than cash. You pay $10,000 and get an asset recorded at $10,000. Total assets only go up when something else on the right side of the equation goes up too.\n\n**The detail**\n\nThe balance sheet records what you gave up and what you got, and in this deal both are assets. Think of it like moving data between two storage tiers. You move 10 GB from memory to disk, and your total data is still 10 GB. Only where it sits has changed.\n\n**Example 1: cash purchase.** Say the company has $50,000 in cash and nothing else, with $50,000 of equity.\n- Before: Assets $50,000 (all cash) = Liabilities $0 + Equity $50,000.\n- It buys a $10,000 machine with cash. Cash drops to $40,000 and equipment is $10,000.\n- After: Assets $40,000 + $10,000 = $50,000 = Liabilities $0 + Equity $50,000.\n- Total assets didn't move, and neither did the right side. Two accounts changed, both on the left, and the sheet balances without anything else changing.\n\n**Example 2: where assets really do go up.** Now buy the same $10,000 machine on credit, with a loan.\n- Equipment goes up $10,000, and nothing on the asset side goes down.\n- Notes payable (a liability) goes up $10,000.\n- Assets are now $60,000 = Liabilities $10,000 + Equity $50,000.\n- Total assets rose because the purchase was funded by a new claim from the lender. That is the pattern to remember: if assets go up, either another asset went down or a liability or equity went up by the same amount.\n\n**Why you might have thought equipment is \"worth more\"**\n\nEquipment feels more valuable because it can earn money later. That's real, but the balance sheet doesn't record future earnings. It records equipment at what you paid for it, so the swap is dollar for dollar. If the machine does generate extra profit later, that shows up as equity growing over time, not at the moment you buy it.\n\nQuick check: if the company paid $4,000 cash for supplies, what happens to total assets, and which accounts change?",
+  "ttft_ms": 1370,
+  "type": "result",
+  "duration_ms": 12406,
+  "uuid": "bbe757b6-1b4d-4449-871f-046aa5e0c3fb",
+  "ttft_stream_ms": 868,
+  "time_to_request_ms": 79,
+  "first_content_frame_ms": 868,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1539,
+      "cacheReadInputTokens": 56782,
+      "cacheCreationInputTokens": 14875,
+      "webSearchRequests": 0,
+      "costUSD": 0.08058019999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 190,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14875,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

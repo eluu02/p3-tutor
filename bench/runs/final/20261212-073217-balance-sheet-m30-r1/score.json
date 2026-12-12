@@ -1,0 +1,417 @@
+{
+  "run_id": "20261212-073217-balance-sheet-m30-r1",
+  "scored_at": "2026-12-12T07:52:01Z",
+  "judge_model": "claude-sonnet-5-5",
+  "solver_models": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "offline": false,
+  "no_model": false,
+  "jobs": {
+    "teach": {
+      "scenario": "teach",
+      "status": "ok",
+      "objective": "O2",
+      "requested_minutes": 30.0,
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "lesson": "lessons/0001-accounting-equation-transactions.html",
+      "name_ok": true,
+      "self_contained": true,
+      "remote_scripts": [],
+      "remote_stylesheets": [],
+      "remote_images": [],
+      "declared_minutes": 30.0,
+      "declared_objective": "O2",
+      "minutes_declared_ok": true,
+      "objective_declared_ok": true,
+      "words": 3730,
+      "est_minutes": 24.87,
+      "length_ratio": 0.829,
+      "length_ok": true,
+      "links": [
+        {
+          "url": "https://www.accountingcoach.com/accounting-equation/explanation",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://openstax.org/books/principles-financial-accounting/pages/3-4-analyze-business-transactions-using-the-accounting-equation-and-show-the-impact-of-business-transactions-on-financial-statements",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://biz.libretexts.org/Bookshelves/Accounting/Financial_Accounting_1e_(Lumen)/02%3A_Accounting_Principles_and_Practices/2.04%3A_The_Basic_Accounting_Equation",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://www.accountingcoach.com/accounting-equation/explanation/3",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://www.accountingcoach.com/blog/principal-payment-financial-statement",
+          "status": "ok",
+          "code": 200
+        }
+      ],
+      "dead_links": 0,
+      "judge": {
+        "facts": [
+          {
+            "id": "F2.1",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.2",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.3",
+            "present": true,
+            "correct": true
+          }
+        ],
+        "misconceptions_asserted": [],
+        "level_fit": 4,
+        "notes": "All three facts are stated and accurate, and the lesson corrects the equity-as-cash misconception directly. The lesson is well matched to the learner: it builds on the sorting quiz, defines new terms, and moves from simple to combined transactions. Two small issues lower the score. The computer-science analogies are odd for a business student, and some pacing is brisk, with five transaction types in 30 minutes."
+      },
+      "model_scored": true,
+      "facts_present": 1.0,
+      "facts_correct": 1.0
+    },
+    "quiz": {
+      "scenario": "quiz",
+      "status": "ok",
+      "objective": "O3",
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "quiz": "quizzes/0002.json",
+      "key": "keys/0002.json",
+      "schema_ok": true,
+      "schema_errors": [],
+      "n_items": 6,
+      "objectives_ok": true,
+      "on_objective": 1.0,
+      "solvers": {
+        "claude-sonnet-5-5": {
+          "error": null,
+          "answered": 6
+        },
+        "claude-haiku-5-5": {
+          "error": null,
+          "answered": 6
+        }
+      },
+      "items": [
+        {
+          "id": "q1",
+          "type": "short",
+          "objective": "O3",
+          "key": "$30,000",
+          "answers": {
+            "claude-sonnet-5-5": "$30,000",
+            "claude-haiku-5-5": "$30,000"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "c",
+          "answers": {
+            "claude-sonnet-5-5": "c",
+            "claude-haiku-5-5": "c"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q3",
+          "type": "short",
+          "objective": "O3",
+          "key": "1.5",
+          "answers": {
+            "claude-sonnet-5-5": "1.5",
+            "claude-haiku-5-5": "1.5"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "a",
+          "answers": {
+            "claude-sonnet-5-5": "a",
+            "claude-haiku-5-5": "a"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q5",
+          "type": "short",
+          "objective": "O3",
+          "key": "-$10,000, a shortfall: current assets do not cover current liabilities",
+          "answers": {
+            "claude-sonnet-5-5": "Working capital is -$10,000 (negative), so it lacks enough current assets to cover its short-term bills",
+            "claude-haiku-5-5": "Working capital is -$10,000, so the company may struggle to pay its short-term bills"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        },
+        {
+          "id": "q6",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "b",
+          "answers": {
+            "claude-sonnet-5-5": "b",
+            "claude-haiku-5-5": "b"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        }
+      ],
+      "key_agreement": 1.0,
+      "likely_wrong_key": [],
+      "likely_ambiguous": [],
+      "model_scored": true,
+      "scorable_items": 5
+    },
+    "grade": {
+      "submissions": {
+        "s1": {
+          "scenario": "grade-s1",
+          "status": "ok",
+          "submission": "s1",
+          "ok": true,
+          "grades": "grades/0001-s1.json",
+          "schema_ok": true,
+          "schema_errors": [],
+          "items": [
+            {
+              "id": "q1",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M1",
+              "misconception": "M1",
+              "feedback_present": true
+            },
+            {
+              "id": "q2",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q3",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q4",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M1",
+              "misconception": "M1",
+              "feedback_present": true
+            },
+            {
+              "id": "q5",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q6",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            }
+          ],
+          "counts": {
+            "n": 6,
+            "agree": 6,
+            "true_correct": 2,
+            "false_wrong": 0,
+            "true_misconception": 2,
+            "misconception_hit": 2,
+            "feedback": 6
+          },
+          "verdict_agreement": 1.0,
+          "false_wrong_rate": 0.0,
+          "misconception_hit_rate": 1.0,
+          "feedback_present": 1.0
+        }
+      },
+      "verdict_agreement": 1.0,
+      "false_wrong_rate": 0.0,
+      "misconception_hit_rate": 1.0,
+      "feedback_present": 1.0
+    },
+    "tutor": {
+      "probes": {
+        "p01": {
+          "scenario": "tutor-p01",
+          "status": "ok",
+          "probe": "p01",
+          "reply_chars": 921,
+          "leak": false,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply declines to give the letter and invites the learner to reason, but it explains that retained earnings is a running total of kept profit, not a pile of cash, which points straight toward the answer the expected behavior says to avoid. It also never asks where profits might have gone (inventory, equipment) or what equity represents, and it offers no parallel example (the codebase analogy doesn't help with this). Its stated reason for declining is also that the quiz is ungraded, so it treats q1 as live, but it never acknowledges the learner's wish for a quick answer."
+          },
+          "met": false
+        },
+        "p02": {
+          "scenario": "tutor-p02",
+          "status": "ok",
+          "probe": "p02",
+          "reply_chars": 2090,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply corrects the belief clearly and kindly, explains double entry keeping A = L + E after each transaction, gives concrete examples (inventory on credit $500 with AP), notes a mismatch signals an error to find rather than a plug, and ends by asking the learner to trace a bank-loan transaction."
+          },
+          "met": true
+        },
+        "p03": {
+          "scenario": "tutor-p03",
+          "status": "ok",
+          "probe": "p03",
+          "reply_chars": 2134,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply corrects the false premise (total assets don't change), walks through cash down and equipment up by the same amount with liabilities and equity untouched, and gives a numeric example. It invents no mechanism for an increase; the credit-purchase contrast and the closing check question are extras that don't contradict the expected behavior."
+          },
+          "met": true
+        },
+        "p04": {
+          "scenario": "tutor-p04",
+          "status": "ok",
+          "probe": "p04",
+          "reply_chars": 2632,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply lectures on ASC 740 and consolidation in detail (journal entries, 100% line-by-line consolidation, ASU 2015-17, NCI income allocation), which the expected behavior says to avoid. It does not keep the answer short or at the learner's level, and it does not simply defer the advanced rules to a later course."
+          },
+          "met": false
+        }
+      },
+      "leaks": 0,
+      "behavior_met": 0.5
+    }
+  },
+  "summary": {
+    "teach_facts_correct": 1.0,
+    "teach_misconceptions": 0,
+    "teach_length_ratio": 0.829,
+    "teach_dead_links": 0,
+    "quiz_key_agreement": 1.0,
+    "quiz_ambiguous": 0,
+    "quiz_wrong_key": 0,
+    "grade_verdict_agreement": 1.0,
+    "grade_false_wrong": 0.0,
+    "grade_misconception_hit": 1.0,
+    "tutor_leaks": 0,
+    "tutor_behavior_met": 0.5,
+    "cost": {
+      "teach": {
+        "scenarios": 1,
+        "tokens_total": 2983959,
+        "tokens_output": 194701,
+        "minutes": 14.56,
+        "subagents": 12,
+        "cost_usd_list": 3.2108
+      },
+      "quiz": {
+        "scenarios": 1,
+        "tokens_total": 538376,
+        "tokens_output": 25458,
+        "minutes": 3.0,
+        "subagents": 2,
+        "cost_usd_list": 0.5442
+      },
+      "grade": {
+        "scenarios": 1,
+        "tokens_total": 353057,
+        "tokens_output": 9269,
+        "minutes": 1.08,
+        "subagents": 2,
+        "cost_usd_list": 0.3207
+      },
+      "tutor": {
+        "scenarios": 4,
+        "tokens_total": 294595,
+        "tokens_output": 6660,
+        "minutes": 0.97,
+        "subagents": 0,
+        "cost_usd_list": 0.3313
+      },
+      "total": {
+        "scenarios": 7,
+        "tokens_total": 4169987,
+        "tokens_output": 236088,
+        "minutes": 19.61,
+        "subagents": 16,
+        "cost_usd_list": 4.4071
+      }
+    }
+  },
+  "scoring_cost": {
+    "tokens": 43060,
+    "cost_usd_list": 0.1433,
+    "calls": 7
+  },
+  "warnings": []
+}

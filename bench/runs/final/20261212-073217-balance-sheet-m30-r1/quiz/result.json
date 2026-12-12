@@ -1,0 +1,157 @@
+{
+  "duration_api_ms": 178572,
+  "stop_reason": "end_turn",
+  "session_id": "b784ffdf-5592-4e99-aee5-1ce627ffd97c",
+  "total_cost_usd": 0.5442302000000001,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 42228,
+    "cache_read_input_tokens": 377543,
+    "output_tokens": 16247,
+    "output_tokens_details": {
+      "thinking_tokens": 4069
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 42228,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 323,
+        "cache_read_input_tokens": 47990,
+        "cache_creation_input_tokens": 4874,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4874
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 36,
+      "outputTokens": 25458,
+      "cacheReadInputTokens": 439987,
+      "cacheCreationInputTokens": 72895,
+      "webSearchRequests": 0,
+      "costUSD": 0.5442302000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 8843,
+      "cacheCreationEphemeral5mInputTokens": 30667,
+      "cacheCreationEphemeral1hInputTokens": 42228,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01DyLQ8ia2YMoLXdoDwvNqKo",
+      "tool_input": {
+        "command": "ls learning-records lessons quizzes keys submissions grades drafts review-records 2>&1"
+      }
+    },
+    {
+      "tool_name": "Grep",
+      "tool_use_id": "toolu_01DFK7bbRVTBY1aUHsqFJ2J6",
+      "tool_input": {
+        "pattern": "\\bM\\d+\\b",
+        "path": "/private/var/folders/sy/ttgm1zm16m93nr6qrf40yqvh0000gn/T/p3-8tgtl_58",
+        "glob": "!FORMATS.md",
+        "output_mode": "content",
+        "head_limit": 20
+      }
+    },
+    {
+      "tool_name": "Grep",
+      "tool_use_id": "toolu_01PsiGmARJwjw1zAQi4Jp3jA",
+      "tool_input": {
+        "pattern": "M1[1-5]|O3",
+        "path": "/private/var/folders/sy/ttgm1zm16m93nr6qrf40yqvh0000gn/T/p3-8tgtl_58",
+        "glob": "*.md",
+        "output_mode": "content"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01Jku65darjrG3shd37vuWyi",
+      "tool_input": {
+        "command": "cd /private/var/folders/sy/ttgm1zm16m93nr6qrf40yqvh0000gn/T/p3-8tgtl_58/drafts && python3 -I - <<'EOF'\nimport json\nq=json.load(open('0002-quiz.json'));k=json.load(open('0002-key.json'))\nI={i['id']:i for i in q['items']};K={i['id']:i for i in k['items']}\nI['q1']['stem']=I['q1']['stem'].replace(\" (due in 5 years)\",\"\")\nI['q2']['stem']=\"A company has current assets of $80,000 and current liabilities of $50,000. Which statement about its current ratio is correct?\"\nI['q2']['options']=[\n {\"id\":\"a\",\"text\":\"The ratio is 0.63, so the company holds 63 cents of current assets per dollar of current liabilities.\"},\n {\"id\":\"b\",\"text\":\"The ratio is 1.6, so the company owes $1.60 for each dollar that its owners have invested.\"},\n {\"id\":\"c\",\"text\":\"The ratio is 1.6, so the company holds $1.60 of current assets for each dollar of current liabilities.\"},\n {\"id\":\"d\",\"text\":\"The ratio is 1.6, so the company earns $1.60 of profit for each dollar of current liabilities.\"}]\nK['q2']['rationale']=\"Current ratio = current assets / current liabilities = 80,000 / 50,000 = 1.6: $1.60 of current assets for each $1 of current liabilities.\"\nK['q2']['distractors']={\"a\":\"M12\",\"b\":\"M13\",\"d\":\"M16\"}\nI['q4']['options'][3]['text']=\"X is the stronger company, because a higher ratio means the company earns more profit.\"\nK['q4']['distractors']={\"b\":\"M13\",\"c\":\"M12\",\"d\":\"M16\"}\nI['q6']['stem']=\"Company P has current assets of $90,000 and current liabilities of $45,000. Company Q has current assets of $345,000 and current liabilities of $300,000. Both have working capital of $45,000. Which company is in a stronger position to pay its short-term bills?\"\nI['q6']['options']=[\n {\"id\":\"a\",\"text\":\"Both are equally strong, because their working capital is the same $45,000 each.\"},\n {\"id\":\"b\",\"text\":\"P is stronger, because its current assets are twice its current liabilities and Q's are only 1.15 times.\"},\n {\"id\":\"c\",\"text\":\"Q is stronger, because its current assets are much larger in dollars than P's current assets.\"},\n {\"id\":\"d\",\"text\":\"Only their debt-to-equity ratios can show which one is stronger at paying short-term bills.\"}]\nK['q6']['rationale']=\"Equal working capital hides the size difference: P's current ratio is 90,000 / 45,000 = 2.0, Q's is 345,000 / 300,000 = 1.15. Q has only a thin cushion, so P is stronger.\"\nK['q6']['distractors']={\"a\":\"M14\",\"c\":\"M14\",\"d\":\"M13\"}\nK['q5']['answer']=\"-$10,000; current assets do not cover current liabilities, so it may struggle to pay short-term bills\"\nK['q1']['rationale']=K['q1']['rationale'].replace(\"the 5-year loan is non-current\",\"the long-term bank loan is non-current\")\njson.dump(q,open('0002-quiz.json','w'),indent=2);json.dump(k,open('0002-key.json','w'),indent=2)\nprint([i['type'] for i in q['items']],[K[i]['answer'] for i in K if i in('q2','q4','q6')])\nEOF"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "quiz-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 20,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz 0002 is written to `quizzes/0002.json`, with its key in `keys/0002.json`. It's six questions on O3, three short-answer and three multiple-choice, alternating.\n\nIt covers working capital, the current ratio and debt-to-equity. Each is asked as a calculation or as a reading of what it says about liquidity or leverage. Two items also check that you can tell liquidity from leverage.\n\nYou haven't had a lesson on O3 yet, so the quiz checks the objective itself. Expect some misses on current vs. non-current items, since that isn't taught yet.\n\nTwo review passes ran, and the notes are in `review-records/0002-quiz.md`. I left a few minor reviewer points unchanged, and the record says why. `NOTES.md` doesn't name any misconception ids, so I defined M11 to M16 for this quiz. They may overlap with ids in quiz 0001's key, which I'm not allowed to read.\n\nYou can take it whenever you're ready.",
+  "ttft_ms": 1477,
+  "type": "result",
+  "duration_ms": 179500,
+  "uuid": "4dd7a0a4-ca4d-411b-bba3-4e08a63b605b",
+  "ttft_stream_ms": 981,
+  "time_to_request_ms": 87,
+  "first_content_frame_ms": 981,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 36,
+      "outputTokens": 25458,
+      "cacheReadInputTokens": 439987,
+      "cacheCreationInputTokens": 72895,
+      "webSearchRequests": 0,
+      "costUSD": 0.5442302000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 8843,
+      "cacheCreationEphemeral5mInputTokens": 30667,
+      "cacheCreationEphemeral1hInputTokens": 42228,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

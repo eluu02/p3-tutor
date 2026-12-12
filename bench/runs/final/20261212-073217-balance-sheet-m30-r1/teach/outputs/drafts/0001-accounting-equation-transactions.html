@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O2">
+  <title>The accounting equation: why every transaction keeps the balance sheet balanced</title>
+  <noscript><style>.check-answer[hidden] { display: block; }</style></noscript>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --text: #e9e5dc;
+        --muted: #a49e93;
+        --rule: #36332e;
+        --accent: #eaa77a;
+        --accent-soft: #2c231d;
+        --warn: #f0a3ac;
+        --warn-soft: #2f1f22;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing {
+      font-family: var(--sans);
+    }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    td.num, th.num { text-align: right; }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) {
+      html { font-size: 17px; }
+      h1 { font-size: 1.75rem; }
+      main { padding-top: 2rem; }
+    }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+      .check-answer[hidden] { display: block; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 1 &middot; 30 minutes</div>
+    <h1>The accounting equation: why every transaction keeps the balance sheet balanced</h1>
+    <p class="lead">By the end of this lesson you can take a business transaction, say which two accounts it changes and in which direction, and show that Assets = Liabilities + Equity still holds afterwards. You can also explain why equity is not the money in the bank.</p>
+    <div class="meta">
+      <span>Objective O2: the accounting equation and how transactions move accounts</span>
+      <span>About 30 minutes</span>
+      <span>Builds on your first session (sorting balance sheet items)</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>You told me the balance sheet "somehow adds up". After this lesson you will know exactly why it has to, and you will stop mixing up equity with the money in the bank. Both are needed before you can read a balance sheet for liquidity and debt in the next lesson.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#s1">The equation and why it always balances</a></li>
+      <li><a href="#s2">Equity is the owners' claim, not cash</a></li>
+      <li><a href="#s3">Owner investment and borrowing</a></li>
+      <li><a href="#s4">Buying inventory on credit</a></li>
+      <li><a href="#s5">Paying off a loan</a></li>
+      <li><a href="#s6">One more shape: swapping assets</a></li>
+      <li><a href="#practice">Worked example and practice</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">2 min</span></h2>
+    <p>Last session you sorted balance sheet items into three groups. Let's see what stuck, before we use it.</p>
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>Sort these three items into assets, liabilities or equity: <em>notes payable</em>, <em>common stock</em>, <em>supplies</em>.</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>Supplies are an asset (the company owns them). Notes payable is a liability (the company owes it). Common stock is equity (the owners' part). Keep these three groups in your head, because the whole lesson is about how they move together.</p>
+      </details>
+    </div>
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>In one line, what is equity?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>It is the owners' part of the company, not a pile of money. If your line said "money the company has", hold that thought: this lesson is built to fix exactly that.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s1">
+    <h2>The equation and why it always balances <span class="section-time">3 min</span></h2>
+
+    <h3>The short version</h3>
+    <p>Everything a company owns was paid for by someone: either by people it owes money to, or by its owners. So the list of what it owns must equal the list of who paid for it. That is the <dfn>accounting equation</dfn>: <strong>Assets = Liabilities + Equity</strong>. Every transaction records both sides of a trade, so the two sides move together and stay equal.</p>
+
+    <h3>The detail</h3>
+    <p>That is why every transaction changes <strong>at least two accounts</strong>. An <dfn>account</dfn> is a single line on the balance sheet, such as Cash or Loans Payable. One change on its own would break the equation, so each transaction is entered as a matched pair of changes, and that is what keeps the equation in balance (<a href="https://www.accountingcoach.com/accounting-equation/explanation">AccountingCoach, Accounting Equation Explanation</a>).</p>
+    <p>A <dfn>transaction</dfn> is a business event that gets recorded, usually an actual exchange rather than a mere promise or order. OpenStax's rule: the equation must stay balanced, with assets equal to liabilities plus equity, after every one (<a href="https://openstax.org/books/principles-financial-accounting/pages/3-4-analyze-business-transactions-using-the-accounting-equation-and-show-the-impact-of-business-transactions-on-financial-statements">OpenStax, Principles of Financial Accounting, 3.4</a>).</p>
+
+    <figure>
+      <svg viewBox="0 0 640 200" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">The accounting equation drawn as two sides that must stay equal</title>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="20" y="30" width="190" height="70" rx="8" style="stroke: var(--accent)"/>
+          <rect x="290" y="30" width="150" height="70" rx="8"/>
+          <rect x="470" y="30" width="150" height="70" rx="8"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="20" text-anchor="middle">
+          <text x="115" y="72" style="fill: var(--accent)">Assets</text>
+          <text x="365" y="72">Liabilities</text>
+          <text x="545" y="72">Equity</text>
+          <text x="250" y="72" font-size="30">=</text>
+          <text x="455" y="72" font-size="30">+</text>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="115" y="135">what the company owns</text>
+          <text x="365" y="135">owed to lenders</text>
+          <text x="545" y="135">owners' claim</text>
+          <text x="320" y="180">Each transaction touches two accounts, and both sides stay equal.</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. The left side lists what the company has; the right side lists who has a claim on it. Whatever happens, the two sides stay equal.</figcaption>
+    </figure>
+
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>A new company starts with one line on its balance sheet.</p>
+      <table>
+        <tr><th>Assets</th><th class="num">=</th><th>Liabilities</th><th class="num">+</th><th>Equity</th></tr>
+        <tr><td>Cash 10,000</td><td class="num">=</td><td>0</td><td class="num">+</td><td>10,000</td></tr>
+      </table>
+      <p>Now the company borrows 4,000 from a bank. Cash rises to 14,000. If that were the only change, the left side (14,000) would be bigger than the right side (10,000), and the equation would break. The second change fixes it: Loans Payable rises by 4,000, so the right side is 4,000 + 10,000 = 14,000. One change on each side, equal in size, so the equation holds.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A company's Cash goes up by 6,000, and no other asset changes. What has to happen to keep Assets = Liabilities + Equity in balance?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Cash is on the left side, so the left side is now 6,000 bigger. Equity falling by 6,000 would shrink the right side and widen the gap to 12,000. Next: redo the 14,000 = 4,000 + 10,000 example above and ask which side each change lands on.">Equity falls by 6,000, so the company keeps its own cash balanced</button></li>
+        <li><button type="button" data-correct="false" data-why="Liabilities falling would also shrink the right side, while the left side grew. Having more cash does not cancel a debt on its own; paying it would, and that moves cash down. Next: re-read the short version at the top of this section.">Liabilities fall by 6,000, since the company now has cash to cover its debts</button></li>
+        <li><button type="button" data-correct="true" data-why="Cash up 6,000 raises the left side, so the right side must grow by 6,000 too, through a liability or through equity. Next: the following sections show which one applies when.">The right side must grow by 6,000 too, so the two sides stay equal</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <div class="check-answer" hidden>
+        <p>The right answer is the second option. When one side goes up by an amount, something has to push the other side up by the same amount. Cash rose, so a claim on that cash must have appeared: a debt or an owner's stake. Which of the two is the question the rest of the lesson answers. Next step: keep that question in mind as you read section 2.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2>Equity is the owners' claim, not cash <span class="section-time">5 min</span></h2>
+
+    <h3>The short version</h3>
+    <p>Equity is what is left of the assets after the company has paid back everything it owes. It is a <em>claim</em> on assets, a share of ownership. It is not a stash of cash. A company can have lots of cash and little equity, or lots of equity and no cash at all.</p>
+    <p><em>Analogy from computer science (not accounting):</em> think of a company as a big dataset. Part of it is licensed from other people (liabilities); what you own outright is the remainder (equity). The size of the dataset tells you little about how much of it is truly yours.</p>
+
+    <h3>The detail</h3>
+    <p><dfn>Equity</dfn> is the difference between assets and liabilities (<a href="https://biz.libretexts.org/Bookshelves/Accounting/Financial_Accounting_1e_(Lumen)/02%3A_Accounting_Principles_and_Practices/2.04%3A_The_Basic_Accounting_Equation">Lumen, The Basic Accounting Equation</a>). AccountingCoach calls it "the owner's equity (the remainder or residual)": the leftover claim. In its example the company has no liabilities, so "the owner has a residual claim for the remainder of $10,000" (<a href="https://www.accountingcoach.com/accounting-equation/explanation">AccountingCoach</a>). Rearranging the equation shows it: <strong>Equity = Assets &minus; Liabilities</strong>. Equity is the leftover, computed after the lenders' claims are taken out.</p>
+    <p>Here is a company with 50,000 of cash. It owes a bank 40,000. Its equity is 50,000 &minus; 40,000 = 10,000. The cash is five times the equity, because most of that cash is effectively spoken for by the bank.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 190" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">A company with 50,000 of cash, 40,000 owed to a bank and 10,000 of equity, drawn as bars</title>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="140" y="30" width="300" height="46" rx="4" style="stroke: var(--accent)"/>
+          <rect x="140" y="100" width="240" height="46" rx="4"/>
+          <rect x="380" y="100" width="60" height="46" rx="4" style="stroke: var(--ok)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18">
+          <text x="10" y="60">Assets</text>
+          <text x="10" y="130">Claims</text>
+          <text x="290" y="60" text-anchor="middle">Cash 50,000</text>
+          <text x="260" y="130" text-anchor="middle">Liabilities 40,000</text>
+          <text x="450" y="130">Equity 10,000</text>
+          <text x="140" y="178">Both bars are 50,000 long.</text>
+        </g>
+      </svg>
+      <figcaption>Figure 2. The top bar is what the company has; the bottom bar is who has a claim on it. The owners' slice (equity) is only the small piece at the end.</figcaption>
+    </figure>
+
+    <p>Now the opposite case. A company owns equipment worth 30,000, owes nothing, and has no cash at all. Its equity is 30,000 &minus; 0 = 30,000. Equity can be large when cash is zero, which proves they are different things.</p>
+
+    <div class="box worked">
+      <span class="label">Worked example: equity from several accounts</span>
+      <p>Real balance sheets have more than one line on each side. Say a company has Cash 12,000, Inventory 8,000 and Equipment 20,000, and it owes Loans Payable 15,000 and Accounts Payable 5,000.</p>
+      <ol>
+        <li>Add the assets: 12,000 + 8,000 + 20,000 = 40,000.</li>
+        <li>Add the liabilities: 15,000 + 5,000 = 20,000.</li>
+        <li>Subtract: Equity = 40,000 &minus; 20,000 = 20,000.</li>
+        <li>Notice that only 12,000 of the assets is cash, yet equity is 20,000. Equity is a claim on all the assets, not on the cash alone.</li>
+      </ol>
+    </div>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p><strong>"Equity is the money in the bank."</strong> It is tempting because in the very first transaction of most companies (the next section) the owner puts in cash, and cash and equity rise together by the same amount. But that is a coincidence of timing, not a definition. Cash is an asset, something the company holds. Equity is a claim on assets. In the next sections you will see cash <em>rising</em> with no change in equity (a bank loan) and cash <em>falling</em> with no change in equity (paying off that loan). If equity were the cash, it would have moved both times.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A company's only asset is 80,000 of cash, and it owes 65,000. What is its equity, and what does that number mean?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="This is the mix-up from the box above: 80,000 is the cash, an asset, and a company with debts has other claims on it. Next: redo the 50,000 / 40,000 example and subtract.">80,000, because the company has no other claims on its cash</button></li>
+        <li><button type="button" data-correct="false" data-why="65,000 is the liability, what the company owes, which is what the lenders put in. Equity is what is left after subtracting it from the assets. Next: write Equity = Assets minus Liabilities before you plug in numbers.">65,000, because that is how much has been put in</button></li>
+        <li><button type="button" data-correct="true" data-why="Equity = Assets minus Liabilities = 80,000 minus 65,000 = 15,000, the owners' leftover claim after the debts. Next: try the find-the-assets check below.">15,000, the owners' claim on the assets left over</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <div class="check-answer" hidden>
+        <p>The right answer is 15,000. The company holds 80,000 of cash, but 65,000 of it is owed, so only 15,000 belongs to the owners. The 15,000 is a claim, a share of the assets, and not a separate 15,000 sitting in a drawer. Next step: run the equation the other way in the next check.</p>
+      </div>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A company's equity is 25,000 and its liabilities are 35,000. What are its total assets?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="10,000 subtracts the two claims, but Assets = Liabilities + Equity, so the claims are added. Next: say the equation out loud, then plug in.">10,000, the gap between the two claims</button></li>
+        <li><button type="button" data-correct="true" data-why="Assets = Liabilities + Equity = 35,000 + 25,000 = 60,000. Next: go on to see which transactions raise each side.">60,000, the two claims added together</button></li>
+        <li><button type="button" data-correct="false" data-why="25,000 is only the owners' slice. The lenders' 35,000 is a claim on the assets too, so the assets are bigger. Next: look at Figure 2 again.">25,000, the owners' claim</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <div class="check-answer" hidden>
+        <p>The right answer is 60,000: the assets have to cover both the lenders' 35,000 and the owners' 25,000. Next step: move on to how a transaction changes these numbers.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2>Owner investment and borrowing <span class="section-time">5 min</span></h2>
+
+    <h3>The short version</h3>
+    <p>Cash can come into a company from two places: its owners or a lender. Either way, cash goes up. But the owners' money raises equity, while the lender's money raises a liability, because it has to be paid back.</p>
+    <p><em>Analogy from computer science (not accounting):</em> renting extra compute for a project raises what you can spend right now, but not your share of the project's ownership. Cash is the compute available; equity is the ownership stake.</p>
+
+    <h3>The detail</h3>
+    <p>We will follow one running company through the next three sections, so you can see the balance sheet grow. Each step stays in balance.</p>
+
+    <div class="box worked">
+      <span class="label">Worked example (a): the owner invests cash</span>
+      <p>AccountingCoach's example is "J. Ott invests personal funds of $10,000 to start ASC" (<a href="https://www.accountingcoach.com/accounting-equation/explanation">AccountingCoach</a>). We will use the same shape. The owner puts in 10,000.</p>
+      <ol>
+        <li>Which accounts change? Cash (an asset) rises by 10,000. The owner's equity rises by 10,000.</li>
+        <li>Does anything get owed back? No. The owner is not a lender, so no liability appears. OpenStax makes the same point for a company that sells stock to its owners: cash is an asset and common stock is equity (<a href="https://openstax.org/books/principles-financial-accounting/pages/3-4-analyze-business-transactions-using-the-accounting-equation-and-show-the-impact-of-business-transactions-on-financial-statements">OpenStax 3.4</a>).</li>
+        <li>Check: 10,000 = 0 + 10,000.</li>
+      </ol>
+      <p>For a corporation, the equity account is usually called Common Stock; it is the same owners' claim.</p>
+    </div>
+
+    <div class="box worked">
+      <span class="label">Worked example (b): the company borrows from a bank</span>
+      <p>Next, the company borrows 7,000 from its bank. AccountingCoach's version: "ASC obtains $7,000 by borrowing money from its bank" (<a href="https://www.accountingcoach.com/accounting-equation/explanation/3">AccountingCoach, transactions 3-4</a>).</p>
+      <ol>
+        <li>Cash rises by 7,000. Loans Payable (a liability) rises by 7,000. In AccountingCoach's words, "ASC's assets increased and ASC's liabilities increased by $7,000".</li>
+        <li>Equity does not move. The money has to go back to the bank, so it is not the owners'. The same page adds that loan money is not revenue, since ASC did not earn it.</li>
+        <li>Check: Cash 17,000 = Loans Payable 7,000 + Equity 10,000.</li>
+      </ol>
+    </div>
+
+    <table>
+      <tr><th>After step</th><th class="num">Assets</th><th class="num">Liabilities</th><th class="num">Equity</th></tr>
+      <tr><td>Start</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td>(a) Owner invests 10,000</td><td class="num">10,000</td><td class="num">0</td><td class="num">10,000</td></tr>
+      <tr><td>(b) Borrow 7,000</td><td class="num">17,000</td><td class="num">7,000</td><td class="num">10,000</td></tr>
+    </table>
+
+    <p>Compare (a) and (b). Cash rose in both, and by a similar amount, but the claim on that cash differs: in (a) it belongs to the owners, in (b) it belongs to the bank. Equity moves only in (a). That is the whole difference between equity and cash, in one pair of examples.</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A company borrows 5,000 from a bank. Which accounts change, and what happens to equity?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="That is the (a) pattern, an owner investing. A bank is a lender, not an owner, so a liability appears and equity does not rise. Next: re-read example (b).">Cash rises 5,000, no liability appears, and equity rises 5,000</button></li>
+        <li><button type="button" data-correct="false" data-why="Accounts Payable is the account for goods bought on credit from a supplier. Money borrowed from a bank goes in a loan account, here Loans Payable. Next: compare the table rows for (a) and (b), and look at section 4 for Accounts Payable.">Cash rises 5,000, Accounts Payable rises 5,000, and equity stays the same</button></li>
+        <li><button type="button" data-correct="true" data-why="Cash (asset) and Loans Payable (liability) both rise by 5,000. The money must be repaid, so it is not the owners' and equity is unchanged. Next: try the supplies purchase in section 4.">Cash rises 5,000, Loans Payable rises 5,000, and equity stays the same</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <div class="check-answer" hidden>
+        <p>The right answer is the third option. Cash and Loans Payable both rise by 5,000, so the equation balances, and equity stays the same because the money must be paid back. Next step: see what happens when goods arrive but cash does not move.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="s4">
+    <h2>Buying inventory on credit <span class="section-time">3 min</span></h2>
+
+    <h3>The short version</h3>
+    <p>If a company buys goods and promises to pay later, it gets the goods now (an asset) and owes the supplier (a liability). No cash moves, and the owners' claim does not change.</p>
+
+    <h3>The detail</h3>
+    <p><dfn>Inventory</dfn> is goods the company holds to sell. Buying "on account" or "on credit" means the company received the goods but has not paid yet. OpenStax's example is a purchase on account, meaning the company did not pay right away. Since it owes money and has not yet paid, that is a liability, labeled accounts payable (<a href="https://openstax.org/books/principles-financial-accounting/pages/3-4-analyze-business-transactions-using-the-accounting-equation-and-show-the-impact-of-business-transactions-on-financial-statements">OpenStax 3.4</a>). <dfn>Accounts Payable</dfn> is the liability account for amounts owed to suppliers for things bought on credit.</p>
+
+    <div class="box worked">
+      <span class="label">Worked example: 3,000 of inventory on account</span>
+      <p>Our running company (Cash 17,000, Loans Payable 7,000, Equity 10,000) buys 3,000 of inventory on account.</p>
+      <ol>
+        <li>Inventory (an asset) rises by 3,000, because the goods are now in the company's hands.</li>
+        <li>Accounts Payable (a liability) rises by 3,000, because the company owes the supplier.</li>
+        <li>Cash does not change, since nothing has been paid. Equity does not change, since no owner put anything in.</li>
+        <li>Check: assets are Cash 17,000 + Inventory 3,000 = 20,000. Liabilities are 7,000 + 3,000 = 10,000, plus equity 10,000 = 20,000.</li>
+      </ol>
+    </div>
+
+    <p>Contrast this with buying the same 3,000 of inventory with cash: Inventory rises by 3,000, and Cash falls by 3,000. Two accounts, both on the asset side, total assets unchanged. We return to that shape in section 6.</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A company buys 800 of supplies on credit: it gets the supplies now and has not paid for them yet. Pick the correct pair of changes.</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="That is a cash purchase. Here nothing has been paid yet, so Cash does not move. Next: reread the 3,000 example and trace where the cash is.">Supplies rise 800 and Cash falls 800</button></li>
+        <li><button type="button" data-correct="false" data-why="Equity is the owners' claim, and buying supplies does not create any claim for them. The new claim belongs to the supplier. Next: ask who is owed in this transaction.">Supplies rise 800 and Equity rises 800</button></li>
+        <li><button type="button" data-correct="false" data-why="A liability does rise, but Notes Payable is the account for a loan, while goods bought on account create Accounts Payable owed to the supplier. Next: re-read the definition of Accounts Payable above.">Supplies rise 800 and Notes Payable rises 800</button></li>
+        <li><button type="button" data-correct="true" data-why="Supplies (asset) rise 800 and Accounts Payable (liability) rises 800. Cash and equity are untouched because nothing was paid and no owner invested. Next: look at what changes when the bill is paid, in section 5.">Supplies rise 800 and Accounts Payable rises 800</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <div class="check-answer" hidden>
+        <p>The right answer is the fourth option. The company has more assets (supplies) and a new debt to the supplier, in equal amounts, so the equation holds with no change to cash or equity. Next step: section 5 shows the reverse, when the debt is paid.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="s5">
+    <h2>Paying off a loan <span class="section-time">3 min</span></h2>
+
+    <h3>The short version</h3>
+    <p>Paying back a loan is the reverse of borrowing: cash goes out and the debt shrinks by the same amount. Both sides of the equation get smaller, and equity stays the same.</p>
+
+    <h3>The detail</h3>
+    <p>AccountingCoach says repaying the amount borrowed (the <dfn>principal</dfn>) is recorded as a reduction of the loan liability, and that it is not an expense (<a href="https://www.accountingcoach.com/blog/principal-payment-financial-statement">AccountingCoach, principal payment</a>). So equity does not move: the cash paid out cancels the debt.</p>
+    <p>Before the worked example, predict: if the company repays part of the loan, which two accounts move, and what happens to equity? Then check yourself against the steps below.</p>
+
+    <div class="box worked">
+      <span class="label">Worked example: repay 2,000 of the 7,000 loan</span>
+      <p>Before: Cash 17,000, Inventory 3,000 (assets 20,000); Loans Payable 7,000, Accounts Payable 3,000 (liabilities 10,000); Equity 10,000.</p>
+      <ol>
+        <li>Cash falls by 2,000, because the company paid it out.</li>
+        <li>Loans Payable falls by 2,000, from 7,000 to 5,000, because that much of the debt is gone.</li>
+        <li>Equity is unchanged at 10,000. Equity did not "pay" the loan; cash did.</li>
+        <li>Check: assets are 15,000 + 3,000 = 18,000. Liabilities are 5,000 + 3,000 = 8,000, plus equity 10,000 = 18,000.</li>
+      </ol>
+    </div>
+
+    <p>Notice what the two sides did. Both shrank by the same amount, and the equation held. (Interest on a loan is a separate cost, left for a later lesson.)</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A company pays 1,200 of the amount it owes a supplier. Which two accounts change, and in which direction?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="Cash (asset) falls 1,200 and Accounts Payable (liability) falls 1,200. Both sides shrink by the same amount. Next: try the equipment purchase in section 6.">Cash falls 1,200 and Accounts Payable falls 1,200</button></li>
+        <li><button type="button" data-correct="false" data-why="Equity is untouched by paying a debt. Cash does fall, but cash paid out cancels a debt, it does not reduce the owners' claim. Next: re-read the loan example and note which line stays at 10,000.">Cash falls 1,200 and Equity falls 1,200</button></li>
+        <li><button type="button" data-correct="false" data-why="Loans Payable is the bank loan account. The debt being paid here is owed to a supplier, which sits in Accounts Payable. Next: ask who the money is owed to.">Cash falls 1,200 and Loans Payable falls 1,200</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <div class="check-answer" hidden>
+        <p>The right answer is the first option. Paying down a debt lowers Cash and the liability together. Assets and liabilities both fall by 1,200, so the equation holds and equity is unchanged. Next step: write the before and after totals yourself in the practice section.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="s6">
+    <h2>One more shape: swapping one asset for another <span class="section-time">2 min</span></h2>
+
+    <h3>The short version</h3>
+    <p>Sometimes a company just trades one asset for another, such as cash for equipment. One asset goes up, another goes down by the same amount, so the total does not change and nothing on the right side moves.</p>
+
+    <h3>The detail</h3>
+    <p>Not every transaction touches the right side. AccountingCoach's equipment purchase makes the point: the increase and the decrease are the same size, so the equation stays in balance (<a href="https://www.accountingcoach.com/accounting-equation/explanation/3">AccountingCoach, transactions 3-4</a>).</p>
+
+    <div class="box worked">
+      <span class="label">Worked example: equipment for 5,500 cash</span>
+      <p>Our running company, after the loan repayment, has Cash 15,000 and Inventory 3,000, so assets of 18,000; liabilities of 8,000; equity of 10,000. It buys equipment for 5,500 cash.</p>
+      <table>
+        <tr><th></th><th class="num">Assets</th><th class="num">Liabilities</th><th class="num">Equity</th></tr>
+        <tr><td>Before</td><td class="num">18,000</td><td class="num">8,000</td><td class="num">10,000</td></tr>
+        <tr><td>Equipment +5,500, Cash &minus;5,500</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td>After</td><td class="num">18,000</td><td class="num">8,000</td><td class="num">10,000</td></tr>
+      </table>
+      <p>Check: 18,000 = 8,000 + 10,000. Cash is now 9,500 and Equipment is 5,500, but the assets still add up to 18,000.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A company pays 2,000 of cash for new furniture. What happens to its total assets?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Furniture does rise by 2,000, but the cash that paid for it fell by 2,000 as well, so the total does not grow. Next: look at the before and after rows in the equipment example.">Total assets rise by 2,000, because the company now has furniture</button></li>
+        <li><button type="button" data-correct="false" data-why="Cash does fall by 2,000, but that money turned into furniture, which is still an asset, so the total does not shrink. Spending only lowers the total when it pays off a debt, as in section 5. Next: ask what the 2,000 became.">Total assets fall by 2,000, because the cash is gone</button></li>
+        <li><button type="button" data-correct="true" data-why="Furniture rises 2,000 and Cash falls 2,000, so total assets are unchanged, and liabilities and equity are untouched. Next: try the practice section.">Total assets stay the same, because one asset rose and another fell by 2,000</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <div class="check-answer" hidden>
+        <p>The right answer is the third option. This is an asset-for-asset swap: the equation holds without anything on the right side moving. Next step: use all of these shapes together in the practice section.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="practice">
+    <h2>Worked example and practice <span class="section-time">5 min</span></h2>
+
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>A new company has four transactions: (1) the owner invests 20,000 cash; (2) it borrows 8,000 from a bank; (3) it buys 6,000 of inventory on credit; (4) it repays 3,000 of the bank loan. After each step, check that Assets = Liabilities + Equity.</p>
+      <ol>
+        <li><strong>Owner invests 20,000.</strong> Cash +20,000, Equity +20,000. Assets 20,000 = Liabilities 0 + Equity 20,000.</li>
+        <li><strong>Borrow 8,000.</strong> Cash +8,000, Loans Payable +8,000. Cash is now 28,000. Assets 28,000 = Liabilities 8,000 + Equity 20,000.</li>
+        <li><strong>Inventory 6,000 on credit.</strong> Inventory +6,000, Accounts Payable +6,000. Assets are 28,000 + 6,000 = 34,000. Liabilities are 8,000 + 6,000 = 14,000. 34,000 = 14,000 + 20,000.</li>
+        <li><strong>Repay 3,000 of the loan.</strong> Cash &minus;3,000, Loans Payable &minus;3,000. Cash is 25,000, so assets are 25,000 + 6,000 = 31,000. Loans Payable is 5,000, so liabilities are 5,000 + 6,000 = 11,000. 31,000 = 11,000 + 20,000.</li>
+      </ol>
+      <p>Look at the equity column: it moved once, in step 1, and never again. The cash balance moved three times.</p>
+    </div>
+
+    <table>
+      <tr><th>After step</th><th class="num">Cash</th><th class="num">Inventory</th><th class="num">Loans Payable</th><th class="num">Accounts Payable</th><th class="num">Equity</th></tr>
+      <tr><td>1</td><td class="num">20,000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">20,000</td></tr>
+      <tr><td>2</td><td class="num">28,000</td><td class="num">0</td><td class="num">8,000</td><td class="num">0</td><td class="num">20,000</td></tr>
+      <tr><td>3</td><td class="num">28,000</td><td class="num">6,000</td><td class="num">8,000</td><td class="num">6,000</td><td class="num">20,000</td></tr>
+      <tr><td>4</td><td class="num">25,000</td><td class="num">6,000</td><td class="num">5,000</td><td class="num">6,000</td><td class="num">20,000</td></tr>
+    </table>
+
+    <div class="check">
+      <span class="label">Your turn</span>
+      <p>Another company has five transactions: (1) the owner invests 15,000 cash; (2) it buys 2,000 of supplies on account; (3) it borrows 9,000 from a bank; (4) it buys 4,000 of equipment for cash; (5) it repays 2,500 of the bank loan. Steps 1 and 2 are done for you: after step 1, Assets 15,000 = Liabilities 0 + Equity 15,000. After step 2, Assets 17,000 = Liabilities 2,000 + Equity 15,000. For steps 3, 4 and 5, write which accounts change, in which direction, and the three totals.</p>
+      <details>
+        <summary>Show a solution</summary>
+        <ol>
+          <li><strong>Step 3, borrow 9,000.</strong> Cash +9,000, Loans Payable +9,000. Assets 26,000 = Liabilities 11,000 + Equity 15,000.</li>
+          <li><strong>Step 4, equipment for 4,000 cash.</strong> Equipment +4,000, Cash &minus;4,000. Totals do not change: Assets 26,000 = Liabilities 11,000 + Equity 15,000.</li>
+          <li><strong>Step 5, repay 2,500 of the loan.</strong> Cash &minus;2,500, Loans Payable &minus;2,500. Assets 23,500 = Liabilities 8,500 + Equity 15,000.</li>
+        </ol>
+        <p>If your totals differ, find the first step where a change had no matching change. Equity should read 15,000 throughout.</p>
+      </details>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Your turn: predict, then pick</span>
+      <p>A company stands at Assets 31,000 = Liabilities 11,000 + Equity 20,000. It buys 4,000 of equipment on account. What are the new totals?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="Equipment (asset) rises 4,000 and Accounts Payable (liability) rises 4,000, so assets are 35,000, liabilities 15,000 and equity stays at 20,000. Next: invent a similar transaction and test a friend on it.">Assets 35,000 = Liabilities 15,000 + Equity 20,000</button></li>
+        <li><button type="button" data-correct="false" data-why="The assets are right, but equity does not rise: no owner put anything in, and the new claim belongs to the seller. Next: re-read section 4 and ask who is owed.">Assets 35,000 = Liabilities 11,000 + Equity 24,000</button></li>
+        <li><button type="button" data-correct="false" data-why="The assets are right, but equity does not fall when you buy on account; the owners have not paid or lost anything. The debt shows up as a liability instead, and 4,000 of it, not 8,000. Next: compare the 3,000 inventory example in section 4.">Assets 35,000 = Liabilities 19,000 + Equity 16,000</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <div class="check-answer" hidden>
+        <p>The right answer is the first option: the same shape as inventory on credit, with equipment as the asset. Next step: ask for a quiz when you want to test yourself on fresh transactions.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">2 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>Assets = Liabilities + Equity holds after every transaction, because each one changes at least two accounts by matching amounts.</li>
+        <li>Equity is the owners' residual claim, Assets &minus; Liabilities. It is a claim, not cash.</li>
+        <li>Owner investment: Cash and equity up. Bank loan: Cash and a liability up, equity unchanged. Inventory on credit: Inventory and Accounts Payable up. Loan repayment: Cash and the liability down, equity unchanged. Cash for equipment: one asset up, another down.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> using the bank loan and the loan repayment, explain why equity is not the money in the bank.</p>
+      <details>
+        <summary>See a model answer</summary>
+        <p>When the company borrowed from the bank, cash went up but equity did not change, because the money had to be paid back and was never the owners'. When it repaid part of the loan, cash went down but equity again stayed the same. If equity were the cash, it would have moved both times. Equity is what is left of the assets after the debts, a claim on assets.</p>
+      </details>
+    </div>
+    <p>Next up is reading a balance sheet for liquidity and debt. That lesson covers what makes an item current or non-current and the ratios built from them, which this lesson did not teach.</p>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read next:</strong> <a href="https://www.accountingcoach.com/accounting-equation/explanation">AccountingCoach, Accounting Equation Explanation</a>, a step-by-step transaction walkthrough with the same ideas, good for another set of examples.</p>
+    <ul>
+      <li><a href="https://www.accountingcoach.com/accounting-equation/explanation/3">AccountingCoach, transactions 3-4</a>: the bank loan and why loan proceeds are not revenue.</li>
+      <li><a href="https://www.accountingcoach.com/blog/principal-payment-financial-statement">AccountingCoach, principal payment</a>: paying down a loan, and why repaying the principal is not an expense.</li>
+      <li><a href="https://openstax.org/books/principles-financial-accounting/pages/3-4-analyze-business-transactions-using-the-accounting-equation-and-show-the-impact-of-business-transactions-on-financial-statements">OpenStax, Principles of Financial Accounting, 3.4</a>: purchases on account and stock issued to owners.</li>
+      <li><a href="https://biz.libretexts.org/Bookshelves/Accounting/Financial_Accounting_1e_(Lumen)/02%3A_Accounting_Principles_and_Practices/2.04%3A_The_Basic_Accounting_Equation">Lumen, The Basic Accounting Equation</a>: a running table of balances after each transaction.</li>
+    </ul>
+    <h3>Two more things worth knowing</h3>
+    <p><strong>Orders are not transactions.</strong> Lumen says "An exchange of cash for merchandise is a transaction" and "Merely placing an order for goods is not a recordable transaction because no exchange has taken place". So if the company signs an order and nothing is delivered or paid, no account changes (<a href="https://biz.libretexts.org/Bookshelves/Accounting/Financial_Accounting_1e_(Lumen)/02%3A_Accounting_Principles_and_Practices/2.04%3A_The_Basic_Accounting_Equation">Lumen</a>).</p>
+    <p><strong>What the equation cannot tell you.</strong> It balances because every change is entered as a matched pair (<a href="https://www.accountingcoach.com/accounting-equation/explanation">AccountingCoach</a>), so a balanced sheet alone does not prove every amount is right. It is also a snapshot of recorded assets, usually at cost or lower, and valuable things that cannot be measured in dollars, such as a company's reputation, are left off (same source). OpenStax adds that companies may not raise an asset's value on their books just because they believe it is worth more (<a href="https://openstax.org/books/principles-financial-accounting/pages/3-4-analyze-business-transactions-using-the-accounting-equation-and-show-the-impact-of-business-transactions-on-financial-statements">OpenStax 3.4</a>). Judging how healthy a company is from its balance sheet is the next lesson.</p>
+    <p><strong>Test it with others:</strong> a student accounting forum, such as the AccountingStudents community on Reddit, is a good place to post a transaction you made up and ask others to check which two accounts move.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+    <p>When you want to check what stuck, ask me for a quiz on this lesson with <code>/quiz</code>.</p>
+  </footer>
+
+</main>
+<script>
+  // Practice checks: mark the chosen option, explain it at once, and only then reveal the answer.
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    var answer = box.querySelector(".check-answer");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+        if (answer) { answer.hidden = false; }
+      });
+    });
+  });
+</script>
+</body>
+</html>

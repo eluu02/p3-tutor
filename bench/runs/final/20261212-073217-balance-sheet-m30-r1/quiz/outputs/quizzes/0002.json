@@ -1,0 +1,61 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Liquidity and leverage from a balance sheet",
+  "items": [
+    {
+      "id": "q1",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A company's balance sheet shows: Cash $20,000; Accounts Receivable $15,000; Inventory $25,000; Equipment $90,000; Accounts Payable $20,000; Wages Payable $10,000; Long-term Bank Loan $50,000; Owners' Equity $70,000. What is the company's working capital? Give the dollar amount."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A company has current assets of $80,000 and current liabilities of $50,000. Which statement about its current ratio is correct?",
+      "options": [
+        {"id": "a", "text": "The ratio is 0.63, so it holds 63 cents of current assets per dollar of current liabilities."},
+        {"id": "b", "text": "The ratio is 1.6, so it owes $1.60 of current liabilities for each dollar its owners invested."},
+        {"id": "c", "text": "The ratio is 1.6, so it holds $1.60 of current assets for each dollar of current liabilities."},
+        {"id": "d", "text": "The ratio is 1.6, so it earns $1.60 of profit from its current assets per dollar of current liabilities."}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A company has total assets of $500,000 and total liabilities of $300,000. What is its debt-to-equity ratio? Give the number to one decimal place."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Company X has a debt-to-equity ratio of 2.5 and Company Y has a debt-to-equity ratio of 0.4. What does this tell you?",
+      "options": [
+        {"id": "a", "text": "X relies much more on borrowed money than Y does, and Y relies more on its owners' investment."},
+        {"id": "b", "text": "X relies less on borrowing than Y does, so X can pay its short-term bills more easily than Y."},
+        {"id": "c", "text": "X relies mostly on its owners' investment for funding, and Y relies mostly on borrowed money."},
+        {"id": "d", "text": "X relies on stronger profits than Y does, so X is the better company and Y is the weaker one."}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A company has current assets of $40,000 and current liabilities of $50,000. In one or two sentences, state its working capital and what that says about its ability to pay its short-term bills."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Company P has current assets of $90,000 and current liabilities of $45,000. Company Q has current assets of $345,000 and current liabilities of $300,000. Which company is in a stronger position to pay its short-term bills?",
+      "options": [
+        {"id": "a", "text": "Both are equally strong, because each has current assets exceeding its current liabilities by $45,000."},
+        {"id": "b", "text": "P is stronger, because its $90,000 is twice its $45,000 of current liabilities, a thicker cushion than Q has."},
+        {"id": "c", "text": "Q is stronger, because its $345,000 of current assets is far more in dollars than P's $90,000."},
+        {"id": "d", "text": "Neither is clearly stronger, because their debt-to-equity ratios are needed to judge short-term strength."}
+      ]
+    }
+  ]
+}

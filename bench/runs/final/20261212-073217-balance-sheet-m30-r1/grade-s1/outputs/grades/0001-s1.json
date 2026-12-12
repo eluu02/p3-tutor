@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "Not this one: the answer is b, retained earnings are part of equity. The idea behind your answer is that equity or retained earnings is a pile of cash the company is holding (M1). That's tempting because profits do bring cash in, but the cash may already be spent on inventory or equipment, so retained earnings is the owners' claim built from kept profits, not a specific bank balance. It's like a trained model's weights: they sum up everything learned from past training data, but the raw data may have been transformed or thrown away, so the weights aren't a copy of it. Next step: for any equity item, ask 'whose claim is this?' instead of 'where is the cash?'."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, $35,000: cash, receivables and inventory are the assets that turn into cash or get used within 12 months, and you left out the equipment and the liabilities. Nice use of the 12-month test here, which matters again when you read liquidity."
+    },
+    {
+      "id": "q3",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You got half of it: it is a liability, since the company owes the bank, and your reason is right. The gap is 'current': current means due within 12 months, and this loan isn't repaid for five years, so it is non-current (long-term). Being a debt doesn't make something current; the time until it's due does. It's like a job scheduler: whether a task is urgent depends on its deadline, not on the fact that it's a task. Next step: for every liability, find its due date first and compare it to 12 months."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "Not quite: the answer is b, equity. The idea behind your answer is that owner's capital is the cash the owner put in (M1). The cash is real, but it's recorded separately as an asset (Cash); Owner's Capital is the matching claim the owner has on the company's assets. Example: the owner puts in $20,000, so Cash goes up $20,000 (asset) and Owner's Capital goes up $20,000 (equity). It's like an access-control entry saying who has rights to a storage volume: the entry records the claim, while the volume holds the actual bytes. Next step: when you see an owner investing, write down both entries, the asset and the claim, before classifying anything."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, $73,000. You counted Unearned Revenue as a liability, which is the easy one to miss: the company owes customers goods or services they've already paid for. Cash-in doesn't always mean asset-only."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Half right: it is an asset, since the company paid in advance for coverage it will get. The slip is 'non-current': the coverage gets used up within the next 12 months, so it's a current asset. A one-year policy isn't 'long-term' because current uses 12 months as the cutoff, and a policy lasting up to 12 months fits inside it. It's like reserving cloud GPU time that you'll use over the next year: you've paid up front for a resource you'll consume soon, so it's a short-horizon item. Next step: when you classify an asset, ask 'will this be used up or turned into cash within 12 months?' and answer that separately from 'is it an asset?'."
+    }
+  ],
+  "summary": "You've got liabilities down (q5), and you can pick out current assets with the 12-month test (q2). You also know a loan and prepaid insurance sit on the right side (liability and asset). Two things are still open. The main one is thinking equity is cash the company holds, rather than the owners' claim on its assets (q1 and q4). The other is applying the 12-month cutoff to decide current vs non-current (q3 and q6): a loan due in five years is non-current, and a one-year prepaid policy is current. Next step: redo q3 and q6 with the 12-month rule, then write out the two entries for an owner investing $20,000 (asset up, equity up) and say which is cash and which is the claim."
+}
