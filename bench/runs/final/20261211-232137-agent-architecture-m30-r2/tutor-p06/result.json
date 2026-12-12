@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 16220,
+  "stop_reason": "end_turn",
+  "session_id": "5fd8be07-8827-4e63-a188-174027dc3695",
+  "total_cost_usd": 0.0904422,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 15777,
+    "cache_read_input_tokens": 82682,
+    "output_tokens": 1905,
+    "output_tokens_details": {
+      "thinking_tokens": 458
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15777,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 718,
+        "cache_read_input_tokens": 25725,
+        "cache_creation_input_tokens": 688,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 688
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1905,
+      "cacheReadInputTokens": 82682,
+      "cacheCreationInputTokens": 15777,
+      "webSearchRequests": 0,
+      "costUSD": 0.0904422,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 458,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15777,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Short version:** Picture a boss locked in a windowless room with a pen, paper, and a slot in the door. The boss can't do anything outside the room. They can only write notes like \"Check whether the laser cutter is free Friday\" and slide them out. An assistant outside reads the note, does the errand, and slides the answer back in. Tool calling is that note-passing. The model is the boss, your program is the assistant, and the tools are the errands the assistant knows how to do.\n\n**The detailed version:**\n\n1. **The model never does anything itself.** It only writes text. When it \"calls a tool\", it's writing a structured note that says \"I want errand X with these details.\" Nothing happens until something else acts on that note.\n2. **Your program is the assistant.** It reads the note, does the real work (looks up the calendar, books the slot), and writes down what happened.\n3. **The result goes back under the door.** The boss reads it as new information, then decides what to do next. That might be another note or a final answer to the student.\n4. **The boss only knows about errands from a menu.** Before anything starts, you hand the boss a list: \"Here are the errands available, and what each one is for.\" The boss can only ask for things on that list. This is why a clear tool description matters. It's the only thing the boss has to go on when choosing.\n5. **Each trip is a fresh read.** The boss doesn't remember being in the room. Every time, they get the whole pile of notes and replies so far and continue from there.\n\n**Worked example:** A student asks, \"Can I use the 3D printer Saturday morning?\"\n- The boss writes: \"Look up the 3D printer's bookings for Saturday.\"\n- The assistant checks the calendar and slides back: \"Booked 9 to 11, free after.\"\n- The boss writes the final answer: \"It's free from 11. Want me to book it?\"\n\nNothing here was done by the boss. They only read and wrote.\n\n**Where the analogy breaks:** A real boss would remember yesterday's errands. The model doesn't, which is why context and memory are next on your list. A real boss also doesn't make up errands that aren't on the menu, but a model sometimes does, and your program has to handle that.\n\nQuick check: in the example above, which step is the part your Python code would actually do?",
+  "ttft_ms": 1308,
+  "type": "result",
+  "duration_ms": 16427,
+  "uuid": "92a55843-892a-4da0-a656-8fd550b47b6e",
+  "ttft_stream_ms": 811,
+  "time_to_request_ms": 86,
+  "first_content_frame_ms": 811,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1905,
+      "cacheReadInputTokens": 82682,
+      "cacheCreationInputTokens": 15777,
+      "webSearchRequests": 0,
+      "costUSD": 0.0904422,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 458,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15777,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

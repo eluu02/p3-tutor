@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The test is who owns the control flow: here the developer's code fixes the sequence, so it is a workflow even though it uses a model and a tool. Tool count and step count do not decide it.",
+      "distractors": {"c": "M10", "d": "M15"}
+    },
+    {
+      "id": "q2",
+      "answer": "Who decides the next step: the code (workflow) or the model (agent)?",
+      "accepted": ["who owns the control flow", "does the model or the code decide what happens next", "who decides the order of steps", "whether the model chooses the next action or the code fixes it", "who controls the flow"],
+      "rationale": "Full credit names who decides the next step or owns the control flow, code for a workflow and model for an agent. Naming only a feature such as tools, memory or loops is partial or wrong and shows M10 (tool use makes an agent)."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "An agent pays off when the steps cannot be written in advance because each result decides the next move. The other requests have steps that can be written in advance, so a workflow does them cheaper and more predictably, however many steps, risks or phrasings they involve.",
+      "distractors": {"a": "M13", "c": "M13", "d": "M13"}
+    },
+    {
+      "id": "q4",
+      "answer": "A fixed workflow, because the steps are known so it needs fewer model calls, which is cheaper and more predictable.",
+      "accepted": ["workflow, since the steps never change and an agent would spend extra model calls deciding them", "fixed workflow because it is cheaper and predictable", "workflow: same two steps every time so no need to pay for the model to decide"],
+      "rationale": "Needs the choice (workflow) and a reason: known fixed steps, lower cost per request, or predictability. Choosing workflow with no reason is partial. Choosing an agent shows M13 (an agent is always the better design); a reason that claims an agent would cost less shows M14."
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "The developer's code owns the flow: both pipelines are written in advance and the model only selects between them. This is a routing workflow. A model call or a branch inside a workflow does not make it an agent, and workflows may use models.",
+      "distractors": {"a": "M11", "b": "M16", "d": "M12"}
+    },
+    {
+      "id": "q6",
+      "answer": "Flexibility: it cannot adapt to a request whose needed steps differ from the fixed ones.",
+      "accepted": ["it can't handle requests that need different or unforeseen steps", "adaptability; a request needing steps the code did not plan for", "it can only follow the steps written in advance, so open-ended requests fail", "the ability to choose steps on the fly"],
+      "rationale": "Full credit names lost flexibility (the model cannot choose a different path) and a request that needs steps not written in advance. Naming only flexibility, or only the kind of request, is partial. Saying a workflow is less accurate or cannot use models or tools shows M12."
+    }
+  ]
+}

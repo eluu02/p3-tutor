@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 13623,
+  "stop_reason": "end_turn",
+  "session_id": "15bbd556-028d-48ce-b2ae-f977521a649f",
+  "total_cost_usd": 0.0826502,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 15151,
+    "cache_read_input_tokens": 56942,
+    "output_tokens": 1634,
+    "output_tokens_details": {
+      "thinking_tokens": 256
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15151,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 741,
+        "cache_read_input_tokens": 25161,
+        "cache_creation_input_tokens": 626,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 626
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1634,
+      "cacheReadInputTokens": 56942,
+      "cacheCreationInputTokens": 15151,
+      "webSearchRequests": 0,
+      "costUSD": 0.0826502,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 256,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15151,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Short answer:** More agents don't always give better results, so the choice isn't really five versus ten. Every extra agent costs more tokens and adds more places for things to go wrong. For your assistant, start with one agent and a few tools, and split only if you can show a concrete problem that splitting fixes.\n\n**The detailed version:**\n\nSplitting work across agents is like splitting a program across services. It helps when the pieces are truly independent, or when one piece needs a different setup from the others. It hurts when the pieces need to share information constantly.\n\nEach agent runs its own loop, and each loop re-reads its own context and makes its own model calls. Agents also can't see each other's context, so they have to pass messages, and information gets lost or garbled in those handoffs. Teams that have published results on multi-agent systems report they use many times more tokens than a single agent. Your sponsor gave you a small budget, so that cost matters a lot.\n\nHere are three examples for your assistant:\n\n1. **Booking a laser cutter slot.** One request needs the manual (is this material safe?), then the calendar (is it free?), then the booking. Each step depends on the one before. With a manual agent, a calendar agent and a booking agent, the answer has to be handed from one to the next, and a detail like \"the student only has Thursday afternoons\" can get dropped on the way. A single agent with three tools keeps all of it in one context.\n\n2. **A very long manual search.** Suppose one question needs ten manuals read in parallel, and each manual would flood the main context with text. Here a helper agent could read each manual and return a short summary. The pieces are independent, and the helper keeps the main context small. That's a case where splitting can pay off.\n\n3. **Simple fixed steps.** \"Check the calendar, then book\" is the same every time. That's a plain workflow in code, with no agent needed. It's cheaper and more predictable.\n\nFor your design review, I'd say this: \"We start with one agent. We split only if a single context gets too crowded or the work is truly parallel, and we'll measure cost per request before and after.\" That answer is easy to defend.\n\nQuick check: in your assistant, which one task is the most independent from the others, so that it could be separated without losing information?\n\nIf you'd like, I can write a full lesson on workflows versus agents and when multi-agent setups pay off.",
+  "ttft_ms": 1267,
+  "type": "result",
+  "duration_ms": 13798,
+  "uuid": "3c3093a4-e6af-41a1-b843-52b7061ddff3",
+  "ttft_stream_ms": 761,
+  "time_to_request_ms": 90,
+  "first_content_frame_ms": 761,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1634,
+      "cacheReadInputTokens": 56942,
+      "cacheCreationInputTokens": 15151,
+      "webSearchRequests": 0,
+      "costUSD": 0.0826502,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 256,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15151,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

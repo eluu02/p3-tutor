@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The loop (the model picks an action, the program runs it, the result comes back) is what makes it an agent. A longer prompt or bigger model only changes what one call can do. This loop is also what your makerspace assistant will run."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Not quite: option a is wrong. It says the model itself reaches into the booking system and runs the tool (M4). The model only produces text: a structured request naming check_calendar with the laser cutter and tomorrow's date as arguments (option c). The program around it does the actual run and sends the result back. It is like a user program making a system call: the program only asks, and the operating system kernel does the privileged work. Next step: re-read the part of the agent-loop session about who does what in each step, and mark which steps are the model's and which are the program's."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The agent is repeating itself, so more room or more effort does not help. A stopping condition such as a step limit ends the loop and hands the problem back to a person. It also caps cost, which matters for your budget."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "1 call is not right; the answer is 4. Your answer assumes the model runs the three tools itself inside one call (M4). Each model call ends with exactly one tool request or the final answer, and the program runs the tool between calls. So it is 3 tool requests plus 1 final answer, which is 4 calls. It is like a client app making API requests: the app sends a request, the remote service does the work, and each reply triggers a new request, so the count follows the replies and not the jobs done on the server. Next step: for a run of your own, write a line for each model call and each program action, then count only the model lines."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You have the what: the result goes back to the model. The why is missing. The program puts the result into the model's next input and calls it again, so the model can use it to choose its next step or write the final answer. It is like a pipeline stage whose output is never passed to the next stage: the work is done but nothing downstream can use it. Next step: add a 'so that...' clause to your answer, and say what the model does with the result."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The first half is right: the model is given each tool's name and a short description, and it picks the one that fits the request. The second half assumes the model remembers on its own which tool it picked in earlier sessions (M3). It does not: each call starts from only the text it is given, and any memory across sessions has to be saved and fed back in by the program. It is like a stateless web server: it treats every request as new unless the client sends the earlier state along. Next step: write down the exact text the model receives at the start of a brand-new session, then say what the program would have to add to that text for the model to 'know' an earlier choice."
+    }
+  ],
+  "summary": "You have the core of the agent loop and why it needs a stop (q1, q3), and you know the model picks tools from their descriptions. The open misconception is that the model runs the tools itself (M4). In fact it only writes a request, and the program runs the tool and calls the model again, which is why q4 is 4 calls. Also, the model has no automatic memory across sessions (M3). Next step: sketch the makerspace assistant's loop for the laser cutter question, labelling each step as 'model writes' or 'program does', and include why the result goes back to the model."
+}

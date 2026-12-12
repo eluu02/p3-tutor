@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The loop (model picks an action, the program runs it, the result comes back) is what makes a system an agent, not a longer prompt or a bigger model. Keep this in mind for q2 and q4: who does each part of that loop matters."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Not quite: option a is wrong, and the answer is c, a request naming check_calendar with the laser cutter and tomorrow's date as arguments. Your answer assumes the model opens the booking system and reads the calendar itself (M4). The model only writes text, here a structured request. The program around it runs the tool and hands the result back. It is like a user program making a system call: it asks the operating system to read a file and never touches the disk itself, because the OS does the work and returns the result. Next step: re-trace the laser cutter request and label each step 'model writes text' or 'program does something'."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. Repeating the same failing step means more steps add nothing, so you need a stopping condition such as a step limit that ends the loop and reports back. This is a good design-review point for the makerspace assistant's budget too."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Not quite: the answer is 4, not 1. You pictured the model running the three tools itself inside a single call (M4). The model is called once per input it receives: the question, then each of the three tool results. The three requests take three calls and the final answer takes a fourth. This matters for cost, since you pay per model call. It is like an event-driven web server: the handler is not one long run but is invoked again each time a new event arrives, and other components do the actual work between invocations. Next step: draw the request as a timeline and mark each model call and each program-run tool separately."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "'It sends it back to the model' is the right half: that is what the program does. What is missing is the why: the model needs the result in its next input so it can decide its next step or write the final answer. It is like a Unix pipeline: a command's output only matters if it is piped into the next command's input, otherwise the next step never sees it. Next step: take the laser cutter run and write one sentence on what the model could not do if the program kept the check_calendar result to itself."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The first part is right: the program sends the model a list of tools with names and descriptions, and the model picks the one that fits. The added claim is wrong: the model does not remember earlier sessions on its own (M3). Each call starts fresh and only knows what is in the input it is given, so any memory has to be saved and supplied by the program. It is like a stateless web server: it only knows what the current request carries, and the client has to send the history each time. Next step: list what the makerspace assistant would need to be given on each call to 'remember' a student's training status."
+    }
+  ],
+  "summary": "You have the loop itself down (q1), you know a loop needs a stopping condition (q3), and you know the model picks tools from their descriptions (q6, first half). The misconception still open is that the model runs the tools itself; in fact it only writes a request, and the program runs the tool and calls the model again with the result (q2, q4). In q5 you knew the result goes back to the model but not why: the model needs it in its next input to choose its next step or write the answer. A smaller gap is the belief that the model remembers earlier sessions by itself, which it does not (q6). Next, redo the laser cutter trace from learning record 0002 and label every step as 'model output' or 'program action', then count the model calls."
+}

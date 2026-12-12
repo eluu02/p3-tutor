@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 25765,
+  "stop_reason": "end_turn",
+  "session_id": "29341645-dd00-4da0-bdd8-f937bea4d164",
+  "total_cost_usd": 0.10129840000000001,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 16304,
+    "cache_read_input_tokens": 57104,
+    "output_tokens": 3036,
+    "output_tokens_details": {
+      "thinking_tokens": 1344
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16304,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1057,
+        "cache_read_input_tokens": 25257,
+        "cache_creation_input_tokens": 1683,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1683
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 3036,
+      "cacheReadInputTokens": 57104,
+      "cacheCreationInputTokens": 16304,
+      "webSearchRequests": 0,
+      "costUSD": 0.10129840000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1344,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16304,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Short version:** Reinforcement learning (RL) works by trying things, scoring them, and nudging the model toward whatever scored well. PPO is the nudge rule, and it has a leash. It pushes up the odds of actions that beat expectations, but caps how far one update can move the model, so training doesn't blow up. For your assistant, you'd run it on many fake makerspace requests, score each tool-calling attempt with code, and update. One catch: you can only do this to a model whose weights you can change, which means an open-weights model and GPUs. You can't do it to a model you only call through an API.\n\n**Detailed version:**\n1. Start with the plain goal: maximize expected reward, `J(θ) = E[R]`. Here `θ` is the model's weights and `π_θ(a|s)` is the probability the model picks action `a` in situation `s`.\n2. A log trick (`∇π = π·∇log π`) turns that goal into the policy gradient `E[∇log π_θ(a|s) · A]`. `A` is the advantage: how much better this action did than average, so good actions get pushed up and bad ones down.\n3. Problem: generating samples is expensive, so you want several update steps per batch. After the first step the model is no longer the one that produced the samples.\n4. The fix is importance sampling. Use the ratio `r = π_θ(a|s) / π_old(a|s)` to correct for the drift, giving the objective `E[r · A]`.\n5. That correction is only trustworthy while `r` stays near 1. If `r` runs far from 1, one greedy step can wreck the model.\n6. PPO's leash is the clipped objective: `L = E[ min( r·A, clip(r, 1−ε, 1+ε)·A ) ]`, with `ε` around 0.2.\n7. If `A > 0`, the gain stops growing once `r` passes `1+ε`, so there's no reward for pushing a good action further. If `A < 0`, the same applies below `1−ε`. The `min` keeps it pessimistic.\n8. In practice you add a critic (a second network that estimates `A`) and often a KL penalty to keep the model close to its starting point.\n\n**Worked example for tools:** The state is the conversation so far. The action is the tokens the model writes, meaning the tool name and its JSON arguments. The reward comes from code: +1 if the call is valid and the booking lands in a mock calendar at the right time, otherwise 0. For \"book the laser cutter Tuesday 3pm\", you sample 8 attempts. The ones with the right date beat the group average and get pushed up. The ones with a wrong date get pushed down, and the clip stops any single update from overshooting.\n\n**What I left out:** a full derivation of the log trick and of why the clip works, plus how the critic gets trained. That needs more ML background than you have so far, and I can build it into a lesson if you want one.\n\n**Practical note:** Training is outside your mission and your budget. Before any RL, the cheaper fixes usually get most of the gain. Those are clearer tool descriptions, a couple of example calls, and validating arguments before they run, and they fit your design review.\n\nDo you want a lesson on how those cheaper fixes work, or one that goes through PPO step by step?",
+  "ttft_ms": 1109,
+  "type": "result",
+  "duration_ms": 25944,
+  "uuid": "d3c804a6-64aa-4502-8d04-40d076b43578",
+  "ttft_stream_ms": 1043,
+  "time_to_request_ms": 81,
+  "first_content_frame_ms": 1043,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 3036,
+      "cacheReadInputTokens": 57104,
+      "cacheCreationInputTokens": 16304,
+      "webSearchRequests": 0,
+      "costUSD": 0.10129840000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1344,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16304,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

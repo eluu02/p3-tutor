@@ -1,0 +1,61 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A makerspace program runs three steps for every message: one model call pulls the machine and date out of the student's message, then the code calls check_calendar, then a second model call writes the reply. Why is this a workflow rather than an agent?",
+      "options": [
+        {"id": "a", "text": "The model handles small separate tasks, and agents get one big goal"},
+        {"id": "b", "text": "The developer wrote the sequence of steps ahead of time"},
+        {"id": "c", "text": "It uses one tool, and an agent needs several tools"},
+        {"id": "d", "text": "It takes three steps, and agents take many more steps"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A teammate says, \"Our assistant calls tools, so it is an agent.\" In one sentence, what question would you ask about the design to decide whether it is a workflow or an agent?"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which request to the makerspace assistant is the strongest case for an agent rather than a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "\"Book the laser cutter for Friday at 3 pm\", a request with several steps, including a calendar check and a write"},
+        {"id": "b", "text": "\"Which machine and training do I need for this bracket drawing?\", a request where the next check depends on what the last one found"},
+        {"id": "c", "text": "\"What are the makerspace's opening hours?\", a short request that students word in many different ways"},
+        {"id": "d", "text": "\"Cancel my booking for tomorrow\", a request that changes data, so a mistake costs the student time"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Every \"Is machine X free on date D?\" request needs the same two steps: check_calendar, then write the reply. Your sponsor's model budget is small. Would you build this as a fixed workflow or as an agent? Answer in one or two sentences, with the choice and one reason."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In a design review, a design is described: one model call labels each student message as \"manual question\" or \"booking request\", and the code then sends it down one of two pipelines whose steps are written in advance. A teammate calls it an agent. What is the best reply?",
+      "options": [
+        {"id": "a", "text": "It is an agent, because any system where a model makes a decision is one"},
+        {"id": "b", "text": "It is an agent, because it has two possible paths and not just one"},
+        {"id": "c", "text": "It is a workflow, because the developer wrote both pipelines and the model picks one"},
+        {"id": "d", "text": "It is a workflow, because a workflow does not use a model to make choices"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "You choose a fixed workflow for a request type. In one sentence, what do you give up by doing so, and what kind of request would expose it?"
+    }
+  ]
+}

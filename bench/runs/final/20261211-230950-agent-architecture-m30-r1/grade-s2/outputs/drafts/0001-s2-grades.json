@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Yes, the loop is what makes it an agent. A longer prompt or a bigger model changes what one call can do, but the structure (choose an action, run it, feed back the result) is what's new."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The model only outputs a structured request naming the tool and its arguments, and the program around it does the actual running. Hold onto that split, because q4 builds on it."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Not quite: option c isn't the safeguard, and the right choice is b, a step limit that stops the loop and reports what happened. Your answer rests on the idea that an agent needs no stopping condition, because left to run longer it will eventually get there (M6). It's tempting because each step looks like progress. But here the same edit keeps meeting the same failing test, so more steps just repeat the same failure and burn budget. It is like a client that retries a failing network request forever with no retry cap or timeout: waiting longer never fixes it, and a limit that gives up and reports the error does. Next step: for the makerspace assistant, write down what its stop conditions are (final answer, step limit, or both)."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your count of 4 is right, but part of your reason is off. You said the model runs check_calendar, search_manuals and check_training_record itself (M4). The model only requests each tool, and the program runs it. That's why the calls are 3 requests plus 1 final answer, not 4 steps of the model doing the work. It is like a user program asking the operating system for a file read: the program issues the request, and the OS does the actual work and hands the result back. Next step: redo the count saying who does what at each step (model asks, program runs, model is called again)."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. You covered both parts: the result goes back in as the model's next input, and the model uses it to decide its next move. The model only ever knows what's in its input, so this is how a tool result reaches it."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You're right that the model works from what it's told about the tools, not from their code, and the name does matter. But the name alone isn't enough. The model reads the whole description the program gives it: the name, what the tool does, and the parameters it takes. A name like check_calendar is easy, but a vague or misleading name could send it to the wrong tool. It is like picking an API endpoint: the name is a hint, but you rely on the docs to know what it really does and what to pass in. Next step: write a one-sentence description for check_calendar that would let the model choose it correctly."
+    }
+  ],
+  "summary": "You've got the core of the agent loop (q1), that the model requests and the program acts (q2), and that results go back as the next input (q5). Still open: the belief that an agent needs no stopping condition because more steps will eventually fix things, plus a slip in q4 where you had the model running the tools itself. In q6 you said the model picks a tool by its name alone, but it also relies on the description and parameters. Next, revisit the stopping-condition part of the agent loop, then write a good description for one of your makerspace tools, since the model picks tools from descriptions."
+}

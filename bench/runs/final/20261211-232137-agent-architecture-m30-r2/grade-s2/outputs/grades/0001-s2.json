@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The loop (model picks an action, the program runs it, the result comes back) is what makes it an agent, not a longer prompt or a bigger model. Those only change what a single call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The model only outputs a structured request naming the tool and its arguments, and the program around it does the actual running. Keep that split in mind, because it comes up again in q4."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Wrong. The idea behind your answer is that an agent needs no stopping condition because given enough time it will eventually fix the bug (M6). It's tempting because each step feels like progress, but here it's repeating the same edit and getting the same failing test, so more steps add nothing, and it just burns budget. What you need is a stopping rule like a step limit that ends the loop and reports back to a person. It's like a network client that retries a failed request forever: without a retry cap or timeout, it hammers the same dead server and never recovers, and the cap is what lets the system give up and surface the error. Next step: for the makerspace assistant, write down what stopping conditions its loop needs (a step limit, plus what it says when it hits it)."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your number, 4, is right, and you counted the final-answer call correctly. The reasoning is off, though: you wrote that the model runs the tools itself. The belief there is that the model runs the tools (M4). It doesn't. Each call, it only outputs a request for one tool, and the program runs it and feeds the result back, so the 4 calls are 3 tool requests plus 1 final answer. It's like a user program making system calls: the program asks for a file read, and the operating system kernel does the actual work and hands back the result. Next step: for any run, label each step as 'model asks' or 'program runs', and count only the 'model asks' ones as model calls."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. You covered both parts: the result goes back in as the model's next input, and the model uses it to decide what to do next. The group chat comparison works too, since the model can only act on what's in front of it."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partly right. The name does matter, and the model is picking from what it's been given rather than reading code. But the name alone isn't enough: the model relies on the whole tool description the program hands it, meaning what the tool does and the parameters it takes, and it picks the tool whose description fits the request. A vague or misleading name could send it the wrong way. It's like choosing a function from an API reference: you don't pick by the function name alone, you read the doc to see what it does and what arguments it needs. Next step: write a full description (purpose plus parameters) for check_calendar and see whether it still works if the name were something cryptic."
+    }
+  ],
+  "summary": "You've got the core of the agent loop (q1, q2) and the 'result goes back to the model' step (q5), and your count in q4 was right. One idea is still open: you believe the model runs the tools itself, when it only asks for them and the program runs them. That showed up in your q4 reasoning. Also, you believed an agent will eventually fix a bug if left to run, so it needs no stopping rule (q3). In q6 you said the model picks a tool by its name, but it relies on the whole tool description: what the tool does and what parameters it takes. Next, revisit the part of the agent-loop lesson on who does what in each step, then sketch the makerspace assistant's loop with a stopping condition and full tool descriptions."
+}

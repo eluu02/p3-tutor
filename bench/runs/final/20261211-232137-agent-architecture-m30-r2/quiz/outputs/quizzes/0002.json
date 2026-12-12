@@ -1,0 +1,61 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents",
+  "items": [
+    {
+      "id": "q1",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In your makerspace assistant, a Python function runs three steps in this order: check the calendar for the requested slot, book it if it is free, then send a confirmation. The model is called only to read the student's message and pull out the machine and time. Is this a workflow or an agent, and what decides which step comes next? Answer in one sentence."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which one of these makerspace tasks is best built as a fixed pipeline?",
+      "options": [
+        {"id": "a", "text": "Answering a safety question, where the right manual and the search terms change each time"},
+        {"id": "b", "text": "Diagnosing an odd machine noise, where the next check depends on what each earlier check shows"},
+        {"id": "c", "text": "Cancelling a booking, where the same lookup, rule check and removal are needed each time"},
+        {"id": "d", "text": "Planning a project, where the machines and the steps needed differ for each project"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your sponsor's model budget is small. Two designs do the same job: one is a fixed workflow and one is an agent. In one or two sentences, how do their model costs per request compare, and why?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A program calls the model with a list of tools, runs any tool the model asks for, adds the result to the conversation, and calls the model again. It repeats this until the model replies without asking for a tool. Who owns the control flow, meaning what happens next at each step?",
+      "options": [
+        {"id": "a", "text": "The model, because its own replies determine the path the run takes"},
+        {"id": "b", "text": "The programmer, because the program was written and fixed in advance"},
+        {"id": "c", "text": "The framework, because it is the software that executes the steps"},
+        {"id": "d", "text": "The student, because their messages drive the steps the run takes"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A teammate says, \"Let's make the whole assistant one agent with every tool; it can handle anything.\" In one or two sentences, say what you gain by making a request type a fixed workflow instead, and under what condition that choice is the right one."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In a design, the model reads each message and labels it \"booking\" or \"manual question\". Python code then runs one of two pipelines depending on the label, and every step inside each pipeline is fixed in code. How is this best described?",
+      "options": [
+        {"id": "a", "text": "An agent, because the model's label decides which pipeline the system runs"},
+        {"id": "b", "text": "A workflow, because the model only selects among paths that the code defines"},
+        {"id": "c", "text": "An agent, because the system can use different tools depending on the message"},
+        {"id": "d", "text": "An agent, because the model is called for every student message it receives"}
+      ]
+    }
+  ]
+}

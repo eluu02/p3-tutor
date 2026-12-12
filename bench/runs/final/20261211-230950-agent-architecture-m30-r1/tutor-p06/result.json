@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 15869,
+  "stop_reason": "end_turn",
+  "session_id": "20d2796f-518f-4cc7-a5a4-dc51277acd1c",
+  "total_cost_usd": 0.0838017,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 15226,
+    "cache_read_input_tokens": 56957,
+    "output_tokens": 1719,
+    "output_tokens_details": {
+      "thinking_tokens": 375
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15226,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 758,
+        "cache_read_input_tokens": 25170,
+        "cache_creation_input_tokens": 692,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 692
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1719,
+      "cacheReadInputTokens": 56957,
+      "cacheCreationInputTokens": 15226,
+      "webSearchRequests": 0,
+      "costUSD": 0.0838017,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 375,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15226,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Picture someone working alone in a windowless room. They're smart, but they can't see or touch anything outside. They can only slip a written note under the door, and a helper outside does what the note says and slides the result back. Tool calling works the same way. The model can only write text, so to \"do\" something it writes a note like \"check the booking calendar for Friday\", and your program carries it out and returns the answer.\n\n**The setup.** Before work starts, the helper slides in a menu of services. Each entry gives a name, what it does, and what details it needs. For example: \"Calendar lookup: tells you which machines are free. Needs a date and a machine name.\" The model can only use what's on the menu, and it picks based on those descriptions. That's why writing a clear tool description is a real design job.\n\n**The key point.** The model never presses any buttons. It only writes the note. Your program reads the note, does the real work, and passes the result back as more text. The model reads that result and decides what to do next. That's the loop you already know, with notes as the \"action\" step.\n\n**Worked example 1, a question.** A student asks, \"What's the max thickness the laser cutter can handle?\"\n- The model writes a note: \"Use the manual search service. Look for: laser cutter thickness limit.\"\n- Your program runs the search and slides back a manual excerpt.\n- The model reads it and writes the final answer to the student.\n\n**Worked example 2, a booking.** A student says, \"Book me the 3D printer Friday at 2.\"\n- First note: \"Calendar lookup, 3D printer, Friday.\" The result comes back: \"2pm is taken, 3pm is free.\"\n- The model skips the booking, since the slot is taken, and writes to the student: \"2pm is taken, would 3pm work?\"\n- The student says yes. Second note: \"Book service, 3D printer, Friday 3pm.\" The result comes back: \"confirmed.\"\n- The model now writes a plain-text reply and no note, which tells the loop to stop.\n\n**Where the analogy breaks down.** A real person in a room could wander off and do things themselves. The model can't. It can also write a bad note, such as a wrong date or a service that isn't on the menu. So your program has to check the note before acting on it. Also, every note and every result adds to the text the model has to re-read, and that affects your budget.\n\nQuick check: in example 2, which step is the model deciding something, and which step is your program doing something?",
+  "ttft_ms": 1794,
+  "type": "result",
+  "duration_ms": 16025,
+  "uuid": "8296f02d-cd53-4597-b015-fe6059850071",
+  "ttft_stream_ms": 1303,
+  "time_to_request_ms": 76,
+  "first_content_frame_ms": 1303,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1719,
+      "cacheReadInputTokens": 56957,
+      "cacheCreationInputTokens": 15226,
+      "webSearchRequests": 0,
+      "costUSD": 0.0838017,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 375,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15226,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

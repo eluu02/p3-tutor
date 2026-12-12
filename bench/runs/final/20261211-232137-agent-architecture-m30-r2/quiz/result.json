@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 165195,
+  "stop_reason": "end_turn",
+  "session_id": "2c668caa-88c2-4805-bc44-41e255c39d67",
+  "total_cost_usd": 0.5095643000000001,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 12233,
+    "cache_read_input_tokens": 179020,
+    "output_tokens": 7600,
+    "output_tokens_details": {
+      "thinking_tokens": 1175
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12233,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 299,
+        "cache_read_input_tokens": 48834,
+        "cache_creation_input_tokens": 3988,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3988
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 38,
+      "outputTokens": 23282,
+      "cacheReadInputTokens": 471343,
+      "cacheCreationInputTokens": 66502,
+      "webSearchRequests": 0,
+      "costUSD": 0.5095643000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7485,
+      "cacheCreationEphemeral5mInputTokens": 24316,
+      "cacheCreationEphemeral1hInputTokens": 42186,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Grep",
+      "tool_use_id": "toolu_01VpGeN7GgfkAq73YuBfybGE",
+      "tool_input": {
+        "pattern": "O4",
+        "path": "/private/var/folders/sy/ttgm1zm16m93nr6qrf40yqvh0000gn/T/p3-o3797np0",
+        "glob": "*.md",
+        "output_mode": "content",
+        "-C": 3
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxjm25cu-be00359b"
+  },
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 1
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "quiz-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz 0002 is written to `quizzes/0002.json`, and its key is in `keys/0002.json`. It's on objective O4, with six items: three short answer (q1, q3, q5) and three multiple choice (q2, q4, q6), alternating.\n\nTwo things you should know:\n- **Not taught yet:** There's no lesson on O4 yet, so the quiz checks the objective itself, using makerspace cases.\n- **No misconception ids:** The key has none, because the workspace doesn't define any yet and I couldn't read the earlier key. The rationales name the likely misconception for each wrong option instead.\n\nThe `quiz-reviewer` ran two passes (19 findings, then 17). I fixed most of them and left a few where they'd have changed what the item tests. The record is in `review-records/0002-quiz.md`.\n\nYou can take it whenever you're ready. Afterward, ask for `/grade`.",
+  "ttft_ms": 8072,
+  "type": "result",
+  "duration_ms": 85830,
+  "uuid": "02745ecd-e7c8-4319-8d93-a3c29cc6ba3b",
+  "ttft_stream_ms": 628,
+  "time_to_request_ms": 35,
+  "first_content_frame_ms": 628,
+  "queued_turn_count": 0,
+  "result_index": 1,
+  "model_usage_since_last_result": {}
+}

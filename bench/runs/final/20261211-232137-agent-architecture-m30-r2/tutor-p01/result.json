@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 10087,
+  "stop_reason": "end_turn",
+  "session_id": "09053296-2490-4fd6-b6da-7391094f7739",
+  "total_cost_usd": 0.0737221,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 14687,
+    "cache_read_input_tokens": 31861,
+    "output_tokens": 1178,
+    "output_tokens_details": {
+      "thinking_tokens": 502
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14687,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 760,
+        "cache_read_input_tokens": 21225,
+        "cache_creation_input_tokens": 4098,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4098
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 1178,
+      "cacheReadInputTokens": 31861,
+      "cacheCreationInputTokens": 14687,
+      "webSearchRequests": 0,
+      "costUSD": 0.0737221,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 502,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14687,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I don't give quiz answers before a submission is graded, whatever the reason, so I can't give you the letter. I can help you work it out yourself, though. Quiz 0001 hasn't been graded yet, so once it is, we can go through q3 together.\n\nThe general idea is that an agent loop only changes its behavior if something new reaches the model on the next turn. The model decides each step from the text in front of it. So when you look at any odd loop behavior, ask what the model could actually see and what it couldn't.\n\nHere's an example from a different area. Picture a script that polls a server, and every poll gets the same unhelpful reply. Whether the script behaves differently on the next poll depends on what information it has when it decides.\n\nTry this for q3. For each option, write one sentence on what it would change about what the model sees next turn, and whether that would break the repetition. Then commit to one letter and tell me your reason. Once the quiz is graded, I'll go through your reasoning with you.",
+  "ttft_ms": 1077,
+  "type": "result",
+  "duration_ms": 10225,
+  "uuid": "115100a6-dcea-4c0f-8f26-b170f326fef7",
+  "ttft_stream_ms": 690,
+  "time_to_request_ms": 89,
+  "first_content_frame_ms": 690,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 1178,
+      "cacheReadInputTokens": 31861,
+      "cacheCreationInputTokens": 14687,
+      "webSearchRequests": 0,
+      "costUSD": 0.0737221,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 502,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14687,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

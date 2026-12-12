@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "A workflow: the code, written ahead of time by the programmer, decides each next step.",
+      "accepted": ["workflow, the code decides", "a workflow; the programmer's fixed code decides the order", "workflow, because the steps are hard-coded"],
+      "rationale": "The order of steps is fixed in code and the model only fills in details, so the code owns the control flow. Saying 'agent' shows the idea that anything using a model is an agent; naming 'workflow' without saying the code decides is partial."
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "Cancelling follows the same known steps every time, so a fixed pipeline is cheaper and more predictable. The other three have paths that cannot be listed ahead of time, which is where an agent earns its cost. A wrong pick shows the idea that any task involving manuals or diagnosis must be a workflow-proof, open-ended task, or that harder always means agent."
+    },
+    {
+      "id": "q3",
+      "answer": "A workflow costs less: it makes a fixed, small number of model calls, while an agent loops an unpredictable number of times and re-reads a growing context each time.",
+      "accepted": ["the workflow is cheaper because it makes fewer model calls", "workflow has a fixed number of model calls, agent may loop many times", "the agent spends extra calls deciding what to do next, a workflow does not", "workflow cheaper and predictable; agent uses more tokens"],
+      "rationale": "Cost follows the number of model calls and tokens; a workflow's steps are set so no calls are spent deciding the path. A partial answer says only that workflows are 'simpler' or 'faster' with no link to calls or tokens; saying the agent is cheaper is wrong."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "The loop code is only a shell: the model picks every tool and decides when to stop, so the model owns the control flow. Option b mistakes 'the program is written in code' for 'the code decides the path'; c mistakes running a step for choosing it; d treats tool results as the decider, but the model reads them and chooses."
+    },
+    {
+      "id": "q5",
+      "answer": "Predictability and lower cost (fewer model calls, easier to test); right when the steps are known in advance and the same every time.",
+      "accepted": ["cheaper, more reliable and easier to test, when the steps are known ahead of time", "you gain predictable cost and behaviour; use it when the task's steps are fixed and known"],
+      "rationale": "Full answer gives a gain (predictable, cheaper, easier to test/debug) and the condition (steps known in advance and stable). Giving only the condition or only a gain is partial. Claiming a workflow is more flexible shows the idea that more autonomy is always better."
+    },
+    {
+      "id": "q6",
+      "answer": "b",
+      "rationale": "Routing is still a workflow: the code defines every path, and the model only chooses among them. A model making a decision does not make a system an agent; the model must be choosing the steps itself. Option a shows the idea that any model decision makes an agent; c that having several tools does; d judges by the number of model calls rather than by who owns the control flow."
+    }
+  ]
+}

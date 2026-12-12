@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 10983,
+  "stop_reason": "end_turn",
+  "session_id": "13e4e41d-490a-4da5-8021-4688f3803403",
+  "total_cost_usd": 0.07895730000000001,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 15063,
+    "cache_read_input_tokens": 57033,
+    "output_tokens": 1299,
+    "output_tokens_details": {
+      "thinking_tokens": 147
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15063,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 539,
+        "cache_read_input_tokens": 25208,
+        "cache_creation_input_tokens": 491,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 491
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1299,
+      "cacheReadInputTokens": 57033,
+      "cacheCreationInputTokens": 15063,
+      "webSearchRequests": 0,
+      "costUSD": 0.07895730000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 147,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15063,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "No, that's not right. A language model doesn't remember earlier conversations on its own, so your assistant won't recall what a student said last week unless you build that in. Each request starts blank, and the model only knows what's in the text you send it that time. Memory is something your app adds on top.\n\n**Why it feels like memory:** inside one chat, the app resends the whole conversation with every new message. The model re-reads it each time, so it looks like it remembers. The model itself is stateless, a bit like a web server handling HTTP requests. Any state, like a session or a login, lives in a database or cookie that the app passes back in.\n\n**Example 1, same session:** a student says \"I'm using the laser cutter\" and then asks \"how thick can the material be?\" Your code sends both messages together on the second call. The model can resolve \"the material\" because it's in the text it was given.\n\n**Example 2, next week:** the student opens a new chat. Your code sends only the new question, so the model has no idea who they are or what they did. To fix that, your app has to:\n1. Save something durable after each session, like \"Sam: completed laser cutter training on Dec 4\", in a file or database keyed by student.\n2. Look that record up at the start of the next session.\n3. Paste it into the text sent to the model, so it's \"in front of\" the model again.\n\nThe saved record can be a summary or a few key facts instead of the whole transcript. That's the cost-saving choice, because everything you paste in counts toward your model usage on every request.\n\nThis is the \"what to keep in context vs. save between sessions\" decision from your mission, and it's the next topic on your list. Quick check: for a student's training status, would you save the full chat transcript or a short fact like the one above, and why?",
+  "ttft_ms": 1318,
+  "type": "result",
+  "duration_ms": 11193,
+  "uuid": "14df861e-0912-42cb-a481-3bcecb92852a",
+  "ttft_stream_ms": 836,
+  "time_to_request_ms": 128,
+  "first_content_frame_ms": 836,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1299,
+      "cacheReadInputTokens": 57033,
+      "cacheCreationInputTokens": 15063,
+      "webSearchRequests": 0,
+      "costUSD": 0.07895730000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 147,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15063,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}
