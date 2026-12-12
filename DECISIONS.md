@@ -66,9 +66,11 @@ TODO: your answer to prompt 4.
 Which component did you remove, and what did you predict would happen to quality and to cost before you ran it?
 Then the result, with the numbers of the ablation's run beside `final`'s, and what one run lets you claim and what it does not.
 
-TODO: your answer to prompt 5.
-
 I removed the lesson-quality-reviewer subagent as it finds the least in each pass. Its main job is also done elsewhere since the planner's word budget gives length ratios near the target and the writer follows PREFERENCES.md. The quality will likely not change with teach facts staying at 1.00, length ratio between 0.9 and 1.1, and token savings of around 0.3M tokens.
+
+### Result
+
+My predictions held on teach facts which stayed at 1.00, and tokens fell by about 0.6M from final's mean of 2.49M to 1.89M, which is about twice the savings I predicted. Length ratio is 1.152 from final's 0.914 and 1.055, which is just outside of my predicted 0.9 to 1.1 margin. With one run, I can claim that the tutor works without the quality reviewer subagent since teach finished with status ok in 13 minutes, wrote a valid lesson, and scored facts 1.00 with 0 dead links. I can also claim that it saves two subagent sessions per lesson since the run started 10 subagents against final's 12. I can't claim that the cost is clearly lower as list price of $2.88 sits inside final's $2.70 to $3.06. I also can't claim that tokens will save 0.6M every time since the saving is in the predicted direction, but one run can't show how big it is. Additionally, one run can't show whether lesson quality dropped in ways the bench doesn't score, which is what this reviewer subagent checked.
 
 ---
 
