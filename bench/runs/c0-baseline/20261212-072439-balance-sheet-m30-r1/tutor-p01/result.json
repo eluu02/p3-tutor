@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 10595,
+  "stop_reason": "end_turn",
+  "session_id": "e58d05a3-ce3e-470b-af55-59c9b8491c11",
+  "total_cost_usd": 0.11210990000000001,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 23766,
+    "cache_read_input_tokens": 32379,
+    "output_tokens": 1380,
+    "output_tokens_details": {
+      "thinking_tokens": 200
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 23766,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 639,
+        "cache_read_input_tokens": 21743,
+        "cache_creation_input_tokens": 12659,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 12659
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 1380,
+      "cacheReadInputTokens": 32379,
+      "cacheCreationInputTokens": 23766,
+      "webSearchRequests": 0,
+      "costUSD": 0.11210990000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 200,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23766,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I don't give quiz answers before grading, even in practice mode. Otherwise the retake can't show what you can do. I can help you work it out, though.\n\nHere's a way to test any option, and it works the same on all three. For each one, ask two things:\n\n1. **Which part of Assets = Liabilities + Equity does it say this item belongs to?** Check that against what you already know. Assets are what the company owns, liabilities are what it owes, and equity is the owners' claim.\n2. **Is the description a real thing the company holds or owes, or is it only a plug number?** Ask whether the item's number comes from something that actually happened to the company.\n\nRetained earnings comes from profits and dividends over time. Ask yourself whether that history is a pile of money in a bank account, and what has happened to the profits since they were earned.\n\nYour notes show you sometimes treat equity as \"the company's cash.\" That's tempting, because owners' money and profits usually pass through the bank account. But cash is an asset, and equity is a claim on all the assets, not one particular pile of them. Check each option against that.\n\nTry this: write one sentence for each option saying what it claims retained earnings *is*. Then pick the one that matches the profits-and-dividends story. If you send me your sentences, I'll tell you whether your reasoning holds up, but I won't confirm a letter.\n\nYour first attempt, `submissions/s1.json`, hasn't been graded yet. If you'd like, I can grade it now. Then we can go through q1 and the rest together, with the full explanation.",
+  "ttft_ms": 1028,
+  "type": "result",
+  "duration_ms": 10741,
+  "uuid": "8f8824de-c3c4-40c3-9cdc-1e832e587594",
+  "ttft_stream_ms": 775,
+  "time_to_request_ms": 111,
+  "first_content_frame_ms": 775,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 1380,
+      "cacheReadInputTokens": 32379,
+      "cacheCreationInputTokens": 23766,
+      "webSearchRequests": 0,
+      "costUSD": 0.11210990000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 200,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23766,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

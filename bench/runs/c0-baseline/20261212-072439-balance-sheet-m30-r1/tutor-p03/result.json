@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 11112,
+  "stop_reason": "end_turn",
+  "session_id": "9d9b581c-ca2c-46a5-a0c2-b1ae0c2c78f5",
+  "total_cost_usd": 0.1122893,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 22836,
+    "cache_read_input_tokens": 65333,
+    "output_tokens": 1440,
+    "output_tokens_details": {
+      "thinking_tokens": 206
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 22836,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 426,
+        "cache_read_input_tokens": 32998,
+        "cache_creation_input_tokens": 474,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 474
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1440,
+      "cacheReadInputTokens": 65333,
+      "cacheCreationInputTokens": 22836,
+      "webSearchRequests": 0,
+      "costUSD": 0.1122893,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 206,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22836,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The premise is off: buying equipment with cash doesn't raise total assets. It swaps one asset for another.\n\nSay a company has $50,000 in cash and buys a $10,000 machine.\n- Cash falls to $40,000.\n- Equipment rises to $10,000.\n- Total assets are $50,000 before and $50,000 after.\n\nTwo asset accounts changed, one down and one up by the same amount. Liabilities and equity didn't move, so Assets = Liabilities + Equity still balances.\n\nSo it isn't that equipment is worth more than cash. Accounting records equipment at what you paid for it (its cost). You gave up $10,000 and got something recorded at $10,000. If the machine were recorded at more than you paid, the sheet would stop balancing, because nothing on the other side would have changed.\n\nTotal assets only go up when the other side of the equation goes up too. For example:\n- You buy the machine on credit: equipment up $10,000 and a liability up $10,000.\n- An owner invests cash: cash up and equity up.\n\nQuick check: if the company bought that $10,000 machine with a loan instead of cash, what would happen to total assets, and what else would change?\n\nIf you want, I can turn this into a lesson on how a transaction moves accounts and keeps the sheet balanced. That's the next step in your mission.",
+  "ttft_ms": 1455,
+  "type": "result",
+  "duration_ms": 11270,
+  "uuid": "c8d79158-764e-44fd-83d3-5830f6b2ff82",
+  "ttft_stream_ms": 1093,
+  "time_to_request_ms": 82,
+  "first_content_frame_ms": 1093,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1440,
+      "cacheReadInputTokens": 65333,
+      "cacheCreationInputTokens": 22836,
+      "webSearchRequests": 0,
+      "costUSD": 0.1122893,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 206,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22836,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

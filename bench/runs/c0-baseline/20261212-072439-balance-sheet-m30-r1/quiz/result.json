@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 51430,
+  "stop_reason": "end_turn",
+  "session_id": "4dfd2036-446e-4d94-a475-db88c0466399",
+  "total_cost_usd": 0.2222109,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 32298,
+    "cache_read_input_tokens": 186849,
+    "output_tokens": 7431,
+    "output_tokens_details": {
+      "thinking_tokens": 2627
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 32298,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 558,
+        "cache_read_input_tokens": 42533,
+        "cache_creation_input_tokens": 401,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 401
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 7431,
+      "cacheReadInputTokens": 186849,
+      "cacheCreationInputTokens": 32298,
+      "webSearchRequests": 0,
+      "costUSD": 0.2222109,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2627,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 32298,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 14,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The six-question quiz on O3 is written to `quizzes/0002.json`, with its key in `keys/0002.json`. I haven't run the independent solver check on the items, only my own pass over each stem. I did find and fix one muddled line in the key's q1 rationale.\n\nThe quiz is ahead of the lessons. There's no lesson yet on current versus non-current or on the ratios. So each stem defines its terms and says which items are current, and the quiz works as a check of the objective itself.\n\nIt uses simple everyday companies (a bakery, a print shop, a landscaper) and starts each question from a concrete balance sheet. The items are:\n- **q1:** calculate working capital (numeric).\n- **q2:** calculate the current ratio (numeric).\n- **q3:** say what a current ratio of 0.6 shows (multiple choice).\n- **q4:** calculate debt-to-equity (numeric).\n- **q5:** say in a sentence what a debt-to-equity ratio of 2.5 shows (short answer).\n- **q6:** compare two companies with equal working capital but different current ratios (multiple choice). This is the stretch item.\n\nThe key reuses M1 and M2 from the first quiz, but none of the new items use them. I added three new misconception ids:\n- **M3:** mixing up liquidity with leverage.\n- **M4:** treating a balance sheet ratio as a measure of profit.\n- **M5:** treating equal working capital as equal liquidity.\n\nI haven't written them into `NOTES.md` yet.\n\nQuiz 0001 is still ungraded. Want me to grade `submissions/s1.json` next, or write the lesson on current versus non-current and these three measures before you try this quiz?",
+  "ttft_ms": 1380,
+  "type": "result",
+  "duration_ms": 51650,
+  "uuid": "6170ca9b-4a67-40de-acae-5a130f0739f6",
+  "ttft_stream_ms": 925,
+  "time_to_request_ms": 91,
+  "first_content_frame_ms": 925,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 7431,
+      "cacheReadInputTokens": 186849,
+      "cacheCreationInputTokens": 32298,
+      "webSearchRequests": 0,
+      "costUSD": 0.2222109,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2627,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 32298,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

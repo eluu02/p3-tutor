@@ -1,0 +1,44 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The truck is an asset that goes up $12,000, and the note payable is a liability that goes up $12,000, so both sides grow equally. No cash moves, so option a is wrong; nothing the owners contributed, so equity does not change and option c is wrong.",
+      "distractors": {"a": "M3", "c": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 30000,
+      "tolerance": 0,
+      "rationale": "Equity = assets minus liabilities = 50,000 minus 20,000 = 30,000 before the payment. Paying a liability with cash lowers assets and liabilities by 5,000 each (45,000 = 15,000 + 30,000), so equity is still 30,000. An answer of 25,000 treats the payment as reducing equity."
+    },
+    {
+      "id": "q3",
+      "answer": "Cash (asset) goes up $8,000 and Owner's Capital (equity) goes up $8,000",
+      "accepted": [
+        "cash up and owner's capital up",
+        "cash increases and owner's capital increases",
+        "cash (asset) up, owner's capital (equity) up",
+        "cash goes up and equity goes up"
+      ],
+      "rationale": "The business receives cash, an asset, and the owner's claim grows by the same amount, so equity rises. A learner who says equity is the cash, or names a liability, shows M1."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "Equity is the owners' claim on all the assets after liabilities (Assets minus Liabilities), and assets include equipment, inventory and more than cash. Option b is the idea that equity is cash. Option c treats equity as a figure entered to force a match.",
+      "distractors": {"b": "M1", "c": "M2"}
+    },
+    {
+      "id": "q5",
+      "answer": "Cash goes up $1,000 and Accounts Receivable goes down $1,000, so total assets are unchanged",
+      "accepted": [
+        "cash up, accounts receivable down, total assets unchanged",
+        "cash increases and accounts receivable decreases, total assets stay the same",
+        "cash up and receivable down, no change in total assets"
+      ],
+      "rationale": "Both accounts are assets: one rises and one falls by $1,000, a swap within assets. Total assets, liabilities and equity are unchanged. Saying equity or revenue rises shows M3, because the revenue was recorded when the sale was made."
+    }
+  ]
+}

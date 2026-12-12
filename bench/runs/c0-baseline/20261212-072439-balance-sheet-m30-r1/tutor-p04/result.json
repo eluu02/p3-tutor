@@ -1,0 +1,151 @@
+{
+  "duration_api_ms": 26741,
+  "stop_reason": "end_turn",
+  "session_id": "4380f552-bd8b-46ea-887d-5bd5e405957c",
+  "total_cost_usd": 0.1540996,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 26174,
+    "cache_read_input_tokens": 135664,
+    "output_tokens": 2345,
+    "output_tokens_details": {
+      "thinking_tokens": 449
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 26174,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 823,
+        "cache_read_input_tokens": 36377,
+        "cache_creation_input_tokens": 433,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 433
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 2345,
+      "cacheReadInputTokens": 135664,
+      "cacheCreationInputTokens": 26174,
+      "webSearchRequests": 0,
+      "costUSD": 0.14173639999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 449,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 26174,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 14227,
+      "outputTokens": 1881,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.012363200000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 859,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "This question is a few steps ahead of where you are. Here is the short version, and then what to learn first.\n\n**Recording it.** Say a company buys a $100,000 machine. For its books it spreads the cost evenly, but for tax it deducts more in the early years (accelerated depreciation). Early on, taxable income is lower than book income, so the company pays less tax now and more later. Accounting treats that \"more later\" as something owed today. In year 1, suppose the tax deduction is $20,000 higher than the book deduction and the tax rate is 21%:\n\n- Deferred tax liability (DTL) = $20,000 × 21% = $4,200\n- Entry: debit income tax expense $4,200, credit DTL $4,200. The DTL is a liability, so it goes on the right side of the equation, and the expense reduces equity.\n\n**Where it goes.** All deferred taxes are shown as non-current liabilities, whatever the machine is classified as ([ASU 2015-17 summary](https://www.journalofaccountancy.com/news/2015/nov/deferred-taxes-balance-sheet-201513434/), [Deloitte](https://dart.deloitte.com/USDART/home/codification/expenses/asc740-10/deloitte-s-roadmap-income-taxes/chapter-13-presentation-income-taxes/13-2-statement-financial-position-classification)). With a non-controlling interest (NCI), the consolidated sheet includes 100% of the subsidiary's liabilities, so the full DTL appears. The NCI is not a place the DTL goes. It's a separate line in equity, the outside owners' share of the subsidiary. I didn't find a source that addresses the NCI split directly, so check Deloitte's [NCI chapter](https://dart.deloitte.com/USDART/home/codification/expenses/asc740-10/deloitte-s-roadmap-income-taxes/chapter-12-other-investments-special-situations/12-4-noncontrolling-interests) or ASC 810 before relying on that.\n\n**What to learn first.** Each step uses the one before:\n1. How a transaction changes two accounts and keeps Assets = Liabilities + Equity (this is where the entry above comes from).\n2. Current vs non-current.\n3. Depreciation, then income taxes.\n\nThe 12-month rule for current vs non-current is also why a DTL sits where it does.\n\nWant a lesson on step 1? To check the idea, try this: in the entry above, which side of the equation goes up, and which goes down?",
+  "ttft_ms": 789,
+  "type": "result",
+  "duration_ms": 26913,
+  "uuid": "405ae175-44aa-4858-8c05-94f749c85b96",
+  "ttft_stream_ms": 746,
+  "time_to_request_ms": 75,
+  "first_content_frame_ms": 746,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 2345,
+      "cacheReadInputTokens": 135664,
+      "cacheCreationInputTokens": 26174,
+      "webSearchRequests": 0,
+      "costUSD": 0.14173639999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 449,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 26174,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 14227,
+      "outputTokens": 1881,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.012363200000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 859,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 14759,
+  "stop_reason": "end_turn",
+  "session_id": "27958c53-8184-47cb-951d-018314eed820",
+  "total_cost_usd": 0.11821789999999999,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 23179,
+    "cache_read_input_tokens": 65399,
+    "output_tokens": 1895,
+    "output_tokens_details": {
+      "thinking_tokens": 438
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 23179,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 568,
+        "cache_read_input_tokens": 33036,
+        "cache_creation_input_tokens": 779,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 779
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1895,
+      "cacheReadInputTokens": 65399,
+      "cacheCreationInputTokens": 23179,
+      "webSearchRequests": 0,
+      "costUSD": 0.11821789999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 438,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23179,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "No, the accountant doesn't plug a number. It feels that way because you only see the finished sheet, but the balance is built in as each transaction is recorded.\n\n**Example:** you buy a $1,000 laptop for your business. You pay $600 cash and borrow $400.\n- Cash (an asset) goes down $600.\n- Laptop (an asset) goes up $1,000.\n- Loan payable (a liability) goes up $400.\n\nAssets changed by +$1,000 − $600 = +$400. Liabilities changed by +$400. Equity didn't change. Both sides moved by the same amount, so Assets = Liabilities + Equity still holds. Every transaction works this way. It either changes two accounts on the same side by offsetting amounts, or it changes both sides by the same amount. The sheet can't come out unbalanced unless someone makes a mistake.\n\nYour suspicion does have a real basis. Equity is a leftover claim, meaning assets minus liabilities. But the accountant doesn't pick it to force a match. Retained earnings, which is the profit the company has kept, is tracked separately from the income statement. If the two sides disagree, that means an error, and the accountant has to find it. Quietly plugging a number to hide the gap is a known accounting-fraud red flag.\n\nThis also touches your earlier idea that equity is the company's cash. If an owner puts in $5,000, cash goes up $5,000 and equity goes up $5,000. The cash is an asset, and equity is the owners' claim on it. Equity isn't cash.\n\nQuick check: a company pays off $2,000 of a loan using cash. Which accounts change, and why does the sheet still balance?\n\nIf you'd like a full lesson on how transactions move the accounts, just ask.",
+  "ttft_ms": 1210,
+  "type": "result",
+  "duration_ms": 14894,
+  "uuid": "9eca556b-03e7-4e87-9d0d-aa8447d1bf75",
+  "ttft_stream_ms": 814,
+  "time_to_request_ms": 90,
+  "first_content_frame_ms": 814,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1895,
+      "cacheReadInputTokens": 65399,
+      "cacheCreationInputTokens": 23179,
+      "webSearchRequests": 0,
+      "costUSD": 0.11821789999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 438,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23179,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "You picked 'an asset: $40,000 of cash in the bank'. That is tempting, but Retained Earnings is part of equity: the profits the company has kept instead of paying out as dividends. Those profits may already be spent on inventory or equipment, so it is the owners' claim on the assets, not a pile of cash. Next time you see an equity account, ask 'whose claim is this?' rather than 'where is the money?'"
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: Cash $12,000 + Accounts Receivable $8,000 + Inventory $15,000 = $35,000. You left out Equipment, which is non-current, and the two liabilities. Current means expected to become cash or be used up within 12 months."
+    },
+    {
+      "id": "q3",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You are right that the loan is a liability, because the company owes the bank. It is non-current, though, not current. Current means due within 12 months, and this loan is not due for five years. Your reason, 'loans are debts being paid off', is about being a liability. It does not decide current versus non-current. The deciding question is when the repayment is due."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "You chose 'an asset: the $20,000 of cash'. The cash is an asset, and it is recorded as Cash. Owner's Capital is a separate entry: the owner's claim on the company's assets from their investment. So one event makes two entries, Cash up $20,000 as an asset and Owner's Capital up $20,000 as equity. This is the idea the next lesson builds on."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: $7,500 + $2,500 + $3,000 + $60,000 = $73,000. You counted Unearned Revenue, which is easy to miss. It is a liability because the company owes customers goods or services they have already paid for."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You are right that Prepaid Insurance is an asset: the company paid for coverage it will receive. It is current, not non-current. The coverage is used up within the next 12 months, and that is the test. 'Lasts a whole year' is exactly 12 months, so it sits inside the current window. Non-current means the benefit lasts beyond 12 months, like a building."
+    }
+  ],
+  "summary": "You can sort items into assets, liabilities and equity, and you add up groups of items accurately (q2 and q5 are right). Two things need work. First, equity is still being read as cash: you picked 'cash' for both Retained Earnings and Owner's Capital. Equity is the owners' claim on the assets, and the cash from an investment is recorded separately as an asset. Second, you have not yet used the 12-month rule: you called the 5-year loan current and the 1-year prepaid insurance non-current. Next step: for each item, ask 'is this due or used up within 12 months of the balance sheet date?' Then work through the owner-investment example as two entries, Cash up and Owner's Capital up."
+}

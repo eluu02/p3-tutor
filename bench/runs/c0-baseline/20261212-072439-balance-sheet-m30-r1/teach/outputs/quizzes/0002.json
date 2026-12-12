@@ -1,0 +1,48 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "The accounting equation and transactions",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A company buys a delivery truck for $12,000 by signing a note payable to the dealer, and pays no cash today. Which pair of changes keeps Assets = Liabilities + Equity in balance?",
+      "options": [
+        {"id": "a", "text": "Vehicles rise $12,000 and Cash falls $12,000"},
+        {"id": "b", "text": "Vehicles rise $12,000 and Notes Payable rise $12,000"},
+        {"id": "c", "text": "Vehicles rise $12,000 and Owner's Capital rises $12,000"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "A company has total assets of $50,000 and total liabilities of $20,000. It then pays $5,000 of its Accounts Payable from its bank account. What is its total equity after the payment?",
+      "unit": "USD"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O2",
+      "stem": "An owner invests $8,000 of personal cash in a new business. Name the two accounts that change, say whether each goes up or down, and say which group (asset, liability or equity) each belongs to."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A company reports equity of $30,000 but holds only $4,000 in cash. Which statement is correct?",
+      "options": [
+        {"id": "a", "text": "This is possible, because equity is a claim on all assets, such as equipment and inventory"},
+        {"id": "b", "text": "This is impossible, because equity is the cash the owners have put in the bank"},
+        {"id": "c", "text": "This is a mistake, because the accountant must adjust equity until it matches cash"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O2",
+      "stem": "A customer pays $1,000 in cash that it owed the company from an earlier sale on credit (an Accounts Receivable). Which two accounts change, and what happens to total assets?"
+    }
+  ]
+}
