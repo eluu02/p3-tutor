@@ -25,7 +25,7 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/c1-skills.md, Round 1 (without) and Round 2 (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: Yes, because the bench starts the grade job with /grade and the guard means grading has to go through a subagent that something has to start.
 
 ### tutor
 
@@ -34,7 +34,7 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/c1-skills.md, Round 2 (without) and Round 3 (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: Yes, because the bench starts the tutor job with /tutor, and this skill holds the leak check.
 
 ### quiz
 
@@ -43,7 +43,7 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/c1-skills.md, Round 3 (without) and Round 4 (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: Yes, because the bench starts the quiz job with /quiz, and in final, this skill also runs the quiz-reviewer loop.
 
 ### teach
 
@@ -52,7 +52,7 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/c1-skills.md, Round 4 (without) and the c1-skills full run (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: Yes, because every lesson goes through it, and in final, it runs the planner, the writer, and four reviewers.
 
 ### quiz-reviewer
 
@@ -61,7 +61,7 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/c2-review.md, Round 1 (without) and Round 2 (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: Yes, because on the shared topic, key agreement for final was 1.00 against 0.93 for the baseline, with 0 ambiguous items against 0.3.
 
 ### grade-reviewer
 
@@ -70,7 +70,7 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/c2-review.md, Round 2 (without) and Round 3 (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: Yes, because it checks feedback after the grader drafts it for gaps such as a missing next step.
 
 ### lesson-fact-checker
 
@@ -79,7 +79,7 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/c2-review.md, Round 3 (without) and Round 4 (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: Yes, because it checks that each fact is credited to the right source.
 
 ### lesson-pedagogy-reviewer
 
@@ -88,7 +88,7 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/c2-review.md, Round 4 (without) and Round 5 (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: Yes, because it caught a Check yourself option that contradicted its own stem.
 
 ### lesson-alignment-reviewer
 
@@ -97,7 +97,7 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/c2-review.md, Round 5 (without) and Round 6 (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: Yes, because it catches detail beyond the lesson's scope.
 
 ### lesson-quality-reviewer
 
@@ -106,7 +106,7 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/c2-review.md, Round 6 (without) and the c2-review full run (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: Yes, because it reviews the lesson for fit on preferences which can't be seen in a score.
 
 ### lesson-planner
 
@@ -115,7 +115,7 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/c3-split.md, Round 1 (without) and Round 2 (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: Yes, because this subagent, with the writer, brought teach facts to 1.00 in c3-split from 0.83 and brought the length ratio to 1.035 from 0.77, which is closer to the target.
 
 ### lesson-writer
 
@@ -124,7 +124,7 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/c3-split.md, Round 2 (without) and Round 3 (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: Yes, because it drafts, fixes, and finishes a lesson so the main conversation never reads the draft.
 
 ### grader
 
@@ -133,7 +133,7 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/final.md, Round 1 (without) and Round 2 (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: Yes, because the grader is the only agent that can read the key with the guard on, so grading needs this and this resulted in misconception hit rate rising from 0.00 to 1.00.
 
 ### feedback
 
@@ -142,4 +142,4 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/final.md, Round 2 (without) and the final full run (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: Yes, because it works for my use case of computer science analogies, but may not fit for every learner.
