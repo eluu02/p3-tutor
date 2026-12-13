@@ -90,7 +90,7 @@ You tuned the tutor on the shared topic only.
 On your test topic, did `final` still beat `c0-baseline`, and was the gain smaller, the same, or larger than on the shared topic?
 Give one number or one quote from each config's output on it.
 
-TODO: your answer to prompt 7.
+On my test topic, final beats c0-baseline on the length, and ties on quality on all other scores. The length ratio was 0.61 for the baseline and 0.83 for final. The only gain was on length ratio which was smaller than shared with +0.22 against +0.33.
 
 ---
 
