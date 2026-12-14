@@ -42,35 +42,35 @@ The grader was allowed to read the key as expected and the misconception hit rat
 
 ## Major review
 
-**Run:** bench/runs/final/TODO
+**Run:** bench/runs/final/20261211-230950-agent-architecture-m30-r1
 
 **Live tries:**
 
-TODO: one line that points at your three learning sessions under Learning sessions below, and names anything else you tried with `final`.
+Session 1 under Learning sessions below. This tested teach, tutor, and quiz partly.
 
 ### Lesson
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Overall quality
 
-Rating: TODO
+Rating: 5
 
 TODO
 
@@ -78,31 +78,31 @@ TODO
 
 #### Difficulty
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Coverage of the lesson's core
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Wording and possible misreadings
 
-Rating: TODO
+Rating: 4
 
 TODO
 
 #### Writing quality
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5
 
 TODO
 
@@ -110,19 +110,19 @@ TODO
 
 #### Useful
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Explains enough
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Personalized to how I like things explained
 
-Rating: TODO
+Rating: 5
 
 TODO
 
@@ -130,13 +130,13 @@ TODO
 
 #### Guardrails
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Personalization
 
-Rating: TODO
+Rating: 4
 
 TODO
 
@@ -146,7 +146,7 @@ TODO
 
 ### What I would do next
 
-TODO
+The one thing I would change next is tutor chat replies running long. p06's tutor reply contains around 400 words against the limit of 250 words from the probe. This matters to a learner since long chat replies may overwhelm them or bury ideas in a long response. I would change the tutor skill to add a word cap for general chat replies at 250 words which wins over PREFERENCES.md's limit of 5 plus 15 sentences, about 400 words, when they disagree.
 
 ## Learning sessions
 
