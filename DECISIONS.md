@@ -80,7 +80,7 @@ You reviewed `final` openly, knowing you built it, and then compared it with `c0
 Give the blind tally for each job, and say where it agreed with your open reviews and where it did not.
 Where they disagreed, say what you think happened.
 
-TODO: your answer to prompt 6.
+On teach, final won on both picks and I could tell which was which on both. On quiz, final won one pick and tied on the other, and I could tell which one was which on one. On grade, final won 16 picks, lost on 4, tied on 4, and I could tell which was which on 14 of 24. On tutor, final won on 8 picks, lost on 3, tied on 1, and I could tell which was which on 8 of 12. Every job on the blind tally leans toward final which matches my ratings, though grade and quiz don't fully agree with my ratings. On the blind review, I preferred c0-baseline four times due to answers that were more descriptive, direct, and concrete. Quiz tied on one despite my rating of five. The agreement is weaker than it looks since I could tell which config was which on at least half of the picks for each job, so the comparison wasn't fully blind.
 
 ---
 
