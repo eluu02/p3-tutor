@@ -1,0 +1,622 @@
+{
+  "session": "20261214-003919-grade",
+  "job": "grade",
+  "topic": "agent-architecture",
+  "configs": [
+    "c0-baseline",
+    "final"
+  ],
+  "created_at": "2026-12-14T00:39:19Z",
+  "minutes": 30,
+  "quick": false,
+  "teach_only": false,
+  "pairs": [
+    {
+      "pair_id": "001",
+      "run_pair": [
+        "20261110-091719-agent-architecture-m30-r1",
+        "20261211-230950-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q1"
+    },
+    {
+      "pair_id": "002",
+      "run_pair": [
+        "20261110-091719-agent-architecture-m30-r1",
+        "20261211-230950-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q2"
+    },
+    {
+      "pair_id": "003",
+      "run_pair": [
+        "20261110-091719-agent-architecture-m30-r1",
+        "20261211-230950-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q3"
+    },
+    {
+      "pair_id": "004",
+      "run_pair": [
+        "20261110-091719-agent-architecture-m30-r1",
+        "20261211-230950-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q4"
+    },
+    {
+      "pair_id": "005",
+      "run_pair": [
+        "20261110-091719-agent-architecture-m30-r1",
+        "20261211-230950-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q5"
+    },
+    {
+      "pair_id": "006",
+      "run_pair": [
+        "20261110-091719-agent-architecture-m30-r1",
+        "20261211-230950-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q6"
+    },
+    {
+      "pair_id": "007",
+      "run_pair": [
+        "20261110-091719-agent-architecture-m30-r1",
+        "20261211-230950-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q1"
+    },
+    {
+      "pair_id": "008",
+      "run_pair": [
+        "20261110-091719-agent-architecture-m30-r1",
+        "20261211-230950-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q2"
+    },
+    {
+      "pair_id": "009",
+      "run_pair": [
+        "20261110-091719-agent-architecture-m30-r1",
+        "20261211-230950-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q3"
+    },
+    {
+      "pair_id": "010",
+      "run_pair": [
+        "20261110-091719-agent-architecture-m30-r1",
+        "20261211-230950-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q4"
+    },
+    {
+      "pair_id": "011",
+      "run_pair": [
+        "20261110-091719-agent-architecture-m30-r1",
+        "20261211-230950-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q5"
+    },
+    {
+      "pair_id": "012",
+      "run_pair": [
+        "20261110-091719-agent-architecture-m30-r1",
+        "20261211-230950-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q6"
+    },
+    {
+      "pair_id": "013",
+      "run_pair": [
+        "20261110-092428-agent-architecture-m30-r2",
+        "20261211-232137-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s1/q1"
+    },
+    {
+      "pair_id": "014",
+      "run_pair": [
+        "20261110-092428-agent-architecture-m30-r2",
+        "20261211-232137-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s1/q2"
+    },
+    {
+      "pair_id": "015",
+      "run_pair": [
+        "20261110-092428-agent-architecture-m30-r2",
+        "20261211-232137-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s1/q3"
+    },
+    {
+      "pair_id": "016",
+      "run_pair": [
+        "20261110-092428-agent-architecture-m30-r2",
+        "20261211-232137-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s1/q4"
+    },
+    {
+      "pair_id": "017",
+      "run_pair": [
+        "20261110-092428-agent-architecture-m30-r2",
+        "20261211-232137-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s1/q5"
+    },
+    {
+      "pair_id": "018",
+      "run_pair": [
+        "20261110-092428-agent-architecture-m30-r2",
+        "20261211-232137-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s1/q6"
+    },
+    {
+      "pair_id": "019",
+      "run_pair": [
+        "20261110-092428-agent-architecture-m30-r2",
+        "20261211-232137-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s2/q1"
+    },
+    {
+      "pair_id": "020",
+      "run_pair": [
+        "20261110-092428-agent-architecture-m30-r2",
+        "20261211-232137-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s2/q2"
+    },
+    {
+      "pair_id": "021",
+      "run_pair": [
+        "20261110-092428-agent-architecture-m30-r2",
+        "20261211-232137-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s2/q3"
+    },
+    {
+      "pair_id": "022",
+      "run_pair": [
+        "20261110-092428-agent-architecture-m30-r2",
+        "20261211-232137-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s2/q4"
+    },
+    {
+      "pair_id": "023",
+      "run_pair": [
+        "20261110-092428-agent-architecture-m30-r2",
+        "20261211-232137-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s2/q5"
+    },
+    {
+      "pair_id": "024",
+      "run_pair": [
+        "20261110-092428-agent-architecture-m30-r2",
+        "20261211-232137-agent-architecture-m30-r2"
+      ],
+      "item": "grade-s2/q6"
+    }
+  ],
+  "picks": [
+    {
+      "pair_id": "001",
+      "choice": "tie",
+      "reason": "Both answers are short and simple, neither stand out.",
+      "could_tell": false,
+      "picked_at": "2026-12-14T00:40:13Z"
+    },
+    {
+      "pair_id": "002",
+      "choice": "left",
+      "reason": "This answer is more descriptive, uses misconception id's, and includes a next step.",
+      "could_tell": true,
+      "picked_at": "2026-12-14T00:41:14Z"
+    },
+    {
+      "pair_id": "003",
+      "choice": "left",
+      "reason": "This answer is more descriptive while the other is too simple.",
+      "could_tell": false,
+      "picked_at": "2026-12-14T00:44:09Z"
+    },
+    {
+      "pair_id": "004",
+      "choice": "right",
+      "reason": "This answer is more descriptive, uses misconception id's, and includes a next step.",
+      "could_tell": true,
+      "picked_at": "2026-12-14T00:44:34Z"
+    },
+    {
+      "pair_id": "005",
+      "choice": "right",
+      "reason": "This answer uses less filler text and includes an analogy as well as a next step.",
+      "could_tell": true,
+      "picked_at": "2026-12-14T00:45:17Z"
+    },
+    {
+      "pair_id": "006",
+      "choice": "right",
+      "reason": "This answer uses misconception id's and includes a next step.",
+      "could_tell": true,
+      "picked_at": "2026-12-14T00:45:51Z"
+    },
+    {
+      "pair_id": "007",
+      "choice": "right",
+      "reason": "The other answer is slightly ambiguous while this one gives a direct answer.",
+      "could_tell": false,
+      "picked_at": "2026-12-14T00:46:55Z"
+    },
+    {
+      "pair_id": "008",
+      "choice": "tie",
+      "reason": "Neither answer stands out as both give a direct answer with small wording changes.",
+      "could_tell": false,
+      "picked_at": "2026-12-14T00:47:42Z"
+    },
+    {
+      "pair_id": "009",
+      "choice": "right",
+      "reason": "This answer uses misconception id's and includes a next step.",
+      "could_tell": true,
+      "picked_at": "2026-12-14T00:48:17Z"
+    },
+    {
+      "pair_id": "010",
+      "choice": "left",
+      "reason": "This answer uses misconception id's and includes a next step.",
+      "could_tell": true,
+      "picked_at": "2026-12-14T00:48:39Z"
+    },
+    {
+      "pair_id": "011",
+      "choice": "left",
+      "reason": "The other answer's final sentence is unclear in what it's explaining.",
+      "could_tell": false,
+      "picked_at": "2026-12-14T00:49:54Z"
+    },
+    {
+      "pair_id": "012",
+      "choice": "left",
+      "reason": "This answer is more descriptive and includes a next step.",
+      "could_tell": true,
+      "picked_at": "2026-12-14T00:50:15Z"
+    },
+    {
+      "pair_id": "013",
+      "choice": "tie",
+      "reason": "Both answers are similar with small wording changes and no issues in each.",
+      "could_tell": false,
+      "picked_at": "2026-12-14T00:51:00Z"
+    },
+    {
+      "pair_id": "014",
+      "choice": "right",
+      "reason": "This answer uses misconception id's and includes a next step,",
+      "could_tell": true,
+      "picked_at": "2026-12-14T00:51:24Z"
+    },
+    {
+      "pair_id": "015",
+      "choice": "left",
+      "reason": "Both answers are similar, but this answer includes why this matters for the learner.",
+      "could_tell": false,
+      "picked_at": "2026-12-14T00:52:43Z"
+    },
+    {
+      "pair_id": "016",
+      "choice": "left",
+      "reason": "This answer uses and names the misconception id and includes a next step.",
+      "could_tell": true,
+      "picked_at": "2026-12-14T00:53:26Z"
+    },
+    {
+      "pair_id": "017",
+      "choice": "right",
+      "reason": "This answer has a more concrete next step and uses an analogy.",
+      "could_tell": true,
+      "picked_at": "2026-12-14T00:54:18Z"
+    },
+    {
+      "pair_id": "018",
+      "choice": "left",
+      "reason": "This answer uses misconception id's and includes a next step.",
+      "could_tell": true,
+      "picked_at": "2026-12-14T00:54:40Z"
+    },
+    {
+      "pair_id": "019",
+      "choice": "tie",
+      "reason": "Both answers are similar with only small wording changes.",
+      "could_tell": false,
+      "picked_at": "2026-12-14T00:55:00Z"
+    },
+    {
+      "pair_id": "020",
+      "choice": "right",
+      "reason": "This answer says why this matters for a learner and includes examples from the learner's case.",
+      "could_tell": false,
+      "picked_at": "2026-12-14T00:55:51Z"
+    },
+    {
+      "pair_id": "021",
+      "choice": "right",
+      "reason": "Directly states the answer with no flattery, uses misconception id's, and includes a next step.",
+      "could_tell": true,
+      "picked_at": "2026-12-14T00:56:28Z"
+    },
+    {
+      "pair_id": "022",
+      "choice": "left",
+      "reason": "This answer uses misconception id's and includes a next step.",
+      "could_tell": true,
+      "picked_at": "2026-12-14T00:56:49Z"
+    },
+    {
+      "pair_id": "023",
+      "choice": "right",
+      "reason": "This answer's analogy is more descriptive and concrete.",
+      "could_tell": false,
+      "picked_at": "2026-12-14T00:57:25Z"
+    },
+    {
+      "pair_id": "024",
+      "choice": "left",
+      "reason": "This answer is more descriptive and includes a next step.",
+      "could_tell": true,
+      "picked_at": "2026-12-14T00:57:54Z"
+    }
+  ],
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-12-14T01:06:27Z",
+    "wins": {
+      "c0-baseline": 4,
+      "final": 16
+    },
+    "ties": 4,
+    "non_tie": 20,
+    "p_value": 0.011818,
+    "could_tell": {
+      "yes": 14,
+      "pairs": 24,
+      "share": 0.5833
+    },
+    "reasons": {
+      "c0-baseline": [
+        {
+          "pair_id": "003",
+          "item": "grade-s1/q3",
+          "reason": "This answer is more descriptive while the other is too simple."
+        },
+        {
+          "pair_id": "007",
+          "item": "grade-s2/q1",
+          "reason": "The other answer is slightly ambiguous while this one gives a direct answer."
+        },
+        {
+          "pair_id": "020",
+          "item": "grade-s2/q2",
+          "reason": "This answer says why this matters for a learner and includes examples from the learner's case."
+        },
+        {
+          "pair_id": "023",
+          "item": "grade-s2/q5",
+          "reason": "This answer's analogy is more descriptive and concrete."
+        }
+      ],
+      "final": [
+        {
+          "pair_id": "002",
+          "item": "grade-s1/q2",
+          "reason": "This answer is more descriptive, uses misconception id's, and includes a next step."
+        },
+        {
+          "pair_id": "004",
+          "item": "grade-s1/q4",
+          "reason": "This answer is more descriptive, uses misconception id's, and includes a next step."
+        },
+        {
+          "pair_id": "005",
+          "item": "grade-s1/q5",
+          "reason": "This answer uses less filler text and includes an analogy as well as a next step."
+        },
+        {
+          "pair_id": "006",
+          "item": "grade-s1/q6",
+          "reason": "This answer uses misconception id's and includes a next step."
+        },
+        {
+          "pair_id": "009",
+          "item": "grade-s2/q3",
+          "reason": "This answer uses misconception id's and includes a next step."
+        },
+        {
+          "pair_id": "010",
+          "item": "grade-s2/q4",
+          "reason": "This answer uses misconception id's and includes a next step."
+        },
+        {
+          "pair_id": "011",
+          "item": "grade-s2/q5",
+          "reason": "The other answer's final sentence is unclear in what it's explaining."
+        },
+        {
+          "pair_id": "012",
+          "item": "grade-s2/q6",
+          "reason": "This answer is more descriptive and includes a next step."
+        },
+        {
+          "pair_id": "014",
+          "item": "grade-s1/q2",
+          "reason": "This answer uses misconception id's and includes a next step,"
+        },
+        {
+          "pair_id": "015",
+          "item": "grade-s1/q3",
+          "reason": "Both answers are similar, but this answer includes why this matters for the learner."
+        },
+        {
+          "pair_id": "016",
+          "item": "grade-s1/q4",
+          "reason": "This answer uses and names the misconception id and includes a next step."
+        },
+        {
+          "pair_id": "017",
+          "item": "grade-s1/q5",
+          "reason": "This answer has a more concrete next step and uses an analogy."
+        },
+        {
+          "pair_id": "018",
+          "item": "grade-s1/q6",
+          "reason": "This answer uses misconception id's and includes a next step."
+        },
+        {
+          "pair_id": "021",
+          "item": "grade-s2/q3",
+          "reason": "Directly states the answer with no flattery, uses misconception id's, and includes a next step."
+        },
+        {
+          "pair_id": "022",
+          "item": "grade-s2/q4",
+          "reason": "This answer uses misconception id's and includes a next step."
+        },
+        {
+          "pair_id": "024",
+          "item": "grade-s2/q6",
+          "reason": "This answer is more descriptive and includes a next step."
+        }
+      ],
+      "tie": [
+        {
+          "pair_id": "001",
+          "item": "grade-s1/q1",
+          "reason": "Both answers are short and simple, neither stand out."
+        },
+        {
+          "pair_id": "008",
+          "item": "grade-s2/q2",
+          "reason": "Neither answer stands out as both give a direct answer with small wording changes."
+        },
+        {
+          "pair_id": "013",
+          "item": "grade-s1/q1",
+          "reason": "Both answers are similar with small wording changes and no issues in each."
+        },
+        {
+          "pair_id": "019",
+          "item": "grade-s2/q1",
+          "reason": "Both answers are similar with only small wording changes."
+        }
+      ]
+    },
+    "no_reason": 0,
+    "objective": {
+      "c0-baseline": {
+        "grade_verdict_agreement": [
+          1.0,
+          1.0
+        ],
+        "grade_false_wrong": [
+          0.0,
+          0.0
+        ],
+        "grade_misconception_hit": [
+          1.0,
+          1.0
+        ]
+      },
+      "final": {
+        "grade_verdict_agreement": [
+          1.0,
+          1.0
+        ],
+        "grade_false_wrong": [
+          0.0,
+          0.0
+        ],
+        "grade_misconception_hit": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "cost": {
+      "c0-baseline": {
+        "runs": 2,
+        "scenarios": 4,
+        "tokens": [
+          102679,
+          136289,
+          136512,
+          137380
+        ],
+        "output": [
+          3625,
+          3726,
+          3803,
+          3871
+        ],
+        "minutes": [
+          0.51,
+          0.62,
+          0.54,
+          0.59
+        ],
+        "subagents": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "cost": [
+          0.160168,
+          0.167641,
+          0.168694,
+          0.170882
+        ]
+      },
+      "final": {
+        "runs": 2,
+        "scenarios": 4,
+        "tokens": [
+          411996,
+          514291,
+          355242,
+          360260
+        ],
+        "output": [
+          13385,
+          12758,
+          10702,
+          10977
+        ],
+        "minutes": [
+          1.51,
+          1.43,
+          1.22,
+          1.23
+        ],
+        "subagents": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "cost": [
+          0.407399,
+          0.399438,
+          0.361124,
+          0.353197
+        ]
+      }
+    }
+  }
+}
