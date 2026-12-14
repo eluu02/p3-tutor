@@ -1,0 +1,69 @@
+{
+  "id": "0001",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "$10,500",
+      "accepted": [
+        "10500",
+        "10,500",
+        "$10500",
+        "10,500 dollars",
+        "10500 dollars",
+        "$10,500.00"
+      ],
+      "rationale": "Ending retained earnings = beginning + net income - dividends = 8,000 + 3,500 - 1,000 = $10,500. An answer of $11,500 leaves out the dividend, which shows M5 (dividends do not reduce retained earnings); $9,500 subtracts the dividend twice, as if it were also an expense (M2)."
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "Under accrual accounting revenue is recorded when the work is done: the client's promise to pay is an asset, accounts receivable, and the revenue raises net income, which flows into retained earnings and so equity, by the same $2,400. No cash moves yet. Option c treats the amount owed to the company as a liability (M4); options a and d tie the revenue to cash (M1).",
+      "distractors": {
+        "a": "M1",
+        "c": "M4",
+        "d": "M1"
+      }
+    },
+    {
+      "id": "q3",
+      "answer": "Net income falls by $400 and liabilities rise by $400.",
+      "accepted": [
+        "net income decreases $400 and liabilities increase $400",
+        "net income down $400, liabilities up $400",
+        "net income goes down by $400 and interest payable goes up by $400",
+        "it lowers net income by $400 and raises liabilities by $400"
+      ],
+      "rationale": "The interest is an expense of this month, so it lowers net income (and equity through retained earnings) by $400, and the unpaid amount is a liability, interest payable, of $400; cash does not move until next month. An answer that names only one of the two changes is partial. An answer saying nothing changes until it is paid shows M1 (net income moves only with cash)."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "A dividend is not an expense, so net income stays $20,000; the dividend comes out of retained earnings, which rises by 20,000 - 6,000 = $14,000.",
+      "distractors": {
+        "a": "M2",
+        "b": "M5",
+        "d": "M2"
+      }
+    },
+    {
+      "id": "q5",
+      "answer": "One asset (equipment) rises by $3,000 and another asset (cash) falls by $3,000, so total assets do not change.",
+      "accepted": [
+        "total assets stay the same because equipment goes up $3,000 and cash goes down $3,000",
+        "cash is swapped for equipment, so total assets are unchanged",
+        "assets rise and fall by the same $3,000, so assets still equal liabilities plus equity",
+        "the machine and the cash are both assets, so one rises and the other falls by $3,000 and the total is unchanged"
+      ],
+      "rationale": "Double entry means two equal effects, not always one on each side: here both effects are on the asset side and cancel out. An answer that only says both sides of the balance sheet change shows M3. An answer that names the swap without saying total assets are unchanged is partial."
+    },
+    {
+      "id": "q6",
+      "answer": "a",
+      "rationale": "Depreciation is an expense that spreads the van's cost over its use: it lowers net income and the van's book value, and no cash moves. A cash dividend lowers cash and retained earnings but is not an expense, so net income is unchanged (M2 if picked). Paying last month's bill lowers cash now, but the expense was already in last month's net income (M1 if picked: an expense counts when the cash goes out). Paying this month's rent in cash lowers both net income and cash.",
+      "distractors": {
+        "b": "M2",
+        "c": "M1"
+      }
+    }
+  ]
+}

@@ -17,3 +17,22 @@
 ## Gaps
 
 - A high-trust visual walkthrough of multi-head attention and positional encoding for a later lesson.
+
+# Financial Accounting Resources
+
+## Knowledge
+
+- [Textbook: OpenStax, Principles of Accounting Vol. 1, 4.5 Prepare Financial Statements Using the Adjusted Trial Balance](https://openstax.org/books/principles-financial-accounting/pages/4-5-prepare-financial-statements-using-the-adjusted-trial-balance)
+  Free peer-reviewed textbook section on the order of the statements and how net income and dividends give ending retained earnings. Use for: the income statement to balance sheet bridge.
+- [Textbook: OpenStax, Principles of Accounting Vol. 1, 4.3 Record and Post the Common Types of Adjusting Entries](https://openstax.org/books/principles-financial-accounting/pages/4-3-record-and-post-the-common-types-of-adjusting-entries)
+  Worked adjusting entries for revenue earned but not yet collected (interest receivable), accrued expenses (salaries) and depreciation. Use for: accrual items and their effect on each statement.
+- [Textbook: OpenStax, Principles of Accounting Vol. 1, 2.3 Prepare an Income Statement, Statement of Owner's Equity, and Balance Sheet](https://openstax.org/books/principles-financial-accounting/pages/2-3-prepare-an-income-statement-statement-of-owners-equity-and-balance-sheet)
+  The balance sheet as the accounting equation. Use for: Assets = Liabilities + Equity.
+- [Textbook: OpenStax, Principles of Accounting Vol. 1, 2.1 Describe the Income Statement, Statement of Owner's Equity, Balance Sheet, and Statement of Cash Flows](https://openstax.org/books/principles-financial-accounting/pages/2-1-describe-the-income-statement-statement-of-owners-equity-balance-sheet-and-statement-of-cash-flows-and-how-they-interrelate)
+  What each statement is and how they interrelate. Use for: period versus snapshot, accrual basis.
+- [Textbook: OpenStax, Principles of Finance 2e, 5.3 The Relationship Between the Balance Sheet and the Income Statement](https://openstax.org/books/principles-of-finance-2e/pages/5-3-the-relationship-between-the-balance-sheet-and-the-income-statement)
+  Finance-side view of net income feeding retained earnings, dividends and double entry. Use for: the link from the analyst's side.
+
+## Gaps
+
+- A high-trust source on the statement of cash flows and reading a real 10-K, for later lessons.

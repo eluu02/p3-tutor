@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="20">
+  <meta name="p3-objective" content="O1">
+  <title>How the income statement connects to the balance sheet</title>
+  <noscript><style>.check-answer[hidden] { display: block; }</style></noscript>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --text: #e9e5dc;
+        --muted: #a49e93;
+        --rule: #36332e;
+        --accent: #eaa77a;
+        --accent-soft: #2c231d;
+        --warn: #f0a3ac;
+        --warn-soft: #2f1f22;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing {
+      font-family: var(--sans);
+    }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) {
+      html { font-size: 17px; }
+      h1 { font-size: 1.75rem; }
+      main { padding-top: 2rem; }
+    }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+      .check-answer[hidden] { display: block; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 1 &middot; 20 minutes</div>
+    <h1>How the income statement connects to the balance sheet</h1>
+    <p class="lead">By the end of this lesson you can take one month of small transactions, build the income statement, roll its net income into retained earnings (taking out any dividends), and show that assets equal liabilities plus equity. You will also see three accrual items, credit sales, unpaid expenses and depreciation, and be able to explain why net income is not the same as cash.</p>
+    <div class="meta">
+      <span>Objective O1: trace a period from income statement to balance sheet</span>
+      <span>About 20 minutes</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>Every company report you will read in Accounting and Finance starts from these two statements, and most confusion about them comes from not knowing which number carries over. Once you can trace one number across, the rest of the statements read much more easily.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#s1">The bridge: net income into retained earnings</a></li>
+      <li><a href="#s2">Dividends</a></li>
+      <li><a href="#s3">Why the balance sheet still balances</a></li>
+      <li><a href="#s4">Accrual items: when net income is not cash</a></li>
+      <li><a href="#practice">Worked example and practice</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">2 min</span></h2>
+    <p>Two financial statements will do all the work in this lesson. One is the <dfn>income statement</dfn>, the other is the <dfn>balance sheet</dfn>. Before I explain either, take a guess from the names alone.</p>
+    <div class="check">
+      <span class="label">Predict</span>
+      <p>One of these two statements covers a stretch of time, such as a month. The other describes a single date. Which is which?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>The income statement covers a period: it adds up revenue and expenses over, say, one month. The balance sheet is a snapshot on one date: what the company owns, owes and is worth right then. If you think like a programmer, the income statement is a log of events over a time window, and the balance sheet is the state you get after replaying that log. The rest of the lesson is about how the log updates the state (<a href="https://openstax.org/books/principles-financial-accounting/pages/2-1-describe-the-income-statement-statement-of-owners-equity-balance-sheet-and-statement-of-cash-flows-and-how-they-interrelate">OpenStax, Principles of Accounting, 2.1</a>).</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s1">
+    <h2>The bridge: net income into retained earnings <span class="section-time">3 min</span></h2>
+    <p><strong>Short version.</strong> The income statement shows revenue minus expenses for a period, and that result is called net income. The balance sheet shows what the company owns, owes and is worth on one date. Net income is the one number the income statement passes to the balance sheet: it gets added to the owners' stake in the company. A profit makes the company worth more, and a loss makes it worth less. That is why the income statement is prepared first, since the balance sheet needs its result.</p>
+
+    <h3>The detail</h3>
+    <p>The income statement reports revenue minus expenses over a period. <dfn>Net income</dfn> is what is left, and it is negative (a net loss) when expenses exceed revenue. The balance sheet "lists what the organization owns (assets), what it owes (liabilities), and what it is worth (equity) on a specific date" (<a href="https://openstax.org/books/principles-financial-accounting/pages/2-1-describe-the-income-statement-statement-of-owners-equity-balance-sheet-and-statement-of-cash-flows-and-how-they-interrelate">OpenStax 2.1</a>). The owners' stake has a part called <dfn>retained earnings</dfn>, the equity account that holds the cumulative earnings the company has kept in the business instead of paying them out. It is an equity figure, not a pile of cash.</p>
+    <p>The link is stated plainly in the Principles of Finance text: "the result (net income) of the income statement feeds the retained earnings account on the balance sheet", and the income statement is first "since net income (or loss) is a required figure in preparing the balance sheet" (<a href="https://openstax.org/books/principles-of-finance-2e/pages/5-3-the-relationship-between-the-balance-sheet-and-the-income-statement">OpenStax Finance 5.3</a>).</p>
+
+    <div class="box worked">
+      <span class="label">Example 1: a small software-as-a-service startup, one month</span>
+      <p>The startup earns $30,000 of revenue in the month and has $18,000 of expenses. Net income is 30,000 &minus; 18,000 = <strong>$12,000</strong>. Its equity at the start of the month was $45,000 of contributed capital (money owners put in) plus $5,000 of retained earnings. After the month, retained earnings is 5,000 + 12,000 = <strong>$17,000</strong>, so total equity is $62,000. Net income is the number that carries the month across.</p>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 640 230" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">An income statement covering a period feeds net income into the retained earnings line of a balance sheet on one date</title>
+        <defs>
+          <marker id="arrow1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="20" y="40" width="250" height="150" rx="8"/>
+          <rect x="370" y="40" width="250" height="150" rx="8"/>
+          <line x1="20" y1="80" x2="270" y2="80"/>
+          <line x1="370" y1="80" x2="620" y2="80"/>
+          <line x1="270" y1="135" x2="366" y2="135" marker-end="url(#arrow1)" style="stroke: var(--accent)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="145" y="66">Income statement</text>
+          <text x="495" y="66">Balance sheet</text>
+          <text x="145" y="110" font-size="16">for the month (a period)</text>
+          <text x="145" y="140">Revenue 30,000</text>
+          <text x="145" y="164">Expenses 18,000</text>
+          <text x="145" y="184" style="fill: var(--accent)">Net income 12,000</text>
+          <text x="495" y="110" font-size="16">on one date (a snapshot)</text>
+          <text x="495" y="140">Assets = Liabilities</text>
+          <text x="495" y="164">+ Equity</text>
+          <text x="495" y="184" style="fill: var(--accent)">Retained earnings 17,000</text>
+          <text x="318" y="124" style="fill: var(--accent)" font-size="16">net income</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. Net income is the one number the income statement passes to the balance sheet, added to retained earnings.</figcaption>
+    </figure>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A company has net income of $12,000 for the month and pays no dividends. What does that do to retained earnings and equity?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Equity is more than the owners' original money: it also includes retained earnings, the profit kept in the business. Next: reread Example 1 and add the pieces of equity yourself.">Retained earnings rises by $12,000, and equity is unchanged because equity is the owners' original money only</button></li>
+        <li><button type="button" data-correct="true" data-why="Net income feeds retained earnings, and retained earnings is a piece of equity, so both rise by $12,000. Next: go on to dividends, the one thing that comes back out.">Retained earnings and equity both rise by $12,000</button></li>
+        <li><button type="button" data-correct="false" data-why="Net income is exactly what gets added to retained earnings, so it does move. Next: look again at the arrow in Figure 1.">Retained earnings is unchanged, and equity rises by $12,000</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <div class="check-answer" hidden>
+        <p>Both rise by $12,000: net income is added to retained earnings, and retained earnings is part of equity. A net loss would do the reverse.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2>Dividends <span class="section-time">3 min</span></h2>
+    <p><strong>Short version.</strong> A dividend is a payout of earnings to the owners. It shrinks retained earnings, and it usually shrinks cash by the same amount. It is not an expense, so it never touches the income statement and never changes net income.</p>
+
+    <p>The retained earnings roll-forward, as OpenStax 4.5 describes it, takes dividends "away from the sum of beginning retained earnings and net income" (<a href="https://openstax.org/books/principles-financial-accounting/pages/4-5-prepare-financial-statements-using-the-adjusted-trial-balance">OpenStax 4.5</a>):</p>
+    <pre><code>ending retained earnings = beginning retained earnings + net income - dividends</code></pre>
+    <p>Each term is a quantity you can look up. Beginning retained earnings is last period's ending figure, the same way a counter starts from its previous value. Net income is this period's change from the income statement. Dividends is what was paid out to owners. A dividend does lower the organization's assets (<a href="https://openstax.org/books/principles-financial-accounting/pages/2-1-describe-the-income-statement-statement-of-owners-equity-balance-sheet-and-statement-of-cash-flows-and-how-they-interrelate">OpenStax 2.1</a>), but it is not a cost of earning revenue, so it stays off the income statement.</p>
+
+    <div class="box worked">
+      <span class="label">Example 2: the same startup pays a dividend</span>
+      <p>Beginning retained earnings is $5,000, net income is $12,000, and the startup pays a $4,000 dividend. Ending retained earnings = 5,000 + 12,000 &minus; 4,000 = <strong>$13,000</strong>. Net income is still $12,000, because the dividend was never on the income statement. Cash is $4,000 lower.</p>
+    </div>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>"A dividend is money leaving the company, so it must be an expense." It is tempting because both reduce equity. The difference is purpose: an expense is a cost of earning revenue and goes on the income statement; a dividend is the owners taking some earnings home. In Example 2, treating it as an expense would show net income of $8,000, which is wrong, since the month's profit was $12,000.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A company has revenue of $14,000 and expenses of $5,000, and pays owners a $2,000 dividend. What is the net income on the income statement?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="Dividends are not an expense, so net income is 14,000 minus 5,000 = $9,000. Next: do the dividend step on retained earnings in the worked example later.">$9,000, because dividends are paid out of retained earnings, not the income statement</button></li>
+        <li><button type="button" data-correct="false" data-why="That subtracts the dividend as if it were an expense. It comes off retained earnings instead. Next: reread the misconception box above.">$7,000, because dividends are subtracted from the income statement like any cost</button></li>
+        <li><button type="button" data-correct="false" data-why="The $5,000 is given as expenses, and expenses do reduce net income. The dividend is the item that stays off. Next: redo 14,000 minus 5,000 and stop there.">$14,000, because the $5,000 is a purchase of goods, not an expense</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <div class="check-answer" hidden>
+        <p>Net income is 14,000 &minus; 5,000 = $9,000. The $2,000 dividend lowers ending retained earnings (beginning + 9,000 &minus; 2,000) and, on the asset side, usually cash.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2>Why the balance sheet still balances <span class="section-time">2 min</span></h2>
+    <p><strong>Short version.</strong> The balance sheet is the equation Assets = Liabilities + Equity, and every transaction is recorded with two equal sides. A revenue or expense changes equity and also changes an asset or a liability by the same amount, so the equation holds after every single transaction.</p>
+
+    <p>"Notice the balance sheet is the accounting equation in financial statement form: Assets = Liabilities + Owner's Equity" (<a href="https://openstax.org/books/principles-financial-accounting/pages/2-3-prepare-an-income-statement-statement-of-owners-equity-and-balance-sheet">OpenStax 2.3</a>). The reason it keeps holding is that every transaction is recorded with two sides that must be equal (<a href="https://openstax.org/books/principles-of-finance-2e/pages/5-3-the-relationship-between-the-balance-sheet-and-the-income-statement">OpenStax Finance 5.3</a>). This is called double entry, and a programmer can read it as an invariant: a rule that must be true before and after every update, with each update written so it cannot break it. Each transaction is one atomic update that moves both sides together.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 210" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">A balance scale with Assets on the left and Liabilities plus Equity on the right, both moving up by 2,000 after a credit sale</title>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <line x1="320" y1="60" x2="320" y2="170"/>
+          <line x1="200" y1="170" x2="440" y2="170"/>
+          <line x1="80" y1="60" x2="560" y2="60"/>
+          <rect x="40" y="75" width="200" height="60" rx="8" style="stroke: var(--accent)"/>
+          <rect x="400" y="75" width="200" height="60" rx="8" style="stroke: var(--accent)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="140" y="100">Assets</text>
+          <text x="140" y="124" style="fill: var(--accent)">+2,000 receivable</text>
+          <text x="500" y="100">Liabilities + Equity</text>
+          <text x="500" y="124" style="fill: var(--accent)">+2,000 revenue</text>
+          <text x="320" y="196">Both sides move by the same amount</text>
+        </g>
+      </svg>
+      <figcaption>Figure 2. One two-sided entry moves both pans of the scale together, so they stay level.</figcaption>
+    </figure>
+
+    <p>In Figure 2, a $2,000 credit sale raises an asset (money customers owe you) by $2,000 and raises equity through revenue by $2,000, so Assets $52,000 = Liabilities $0 + Equity $52,000 after starting from $50,000 on each side. A later $500 cash expense lowers cash by $500 and equity by $500, and the scale stays level. The next section runs this check on three more entries.</p>
+  </section>
+
+  <section id="s4">
+    <h2>Accrual items: when net income is not cash <span class="section-time">4 min</span></h2>
+    <p><strong>Short version.</strong> Net income counts work done and bills owed, not cash moving. So a sale you have not been paid for raises net income, wages you owe but have not paid lower it, and depreciation lowers it, all without any cash changing hands. That is the whole reason net income and cash differ.</p>
+
+    <h3>The detail</h3>
+    <p>This is accrual accounting: a transaction is recorded when it occurs, not when cash moves (<a href="https://openstax.org/books/principles-financial-accounting/pages/2-1-describe-the-income-statement-statement-of-owners-equity-balance-sheet-and-statement-of-cash-flows-and-how-they-interrelate">OpenStax 2.1</a>). The three cases below are similar in kind to the adjusting entries in <a href="https://openstax.org/books/principles-financial-accounting/pages/4-3-record-and-post-the-common-types-of-adjusting-entries">OpenStax 4.3</a> (interest receivable, salaries and depreciation), with new numbers. Each example starts from Assets $50,000 = Liabilities $0 + Equity $50,000.</p>
+
+    <h3>Revenue earned on credit</h3>
+    <p>The startup bills a customer $5,000 for work done this month, and the customer will pay next month. The revenue is earned now, so it is recorded now.</p>
+    <div class="box worked">
+      <span class="label">Example 3: credit sale of $5,000</span>
+      <p>Accounts receivable (money customers owe you, an asset) rises $5,000 and revenue raises equity $5,000. After: Assets $55,000 = Liabilities $0 + Equity $55,000. Net income rose $5,000, cash did not move.</p>
+    </div>
+
+    <h3>Expense incurred but not yet paid</h3>
+    <p>Employees earned $1,500 of wages this month, and payday is next month. In OpenStax's words, "The company has an accrued expense" (<a href="https://openstax.org/books/principles-financial-accounting/pages/4-3-record-and-post-the-common-types-of-adjusting-entries">OpenStax 4.3</a>), and the cash goes out later. The expense and the payable are two separate things: the expense sits on the income statement, and the payable sits on the balance sheet (<a href="https://openstax.org/books/principles-of-finance-2e/pages/5-3-the-relationship-between-the-balance-sheet-and-the-income-statement">OpenStax Finance 5.3</a>).</p>
+    <div class="box worked">
+      <span class="label">Example 4: unpaid wages of $1,500</span>
+      <p>Wages expense lowers equity $1,500, and a liability (money you owe), wages payable, rises $1,500. After: Assets $50,000 = Liabilities $1,500 + Equity $48,500. Net income fell $1,500, cash did not move.</p>
+    </div>
+
+    <h3>Depreciation</h3>
+    <p><dfn>Depreciation</dfn> spreads the cost of equipment over the time it is used. <dfn>Book value</dfn> is the equipment's cost minus the depreciation so far. The balance sheet shows the reduction through a contra asset account (accumulated depreciation), which is deducted from the equipment's cost (<a href="https://openstax.org/books/principles-financial-accounting/pages/4-5-prepare-financial-statements-using-the-adjusted-trial-balance">OpenStax 4.5</a>).</p>
+    <div class="box worked">
+      <span class="label">Example 5: $75 of depreciation for the month</span>
+      <p>Depreciation expense lowers equity $75, and accumulated depreciation lowers the equipment's book value $75. After: Assets $49,925 = Liabilities $0 + Equity $49,925. Net income fell $75, cash did not move.</p>
+    </div>
+
+    <table>
+      <thead>
+        <tr><th>Item</th><th>Assets</th><th>Liabilities</th><th>Equity</th><th>Net income</th><th>Cash</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Credit sale $5,000</td><td>+5,000 (receivable)</td><td>no change</td><td>+5,000</td><td>+5,000</td><td>no change</td></tr>
+        <tr><td>Wages earned, unpaid $1,500</td><td>no change</td><td>+1,500 (payable)</td><td>-1,500</td><td>-1,500</td><td>no change</td></tr>
+        <tr><td>Depreciation $75</td><td>-75 (book value)</td><td>no change</td><td>-75</td><td>-75</td><td>no change</td></tr>
+      </tbody>
+    </table>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>"Net income is the cash the company made." It is tempting because profit feels like money in the bank. The table above shows three items that change net income with no cash movement, and a dividend does the opposite, moving cash without touching net income.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>The company records $1,500 of unpaid wages. Which statement shows the amount owed to employees, the wages payable, itself?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="The wages expense is what lowers net income, but the payable itself is not an expense. Next: reread Example 4 and find which line is the liability.">The income statement, as a reduction of net income</button></li>
+        <li><button type="button" data-correct="true" data-why="The payable is a liability, so it sits on the balance sheet as an amount owed. The expense is the part on the income statement. Next: try the depreciation question.">The balance sheet, as an amount owed</button></li>
+        <li><button type="button" data-correct="false" data-why="Unpaid wages have not left the bank yet, so cash is not reduced, and the payable is a liability rather than a change in equity. Next: look at the Liabilities column in the table.">The balance sheet, as a reduction of cash</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <div class="check-answer" hidden>
+        <p>Wages payable is a liability on the balance sheet. The wages expense, its partner from the same entry, lowers net income on the income statement.</p>
+      </div>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>The company records $75 of depreciation on its equipment. What happens to the equipment's book value and to cash?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="Accumulated depreciation is deducted from cost, so book value falls $75. Depreciation moves no cash. Next: go to the worked example and do the whole trace.">Book value falls by $75, and cash stays the same</button></li>
+        <li><button type="button" data-correct="false" data-why="Cash does not move. Depreciation spreads out a cost that was already paid when the equipment was bought. Next: reread Example 5.">Book value falls by $75, and cash falls by $75 as well</button></li>
+        <li><button type="button" data-correct="false" data-why="Book value is the equipment's cost minus depreciation, so recording depreciation lowers it, and cash was not paid at this step. Next: check the Cash column in the table.">Book value is unchanged, and cash falls by $75 when the expense is recorded</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <div class="check-answer" hidden>
+        <p>Book value falls by $75 because accumulated depreciation, a contra-asset, is deducted from the equipment's cost. No cash moves, but net income and equity each fall by $75.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="practice">
+    <h2>Worked example and practice <span class="section-time">4 min</span></h2>
+    <p><strong>Short version.</strong> Find the month's profit, add it to the owners' stake (less dividends), then check that both sides of the balance sheet match. Here are the three steps in detail.</p>
+    <ol>
+      <li>Build the income statement and get net income.</li>
+      <li>Roll retained earnings forward: beginning plus net income minus dividends. The statements are prepared in this order, and the ending retained earnings balance is transferred to the balance sheet (<a href="https://openstax.org/books/principles-financial-accounting/pages/4-5-prepare-financial-statements-using-the-adjusted-trial-balance">OpenStax 4.5</a>).</li>
+      <li>Build the balance sheet, with ending retained earnings as part of equity, and check that assets equal liabilities plus equity.</li>
+    </ol>
+
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>A small firm starts the month with cash $10,000, equipment (at cost) $6,000, no liabilities, contributed capital $14,000 and retained earnings $2,000. During the month: a cash sale of $3,000, a credit sale of $5,000, wages of $1,500 earned but unpaid, $100 of depreciation, and a $1,000 dividend paid in cash.</p>
+      <ol>
+        <li><strong>Income statement.</strong> Revenue is 3,000 + 5,000 = $8,000. Expenses are wages 1,500 + depreciation 100 = $1,600. Net income = 8,000 &minus; 1,600 = <strong>$6,400</strong>. The dividend is left out, since it is not an expense.</li>
+        <li><strong>Retained earnings roll-forward.</strong> 2,000 + 6,400 &minus; 1,000 = <strong>$7,400</strong>.</li>
+        <li><strong>Assets.</strong> Cash is 10,000 + 3,000 &minus; 1,000 = $12,000 (the credit sale and wages moved no cash). Receivable is $5,000. Equipment is 6,000 &minus; 100 = $5,900 (the equipment's cost less the depreciation so far). Total assets = 12,000 + 5,000 + 5,900 = <strong>$22,900</strong>.</li>
+        <li><strong>Liabilities and equity.</strong> Wages payable is $1,500. Equity is contributed capital 14,000 + ending retained earnings 7,400 = $21,400. Total = 1,500 + 21,400 = <strong>$22,900</strong>.</li>
+        <li><strong>Check.</strong> 22,900 = 22,900, so the trace is right. If these had differed, an entry would be missing or one-sided.</li>
+      </ol>
+    </div>
+
+    <div class="check">
+      <span class="label">Your turn</span>
+      <p>A firm starts with cash $8,000, equipment (at cost) $4,000, no liabilities, contributed capital $10,000 and retained earnings $2,000. In the month: a cash sale of $2,000, a credit sale of $3,000, wages of $900 earned but unpaid, $50 of depreciation, and a $500 cash dividend. Step 1 is yours to start: revenue is 2,000 + 3,000. Find net income, the ending retained earnings, then the balance sheet, and finish with the question: does it balance?</p>
+      <details>
+        <summary>Show a solution</summary>
+        <p>Revenue is $5,000 and expenses are 900 + 50 = $950, so net income = <strong>$4,050</strong>. Ending retained earnings = 2,000 + 4,050 &minus; 500 = <strong>$5,550</strong>. Assets: cash 8,000 + 2,000 &minus; 500 = 9,500; receivable 3,000; equipment 4,000 &minus; 50 = 3,950; total <strong>$16,450</strong>. Liabilities: wages payable $900. Equity: 10,000 + 5,550 = $15,550. Total = 900 + 15,550 = <strong>$16,450</strong>. It balances.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">2 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>The income statement covers a period and gives net income; the balance sheet is a snapshot on one date, and the income statement comes first.</li>
+        <li>Net income is the bridge: it is added to retained earnings, so a profit raises equity and a loss lowers it. Dividends come off retained earnings and never touch net income.</li>
+        <li>The balance sheet stays balanced because each transaction has two equal sides, and the equation holds after each one.</li>
+        <li>Credit sales, unpaid expenses and depreciation change net income without moving cash, so net income is not cash.</li>
+        <li>To trace a period: income statement, then retained earnings roll-forward, then balance sheet, then check Assets = Liabilities + Equity.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> without looking back, explain how a credit sale made in one month ends up on the balance sheet. Say what changes on the income statement, in retained earnings, and in assets. As a hint, the path is: revenue raises net income, net income raises retained earnings, retained earnings raises equity, and the receivable raises assets by the same amount. Then say why a month can show net income of $5,000 while cash went down: give two reasons.</p>
+    </div>
+    <p>Next up could be the statement of cash flows, which connects net income to cash.</p>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read next:</strong> <a href="https://openstax.org/books/principles-financial-accounting/pages/4-5-prepare-financial-statements-using-the-adjusted-trial-balance">OpenStax, Principles of Accounting Vol. 1, 4.5: Prepare Financial Statements Using the Adjusted Trial Balance</a>, the page that builds all the statements in order from one set of figures. It also has the contra asset line "Accumulated Depreciation&ndash;Equipment is included as a contra asset account to equipment".</p>
+    <ul>
+      <li><a href="https://openstax.org/books/principles-financial-accounting/pages/4-3-record-and-post-the-common-types-of-adjusting-entries">OpenStax Accounting 4.3</a>: the worked adjusting entries for revenue earned but not yet collected (interest receivable), accrued expenses and depreciation.</li>
+      <li><a href="https://openstax.org/books/principles-of-finance-2e/pages/5-3-the-relationship-between-the-balance-sheet-and-the-income-statement">OpenStax Finance 5.3</a>: how the balance sheet and income statement relate, with the expense versus payable distinction.</li>
+      <li><a href="https://openstax.org/books/principles-financial-accounting/pages/2-3-prepare-an-income-statement-statement-of-owners-equity-and-balance-sheet">OpenStax Accounting 2.3</a>: the accounting equation as the balance sheet.</li>
+    </ul>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+    <p>When you want to check what stuck, ask me for a quiz on this lesson with <code>/quiz</code>.</p>
+  </footer>
+
+</main>
+<script>
+  // Practice checks: mark the chosen option, explain it at once, and only then reveal the answer.
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    var answer = box.querySelector(".check-answer");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+        if (answer) { answer.hidden = false; }
+      });
+    });
+  });
+</script>
+</body>
+</html>

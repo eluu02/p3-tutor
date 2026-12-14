@@ -1,0 +1,97 @@
+{
+  "id": "0001",
+  "objective": "O1",
+  "title": "From the income statement to the balance sheet",
+  "items": [
+    {
+      "id": "q1",
+      "type": "short",
+      "objective": "O1",
+      "stem": "A company starts the year with retained earnings of $8,000. During the year it earns net income of $3,500 and pays a $1,000 dividend to its owners. What is its ending retained earnings, in dollars?"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "This month a company does $2,400 of consulting work on credit; the client will pay next month. What does this do to the company's balance sheet this month?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cash rises $2,400, and equity rises $2,400 through net income"
+        },
+        {
+          "id": "b",
+          "text": "Accounts receivable rises $2,400, and equity rises $2,400 through net income"
+        },
+        {
+          "id": "c",
+          "text": "Accounts receivable rises $2,400, and liabilities rise $2,400 for the client's balance"
+        },
+        {
+          "id": "d",
+          "text": "Accounts receivable rises $2,400, and equity is unchanged until the cash arrives"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O1",
+      "stem": "A company owes $400 of interest on a bank loan for this month, which it will pay next month. In one sentence, name what happens this month to its net income and to its liabilities, with the amounts."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "A company reports net income of $20,000 for the year and pays its owners a $6,000 cash dividend. Which statement is true for that year?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Net income is $14,000, and retained earnings rises by $14,000"
+        },
+        {
+          "id": "b",
+          "text": "Net income is $20,000, and retained earnings rises by $20,000"
+        },
+        {
+          "id": "c",
+          "text": "Net income is $20,000, and retained earnings rises by $14,000"
+        },
+        {
+          "id": "d",
+          "text": "Net income is $14,000, and retained earnings rises by $8,000"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O1",
+      "stem": "A company buys a $3,000 machine and pays for it in cash. Its liabilities and its equity do not change. In one sentence, explain why its balance sheet still balances."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "Which of these events, recorded this month, lowers the company's net income without changing its cash?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Recording $500 of depreciation on the company's delivery van"
+        },
+        {
+          "id": "b",
+          "text": "Paying the owners a $500 dividend in cash"
+        },
+        {
+          "id": "c",
+          "text": "Paying a $500 supplier bill that was recorded as an expense last month"
+        },
+        {
+          "id": "d",
+          "text": "Paying $500 in cash for this month's office rent"
+        }
+      ]
+    }
+  ]
+}
