@@ -152,11 +152,11 @@ TODO
 
 ### Session 1
 
-**Date:** TODO
+**Date:** 12/13/2026
 
-**Topic:** TODO
+**Topic:** balance-sheet, the income statement and retained earnings
 
-TODO
+For this learning session, I asked for a lesson on how the income statement connects to the balance sheet, and I requested a 20 minute lesson. The tutor's explanations are within the scope of the lesson. It also checks my understanding by telling me what's wrong, what's right, and what's missing, along with a next step instead of just answering my question plainly. After testing for answer leaks in the quiz and explanations for new topics outside the scope of the lesson, I found no failures in the tutor. It declined to check quiz answers when I requested. It also described new topics as it connects to the lesson in a simple way and states when this topic could come in the future. I would change nothing here.
 
 ### Session 2
 
