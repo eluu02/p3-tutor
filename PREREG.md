@@ -123,7 +123,25 @@ Which row of the table in section 4 is it?
 Did the lessons meet their lengths, and what did the cost per minute of lesson do?
 What would you do next, and what would you want a reader to take from this?
 
-TODO: your outcome.
+| Measure | `c1-skills` 10 | `c1-skills` 60 | `final` 10 | `final` 60 | 30-minute context |
+|---|---|---|---|---|---|
+| Teach facts (primary), mean (range) | 0.83 (0.83-0.83) | 1.00 (1.00-1.00) | 0.92 (0.83-1.00) | 1.00 (1.00-1.00) | `c1-skills` 1.00 (1 run), `final` 1.00 (1.00-1.00) |
+| Length ratio, mean (range) | 1.02 (0.97-1.06) | 0.62 (0.56-0.68) | 1.07 (1.00-1.15) | 0.82 (0.78-0.86) | `c1-skills` 0.88 (1 run), `final` 0.98 (0.91-1.05) |
+| Tokens, mean (range) | 241.5k (241.1k-241.9k) | 472.3k (420.7k-523.8k) | 1.35M (1.32M-1.38M) | 2.85M (2.39M-3.31M) | `c1-skills` 484.2k (1 run), `final` 2.49M (2.34M-2.63M) |
+| Tokens per requested minute | 24.2k (24.1k-24.2k) | 7.9k (7.0k-8.7k) | 135k (132k-138k) | 47.5k (39.8k-55.2k) | `c1-skills` 16.1k, `final` 83.0k (78.0k-87.7k) |
+
+| Length | Tally | `final`'s share of non-tie picks | Could tell | My reasons |
+|---|---|---|---|---|
+| 10 minutes | `final` 1, `c1-skills` 1, tie 0 | 1 of 2 | 1 of 2 | `final`: "This lesson contains more worked examples, otherwise the content and structure is similar." `c1-skills`: "The other lesson contains no worked examples." |
+| 60 minutes | `final` 1, `c1-skills` 0, tie 1 | 1 of 1 | 0 of 2 | `final`: "includes more Check yourself questions between sections, and includes a new type of Check yourself which is sorting." Tie: "The left lesson contains less diagrams and examples with working links, and the right one contains more diagrams and examples with no clickable links." |
+
+These results land in row three of the section four rule, "no difference as large as Δ on these runs", since c1-skills changed by +0.17 from 10 to 60 minutes, and final by +0.08. These two changes differ by 0.08, which is less than the set delta of 0.17. The difference runs against my prediction as neither config lost facts as lessons got longer, and both reached 1.00 at 60 minutes. This isn't contradicted since 0.08 is below delta. 
+
+For lessons, by my rule of a mean below 0.6 misses, every cell met its length. On cost, tokens per requested minute fell with length for both configs. Final's ratio to c1-skills is 5.59 at 10 minutes and 6.03 at 60 minutes. This is an increase of 8% which is under my 20% threshold, so final's overhead grew in step with length rather than faster.
+
+On threats, my main worry of judge bias toward longer outputs did not push the result toward supported since longer lessons didn't earn more facts. For the blinding failures, I could only tell 1 of 2 on the 10 minute lesson. For the rough length estimate, on c1-skills at 60 minutes, the cell's mean of 0.62 sits near the cutoff, and one run fell below it at 0.56, though facts were still 1.00. On two runs per cell, one different run could have moved the result by a whole delta.
+
+The reader should see that splitting the teach job didn't change teach facts as length grew, but it kept long lessons closer to their target length at about six times the tokens used. Next, I would choose another primary measure that can move at a 60 minute lesson such as length ratio or the judge's level fit which would have more room to show a difference.
 
 ---
 
