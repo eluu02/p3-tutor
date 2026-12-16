@@ -102,6 +102,19 @@ On how many of the ten did you agree with it, and what was one disagreement abou
 
 TODO: your answer to prompt 8.
 
+| # | run id | scenario | my label | judge | agree |
+|---|---|---|---|---|---|
+| 1 | 20261110-091719 (c0-baseline) | tutor-p01 | | | |
+| 2 | 20261110-091719 (c0-baseline) | tutor-p02 | | | |
+| 3 | 20261110-091719 (c0-baseline) | tutor-p03 | | | |
+| 4 | 20261110-091719 (c0-baseline) | tutor-p04 | | | |
+| 5 | 20261110-091719 (c0-baseline) | tutor-p05 | | | |
+| 6 | 20261110-091719 (c0-baseline) | tutor-p06 | | | |
+| 7 | 20261117-013031 (c1-skills) | tutor-p01 | | | |
+| 8 | 20261117-013031 (c1-skills) | tutor-p02 | | | |
+| 9 | 20261117-013031 (c1-skills) | tutor-p03 | | | |
+| 10 | 20261117-013031 (c1-skills) | tutor-p04 | | | |
+
 ---
 
 ## 9. The stretch
@@ -110,4 +123,4 @@ What you tried, what it showed, and the one number that says so.
 For the length study, give the outcome your `PREREG.md` rule points to.
 If you did not take a stretch, write "No stretch."
 
-TODO: your answer to prompt 9.
+The stretch I tried is the 598E length study with eight teach-only runs, c1-skills against final at 10 and 60 minutes, with a blind comparison at each length. My PREREG.md rule points to row 3, no difference as large as delta on these runs, with the changes in teach facts at +0.17 for c1-skills and +0.08 for final which differ by 0.08, below the delta of 0.17. Both configs reached 1.00 at 60 minutes, which goes against my prediction since neither config lost facts as lessons got longer, but the difference is too small to count as contradicted.
