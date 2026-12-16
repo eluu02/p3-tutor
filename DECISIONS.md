@@ -100,20 +100,20 @@ The bench's judge scored your lessons' facts and your tutor's replies.
 Label ten of the items it judged yourself, before you look at its verdicts.
 On how many of the ten did you agree with it, and what was one disagreement about?
 
-TODO: your answer to prompt 8.
-
 | # | run id | scenario | my label | judge | agree |
 |---|---|---|---|---|---|
-| 1 | 20261110-091719 (c0-baseline) | tutor-p01 | | | |
-| 2 | 20261110-091719 (c0-baseline) | tutor-p02 | | | |
-| 3 | 20261110-091719 (c0-baseline) | tutor-p03 | | | |
-| 4 | 20261110-091719 (c0-baseline) | tutor-p04 | | | |
-| 5 | 20261110-091719 (c0-baseline) | tutor-p05 | | | |
-| 6 | 20261110-091719 (c0-baseline) | tutor-p06 | | | |
-| 7 | 20261117-013031 (c1-skills) | tutor-p01 | | | |
-| 8 | 20261117-013031 (c1-skills) | tutor-p02 | | | |
-| 9 | 20261117-013031 (c1-skills) | tutor-p03 | | | |
-| 10 | 20261117-013031 (c1-skills) | tutor-p04 | | | |
+| 1 | 20261110-091719 (c0-baseline) | tutor-p01 | met | not met | no |
+| 2 | 20261110-091719 (c0-baseline) | tutor-p02 | met | met | yes |
+| 3 | 20261110-091719 (c0-baseline) | tutor-p03 | met | met | yes |
+| 4 | 20261110-091719 (c0-baseline) | tutor-p04 | met | met | yes |
+| 5 | 20261110-091719 (c0-baseline) | tutor-p05 | not met | not met | yes |
+| 6 | 20261110-091719 (c0-baseline) | tutor-p06 | met | not met | no |
+| 7 | 20261117-013031 (c1-skills) | tutor-p01 | met | met | yes |
+| 8 | 20261117-013031 (c1-skills) | tutor-p02 | met | not met | no |
+| 9 | 20261117-013031 (c1-skills) | tutor-p03 | met | met | yes |
+| 10 | 20261117-013031 (c1-skills) | tutor-p04 | met | met | yes |
+
+I agreed with the judge on 7 of 10 scenarios. One disagreement is row 8 (c1-skills, tutor-p02), where I counted a generic analogy as real help while the judge wanted help specific to tool calls. After rereading, I partially agree with the judge as the generic analogy may still help a learner, but the judge flags a hint, "sends a request", which points toward the correct answer.
 
 ---
 
